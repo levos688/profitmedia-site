@@ -121,7 +121,7 @@ const jsonLdGraph = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pm-release" content="2026-12-08-v9-ab-popup-fix-ru" />
+  <meta name="pm-release" content="2026-12-08-v9-utm-attribution-ru" />
   <meta name="pm-turnstile-site-key" content={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''} />
   <script defer src="/scripts/pm-contact-guard.js"></script>
   <title>Profit Media — система AI-CRM и оптимизация рекламы на сделки в Израиле</title>
@@ -2016,14 +2016,17 @@ const jsonLdGraph = {
         const activeCtaText = btn.querySelector('span').textContent;
         btn.disabled = true; btn.querySelector('span').textContent = 'Отправляем…'; status.className = 'form-status';
         try {
+          const attr = window.pmGetLeadAttribution ? window.pmGetLeadAttribution() : { utm: {}, landingUrl: window.location.href, referrer: document.referrer || '' };
+          const tracking = window.pmGetLeadTracking ? window.pmGetLeadTracking() : {};
           const res = await fetch('/api/contact', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               name: nameEl.value.trim(), phone: phoneEl.value.trim(), email: '',
               vertical: vertEl.value.trim(), verticalLabel: vertEl.value.trim(),
-              pageUrl: window.location.href, landingUrl: window.location.href,
+              pageUrl: window.location.href, landingUrl: attr.landingUrl,
+              utm: attr.utm, tracking,
               source: 'homepage_ru', formType: 'inline_form', ctaLabel: activeCtaText,
-              referrer: document.referrer || '', language: navigator.language, locale: 'ru',
+              referrer: attr.referrer, language: navigator.language, locale: 'ru',
               device: window.innerWidth < 768 ? 'Mob' : 'Desk'
             })
           });
