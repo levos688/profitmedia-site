@@ -45,7 +45,7 @@ export function withAbStatsSecurityHeaders(response: Response, setAuthCookie = f
   if (setAuthCookie && token) {
     secured.headers.append(
       'Set-Cookie',
-      `${AUTH_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000`,
+      `${AUTH_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=2592000`,
     );
   }
 

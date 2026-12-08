@@ -49,8 +49,12 @@
       '65pct': 'Скролл 65%',
     },
     bottom_copy: {
-      diagnosis: 'אבחון — форма внизу',
-      order_system: 'הזמנת מערכת — форма внизу',
+      diagnosis: 'אבחון + הדגמה חיה (חינם)',
+      order_system: 'התחילו פיילוט AI-CRM לעסק שלכם',
+    },
+    top_cta: {
+      diagnosis: 'אבחון + הדגמה (Поп-ап)',
+      free_demo: 'להדגמה חיה חינם (Поп-ап)',
     },
     mid_cta: {
       diagnosis: 'Mid CTA: אבחון',
@@ -76,7 +80,8 @@
     sticky_cta: 'Sticky CTA (mobile)',
     popup_delay: 'Таймер popup',
     popup_scroll: 'Скролл popup',
-    bottom_copy: 'Нижняя форма',
+    bottom_copy: 'Нижняя форма (заголовок + кнопка)',
+    top_cta: 'Кнопка наверху (открывает поп-ап)',
     mid_cta: 'Mid-page CTA',
     offer_cta: 'Блок offer / diagnosis',
     lead_source: 'Источники заявок',
@@ -88,6 +93,7 @@
     popup_delay: ['20s', '25s'],
     popup_scroll: ['50pct', '65pct'],
     bottom_copy: ['diagnosis', 'order_system'],
+    top_cta: ['diagnosis', 'free_demo'],
     mid_cta: ['diagnosis', 'order_system'],
     offer_cta: ['diagnosis', 'order_system'],
     lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta'],

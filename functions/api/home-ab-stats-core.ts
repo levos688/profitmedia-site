@@ -26,6 +26,7 @@ export const AB_EXPERIMENTS = {
   popup_delay: ['20s', '25s'],
   popup_scroll: ['50pct', '65pct'],
   bottom_copy: ['diagnosis', 'order_system'],
+  top_cta: ['diagnosis', 'free_demo'],
   mid_cta: ['diagnosis', 'order_system'],
   offer_cta: ['diagnosis', 'order_system'],
   lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta'],
@@ -38,6 +39,7 @@ export const ACTIVE_AB_VARIANTS: Record<string, readonly string[]> = {
   popup_delay: ['20s', '25s'],
   popup_scroll: ['50pct', '65pct'],
   bottom_copy: ['diagnosis', 'order_system'],
+  top_cta: ['diagnosis', 'free_demo'],
   mid_cta: ['diagnosis', 'order_system'],
   offer_cta: ['diagnosis', 'order_system'],
 };

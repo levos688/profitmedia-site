@@ -3,6 +3,7 @@ import { videoTestimonials } from '../../data/site';
 import { getBlogPosts } from '../../lib/blog';
 import '../../styles/a11y-contrast.css';
 import A11yWidget from '../../components/A11yWidget.astro';
+import V9LeadModalAndAb from '../../components/V9LeadModalAndAb.astro';
 
 const blogPosts = (await getBlogPosts('ru')).map(({ data }) => data).slice(0, 3);
 
@@ -120,8 +121,9 @@ const jsonLdGraph = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pm-release" content="2026-12-08-v9-a11y-edge-fab-ru" />
+  <meta name="pm-release" content="2026-12-08-v9-ab-popup-fix-ru" />
   <meta name="pm-turnstile-site-key" content={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''} />
+  <script defer src="/scripts/pm-contact-guard.js"></script>
   <title>Profit Media — система AI-CRM и оптимизация рекламы на сделки в Израиле</title>
   <meta
     name="description"
@@ -726,7 +728,7 @@ const jsonLdGraph = {
       </nav>
       <div class="nav-actions">
         <a href="/" class="lang-pill">עברית</a>
-        <a href="#contact" class="nav-btn">Аудит + демо</a>
+        <button type="button" id="v9TopNavCta" class="nav-btn" style="border:none; cursor:pointer; font-family:inherit;">Аудит + демо</button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
@@ -1571,7 +1573,7 @@ const jsonLdGraph = {
 
           <div class="diag-form-card">
             <span class="live-pill" style="color:#f9a8d4; margin-bottom:10px;"><span class="status-dot" style="background:#e70092;"></span>Личный ответ в течение 24 часов</span>
-            <h3 style="font-size:1.55rem; font-weight:800; color:#ffffff; margin-bottom:6px;">Получить аудит + живое демо (бесплатно)</h3>
+            <h3 id="v9BottomFormTitle" style="font-size:1.55rem; font-weight:800; color:#ffffff; margin-bottom:6px;">Получить аудит + живое демо (бесплатно)</h3>
             <p style="font-size:0.88rem; color:#cbd5e1; font-weight:600; margin-bottom:20px;">Без обязательств — оставьте контакты, и я свяжусь с вами лично</p>
 
             <form id="ruContactForm" novalidate>
@@ -2011,6 +2013,7 @@ const jsonLdGraph = {
           if (!c.ok) valid = false;
         });
         if (!valid) return;
+        const activeCtaText = btn.querySelector('span').textContent;
         btn.disabled = true; btn.querySelector('span').textContent = 'Отправляем…'; status.className = 'form-status';
         try {
           const res = await fetch('/api/contact', {
@@ -2019,25 +2022,32 @@ const jsonLdGraph = {
               name: nameEl.value.trim(), phone: phoneEl.value.trim(), email: '',
               vertical: vertEl.value.trim(), verticalLabel: vertEl.value.trim(),
               pageUrl: window.location.href, landingUrl: window.location.href,
-              source: 'homepage_ru', formType: 'inline_form', ctaLabel: 'Получить аудит + живое демо (бесплатно)',
+              source: 'homepage_ru', formType: 'inline_form', ctaLabel: activeCtaText,
               referrer: document.referrer || '', language: navigator.language, locale: 'ru',
               device: window.innerWidth < 768 ? 'Mob' : 'Desk'
             })
           });
           const data = await res.json();
           if (!res.ok || !data.ok) throw new Error('failed');
+          if (window.__pmV9Ab) {
+            window.__pmV9Ab.track([
+              { experiment: 'bottom_copy', variant: window.__pmV9Ab.bottomVariant, metric: 'conversion' },
+              { experiment: 'lead_source', variant: 'simple', metric: 'conversion' }
+            ]);
+          }
           if (window.fbq) fbq('track', 'Lead');
           if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-706095450/ILkZCISTo9sCENrS2NAC' });
           window.location.href = '/ru/thank-you';
         } catch {
           status.textContent = 'Ошибка отправки. Попробуйте ещё раз или напишите напрямую в WhatsApp.';
           status.className = 'form-status error';
-          btn.disabled = false; btn.querySelector('span').textContent = 'Получить аудит + живое демо (бесплатно)';
+          btn.disabled = false; btn.querySelector('span').textContent = activeCtaText;
         }
       });
     }
   </script>
 
+  <V9LeadModalAndAb locale="ru" />
   <A11yWidget />
 </body>
 </html>

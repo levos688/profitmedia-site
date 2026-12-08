@@ -3,6 +3,7 @@ import { videoTestimonials, campaignResults } from '../data/site';
 import { getBlogPosts } from '../lib/blog';
 import '../styles/a11y-contrast.css';
 import A11yWidget from '../components/A11yWidget.astro';
+import V9LeadModalAndAb from '../components/V9LeadModalAndAb.astro';
 
 const aranCase = campaignResults[0];
 const skiCase = campaignResults[1];
@@ -139,8 +140,9 @@ const jsonLdGraph = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pm-release" content="2026-12-08-v9-a11y-edge-fab" />
+  <meta name="pm-release" content="2026-12-08-v9-ab-popup-fix" />
   <meta name="pm-turnstile-site-key" content={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''} />
+  <script defer src="/scripts/pm-contact-guard.js"></script>
   <title>Profit Media — מערכת AI-CRM ואופטימיזציה על עסקאות מהפרסום</title>
   <meta
     name="description"
@@ -948,7 +950,7 @@ const jsonLdGraph = {
       </nav>
       <div class="nav-actions">
         <a href="/ru/" class="lang-pill">Русский</a>
-        <a href="#contact" class="nav-btn">אבחון + הדגמה</a>
+        <button type="button" id="v9TopNavCta" class="nav-btn" style="border:none; cursor:pointer; font-family:inherit;">אבחון + הדגמה</button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="פתיחת תפריט" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
@@ -1881,7 +1883,7 @@ const jsonLdGraph = {
           <!-- Premium Dark-Magenta Form Card + Crisp Bright Inputs -->
           <div class="diag-form-card">
             <span class="live-pill" style="color:#f9a8d4; margin-bottom:10px;"><span class="status-dot" style="background:#e70092;"></span>מענה אישי תוך 24 שעות</span>
-            <h3 style="font-size:1.6rem; font-weight:800; color:#ffffff; margin-bottom:6px;">קבלו אבחון + הדגמה חיה (חינם)</h3>
+            <h3 id="v9BottomFormTitle" style="font-size:1.6rem; font-weight:800; color:#ffffff; margin-bottom:6px;">קבלו אבחון + הדגמה חיה (חינם)</h3>
             <p style="font-size:0.9rem; color:#cbd5e1; font-weight:600; margin-bottom:20px;">ללא כל התחייבות — השאירו פרטים ונחזור אליכם ישירות</p>
 
             <form id="v6ContactForm" novalidate>
@@ -2468,6 +2470,7 @@ const jsonLdGraph = {
         });
         if (!valid) return;
 
+        const activeCtaText = btn.querySelector('span').textContent;
         btn.disabled = true;
         btn.querySelector('span').textContent = 'שולח…';
         status.className = 'form-status';
@@ -2486,7 +2489,7 @@ const jsonLdGraph = {
               landingUrl: window.location.href,
               source: 'homepage',
               formType: 'inline_form',
-              ctaLabel: 'קבלו אבחון + הדגמה חיה (חינם)',
+              ctaLabel: activeCtaText,
               referrer: document.referrer || '',
               language: navigator.language,
               locale: 'he',
@@ -2495,6 +2498,12 @@ const jsonLdGraph = {
           });
           const data = await res.json();
           if (!res.ok || !data.ok) throw new Error('submit failed');
+          if (window.__pmV9Ab) {
+            window.__pmV9Ab.track([
+              { experiment: 'bottom_copy', variant: window.__pmV9Ab.bottomVariant, metric: 'conversion' },
+              { experiment: 'lead_source', variant: 'simple', metric: 'conversion' }
+            ]);
+          }
           if (window.fbq) fbq('track', 'Lead');
           if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-706095450/ILkZCISTo9sCENrS2NAC' });
           window.location.href = '/thank-you';
@@ -2502,11 +2511,12 @@ const jsonLdGraph = {
           status.textContent = 'שגיאה בשליחה. נסו שוב או שלחו לנו הודעה ישירה ב-WhatsApp.';
           status.className = 'form-status error';
           btn.disabled = false;
-          btn.querySelector('span').textContent = 'קבלו אבחון + הדגמה חיה (חינם)';
+          btn.querySelector('span').textContent = activeCtaText;
         }
       });
     }
   </script>
+  <V9LeadModalAndAb locale="he" />
   <A11yWidget />
 </body>
 </html>

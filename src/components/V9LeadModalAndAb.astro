@@ -1,0 +1,428 @@
+---
+interface Props {
+  locale?: 'he' | 'ru';
+}
+
+const locale = Astro.props.locale === 'ru' ? 'ru' : 'he';
+const isRu = locale === 'ru';
+
+const copy = isRu
+  ? {
+      badge: 'Личный ответ в течение 24 часов',
+      title: 'Получить живое демо + AI-аудит (бесплатно)',
+      subtitle: 'Без обязательств — оставьте контакты, и я свяжусь с вами лично',
+      closeLabel: 'Закрыть окно',
+      nameLabel: 'Ваше имя',
+      namePlaceholder: 'Имя и фамилия',
+      nameErr: 'Укажите ваше имя',
+      phoneLabel: 'Мобильный телефон',
+      phonePlaceholder: '050-000-0000',
+      phoneErr: 'Введите корректный номер телефона',
+      vertLabel: 'Сфера бизнеса',
+      vertPlaceholder: 'Например: стоматология / кухни / туризм / B2B',
+      vertErr: 'Укажите сферу вашего бизнеса',
+      privacyPrefix: 'Я прочитал(а) и принимаю ',
+      privacyLink: 'политику конфиденциальности',
+      privacySuffix: ' и согласен(на) на обработку заявки.',
+      privacyHref: '/ru/prat',
+      privacyErr: 'Необходимо принять политику конфиденциальности',
+      submitText: 'Получить аудит + живое демо',
+      sendingText: 'Отправляем…',
+      errorText: 'Ошибка отправки. Попробуйте ещё раз или напишите напрямую в WhatsApp.',
+      thankYouHref: '/ru/thank-you',
+      arrowD: 'M5 12h14',
+      arrowHead: 'm12 5 7 7-7 7',
+    }
+  : {
+      badge: 'מענה אישי תוך 24 שעות',
+      title: 'קבלו אבחון + הדגמה חיה (חינם)',
+      subtitle: 'ללא כל התחייבות — השאירו פרטים ונחזור אליכם ישירות',
+      closeLabel: 'סגירת חלון',
+      nameLabel: 'שם מלא',
+      namePlaceholder: 'השם שלך',
+      nameErr: 'נא להזין שם מלא',
+      phoneLabel: 'טלפון נייד',
+      phonePlaceholder: '050-000-0000',
+      phoneErr: 'נא להזין מספר טלפון תקין',
+      vertLabel: 'תחום העסק',
+      vertPlaceholder: 'לדוגמה: מרפאת שיניים / מטבחים / תיירות / B2B',
+      vertErr: 'נא להזין את תחום העסק',
+      privacyPrefix: 'קראתי ואני מאשר/ת את ',
+      privacyLink: 'מדיניות הפרטיות',
+      privacySuffix: ', ומסכים/ה לשמירת המידע לצורך טיפול בפנייתי (חובה).',
+      privacyHref: '/prat',
+      privacyErr: 'יש לאשר את מדיניות הפרטיות',
+      submitText: 'קבלו אבחון + הדגמה חיה (חינם)',
+      sendingText: 'שולח…',
+      errorText: 'שגיאה בשליחה. נסו שוב או שלחו לנו הודעה ישירה ב-WhatsApp.',
+      thankYouHref: '/thank-you',
+      arrowD: 'M19 12H5',
+      arrowHead: 'm12 19-7-7 7-7',
+    };
+---
+
+<div
+  id="v9LeadModal"
+  class="v9-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="v9ModalTitle"
+  hidden
+>
+  <div class="v9-modal-backdrop" data-close-v9-modal></div>
+  <div class="v9-modal-card">
+    <button
+      type="button"
+      class="v9-modal-close"
+      id="v9ModalClose"
+      aria-label={copy.closeLabel}
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+      </svg>
+    </button>
+
+    <span class="live-pill" style="color:#f9a8d4; margin-bottom:10px;">
+      <span class="status-dot" style="background:#e70092;"></span>{copy.badge}
+    </span>
+    <h3 id="v9ModalTitle" style="font-size:1.5rem; font-weight:800; color:#ffffff; margin-bottom:6px;">
+      {copy.title}
+    </h3>
+    <p style="font-size:0.88rem; color:#cbd5e1; font-weight:600; margin-bottom:18px;">
+      {copy.subtitle}
+    </p>
+
+    <form id="v9ModalForm" novalidate>
+      <div class="form-field">
+        <label class="form-label" for="v9m-name">{copy.nameLabel}</label>
+        <input class="form-input" id="v9m-name" name="name" type="text" placeholder={copy.namePlaceholder} required autocomplete="name" />
+        <div class="form-err" id="v9m-name-err">{copy.nameErr}</div>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="v9m-phone">{copy.phoneLabel}</label>
+        <input class="form-input" id="v9m-phone" name="phone" type="tel" placeholder={copy.phonePlaceholder} required autocomplete="tel" />
+        <div class="form-err" id="v9m-phone-err">{copy.phoneErr}</div>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="v9m-vertical">{copy.vertLabel}</label>
+        <input class="form-input" id="v9m-vertical" name="vertical" type="text" placeholder={copy.vertPlaceholder} required />
+        <div class="form-err" id="v9m-vertical-err">{copy.vertErr}</div>
+      </div>
+      <label class="privacy-row">
+        <input type="checkbox" id="v9m-privacy" required />
+        <span>
+          {copy.privacyPrefix}<a href={copy.privacyHref} target="_blank" rel="noopener">{copy.privacyLink}</a>{copy.privacySuffix}
+        </span>
+      </label>
+      <div class="form-err" id="v9m-privacy-err" style="margin-top:-12px; margin-bottom:14px;">{copy.privacyErr}</div>
+
+      <button type="submit" id="v9mSubmitBtn" class="btn-brand" style="width:100%; justify-content:center; padding:15px 24px;">
+        <span>{copy.submitText}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d={copy.arrowD} /><path d={copy.arrowHead} />
+        </svg>
+      </button>
+      <div class="form-status" id="v9mFormStatus" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<style is:inline>
+  .v9-modal[hidden] { display: none !important; }
+  .v9-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .v9-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 6, 14, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .v9-modal-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    border-radius: 24px;
+    padding: clamp(22px, 3vw, 32px);
+    background: linear-gradient(155deg, rgba(231, 0, 146, 0.16) 0%, #11192e 58%);
+    border: 1px solid rgba(231, 0, 146, 0.42);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+  }
+  .v9-modal-close {
+    position: absolute;
+    top: 16px;
+    inset-inline-end: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .v9-modal-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.06);
+  }
+</style>
+
+<script is:inline define:vars={{ locale, copy }}>
+  (function () {
+    const STORAGE_KEY = 'pm_v9_ab_v1';
+    const isRu = locale === 'ru';
+
+    const TOP_COPY = isRu
+      ? {
+          diagnosis: 'Аудит + демо',
+          free_demo: 'Живое демо бесплатно',
+        }
+      : {
+          diagnosis: 'אבחון + הדגמה',
+          free_demo: 'להדגמה חיה חינם',
+        };
+
+    const BOTTOM_COPY = isRu
+      ? {
+          diagnosis: {
+            heading: 'Получить аудит + живое демо (бесплатно)',
+            btn: 'Получить аудит + живое демо (бесплатно)',
+          },
+          order_system: {
+            heading: 'Запустить пилот AI-CRM для вашего бизнеса',
+            btn: 'Хочу демо и расчёт для бизнеса',
+          },
+        }
+      : {
+          diagnosis: {
+            heading: 'קבלו אבחון + הדגמה חיה (חינם)',
+            btn: 'קבלו אבחון + הדגמה חיה (חינם)',
+          },
+          order_system: {
+            heading: 'התחילו פיילוט AI-CRM לעסק שלכם',
+            btn: 'אני רוצה הדגמה והצעה לעסק',
+          },
+        };
+
+    function detectChannel() {
+      const qs = new URLSearchParams(window.location.search);
+      const utmSource = (qs.get('utm_source') || '').trim().toLowerCase();
+      const utmMedium = (qs.get('utm_medium') || '').trim().toLowerCase();
+      const ref = (document.referrer || '').toLowerCase();
+      if (
+        qs.get('fbclid') ||
+        utmSource === 'fb' ||
+        utmSource === 'facebook' ||
+        utmSource === 'ig' ||
+        utmSource === 'instagram' ||
+        utmSource.startsWith('ri_') ||
+        utmMedium === 'facebook' ||
+        utmMedium === 'paidsocial' ||
+        ref.includes('facebook.com') ||
+        ref.includes('instagram.com')
+      ) {
+        return 'fb_ads';
+      }
+      return 'all';
+    }
+
+    function readState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function writeState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function pickVariant(key, choices, queryOverride) {
+      const qs = new URLSearchParams(window.location.search);
+      const forced = qs.get(queryOverride);
+      if (forced && choices.includes(forced)) return forced;
+      const state = readState();
+      if (state[key] && choices.includes(state[key])) return state[key];
+      const chosen = choices[Math.random() < 0.5 ? 0 : 1];
+      state[key] = chosen;
+      writeState(state);
+      return chosen;
+    }
+
+    const channel = detectChannel();
+    const topVariant = pickVariant('top_cta', ['diagnosis', 'free_demo'], 'ab_top');
+    const bottomVariant = pickVariant('bottom_copy', ['diagnosis', 'order_system'], 'ab_bottom');
+
+    window.__pmV9Ab = {
+      channel,
+      topVariant,
+      bottomVariant,
+      track(events) {
+        try {
+          const payload = JSON.stringify({ channel, events });
+          if (navigator.sendBeacon) {
+            const blob = new Blob([payload], { type: 'application/json' });
+            navigator.sendBeacon('/api/home-ab-track', blob);
+          } else {
+            fetch('/api/home-ab-track', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              keepalive: true,
+            }).catch(() => {});
+          }
+        } catch {}
+      },
+    };
+
+    // Apply Top CTA variant
+    const topCta = document.getElementById('v9TopNavCta');
+    if (topCta) {
+      topCta.textContent = TOP_COPY[topVariant];
+      topCta.setAttribute('data-ab-variant', topVariant);
+    }
+
+    // Apply Bottom Form variant (heading + submit button)
+    const bottomHeading = document.getElementById('v9BottomFormTitle');
+    const bottomSubmit = document.getElementById(isRu ? 'ruSubmitBtn' : 'v6SubmitBtn');
+    if (bottomHeading) bottomHeading.textContent = BOTTOM_COPY[bottomVariant].heading;
+    if (bottomSubmit) {
+      const span = bottomSubmit.querySelector('span');
+      if (span) span.textContent = BOTTOM_COPY[bottomVariant].btn;
+    }
+
+    // Record impressions once per page view
+    window.__pmV9Ab.track([
+      { experiment: 'top_cta', variant: topVariant, metric: 'impression' },
+      { experiment: 'bottom_copy', variant: bottomVariant, metric: 'impression' },
+      { experiment: 'lead_source', variant: 'hero_cta', metric: 'impression' },
+      { experiment: 'lead_source', variant: 'simple', metric: 'impression' },
+    ]);
+
+    // Modal open / close logic
+    const modal = document.getElementById('v9LeadModal');
+    const closeBtn = document.getElementById('v9ModalClose');
+    const modalBackdrop = modal?.querySelector('[data-close-v9-modal]');
+    const modalTitle = document.getElementById('v9ModalTitle');
+    const modalSubmitSpan = document.querySelector('#v9mSubmitBtn span');
+
+    function openModal() {
+      if (!modal) return;
+      if (modalTitle) modalTitle.textContent = TOP_COPY[topVariant];
+      if (modalSubmitSpan) modalSubmitSpan.textContent = copy.submitText;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const firstInput = document.getElementById('v9m-name');
+      if (firstInput) setTimeout(() => firstInput.focus(), 60);
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    if (topCta) {
+      topCta.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.__pmV9Ab.track([
+          { experiment: 'top_cta', variant: topVariant, metric: 'click' },
+          { experiment: 'lead_source', variant: 'hero_cta', metric: 'click' },
+        ]);
+        openModal();
+      });
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+    });
+
+    // Modal form submission -> /api/contact + AB conversion
+    const modalForm = document.getElementById('v9ModalForm');
+    if (modalForm) {
+      modalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('v9m-name');
+        const phoneEl = document.getElementById('v9m-phone');
+        const vertEl = document.getElementById('v9m-vertical');
+        const privEl = document.getElementById('v9m-privacy');
+        const btn = document.getElementById('v9mSubmitBtn');
+        const status = document.getElementById('v9mFormStatus');
+
+        const checks = [
+          { el: nameEl, err: 'v9m-name-err', ok: nameEl.value.trim().length > 1 },
+          { el: phoneEl, err: 'v9m-phone-err', ok: /^[0-9\-+() ]{9,15}$/.test(phoneEl.value.trim()) },
+          { el: vertEl, err: 'v9m-vertical-err', ok: vertEl.value.trim().length > 1 },
+          { el: privEl, err: 'v9m-privacy-err', ok: privEl.checked },
+        ];
+        let valid = true;
+        checks.forEach((c) => {
+          const errEl = document.getElementById(c.err);
+          if (c.el.type !== 'checkbox') c.el.classList.toggle('err', !c.ok);
+          if (errEl) errEl.classList.toggle('show', !c.ok);
+          if (!c.ok) valid = false;
+        });
+        if (!valid) return;
+
+        btn.disabled = true;
+        btn.querySelector('span').textContent = copy.sendingText;
+        status.className = 'form-status';
+
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: nameEl.value.trim(),
+              phone: phoneEl.value.trim(),
+              email: '',
+              vertical: vertEl.value.trim(),
+              verticalLabel: vertEl.value.trim(),
+              pageUrl: window.location.href,
+              landingUrl: window.location.href,
+              source: isRu ? 'homepage_ru' : 'homepage',
+              formType: 'top_popup_modal',
+              ctaLabel: TOP_COPY[topVariant],
+              referrer: document.referrer || '',
+              language: navigator.language,
+              locale,
+              device: window.innerWidth < 768 ? 'Mob' : 'Desk',
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error('submit failed');
+          window.__pmV9Ab.track([
+            { experiment: 'top_cta', variant: topVariant, metric: 'conversion' },
+            { experiment: 'lead_source', variant: 'hero_cta', metric: 'conversion' },
+          ]);
+          if (window.fbq) fbq('track', 'Lead');
+          if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-706095450/ILkZCISTo9sCENrS2NAC' });
+          window.location.href = copy.thankYouHref;
+        } catch {
+          status.textContent = copy.errorText;
+          status.className = 'form-status error';
+          btn.disabled = false;
+          btn.querySelector('span').textContent = copy.submitText;
+        }
+      });
+    }
+  })();
+</script>
