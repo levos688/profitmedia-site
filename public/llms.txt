@@ -3,11 +3,13 @@
 > Profit Media is a digital marketing agency in Israel focused on turning ad budgets into closed deals for high-ticket businesses — not just lead forms in a report.
 
 ## What we do
-- Deal-from-ads system: paid campaigns + smart landing page tests + deals CRM + lead-quality feedback to Meta
-- Campaign management on Meta, Google, and additional channels when needed
-- Landing pages / quizzes with continuous block-level tests
-- Built-in CRM tracking by deal amount (kanban, follow-up reminders)
-- Lead quality signals returned to Facebook/Instagram so the algorithm learns from pipeline progress
+- ProfitMedia AI-CRM (Closed-Loop ROI system): paid campaigns + on-site A/B widgets + 24/7 Hebrew WhatsApp AI agent + self-booking calendar with Waze + deals CRM + offline conversion feedback to Meta and Google
+- On-site A/B testing of smart widgets and popups directly on the client's existing website (without third-party branding)
+- Natural Hebrew WhatsApp AI agent operating 24/7: answers questions, sends catalogs, qualifies buyers, and books appointments with 1-click human takeover
+- Self-booking calendar with automated reminders and 1-click Waze navigation links to cut no-shows
+- Two-way WhatsApp remarketing to past leads with time-limited, phone-locked single-use coupon codes
+- Ad-level attribution & offline conversion signals (meetings, closed deals, deal amounts) returned to Meta Conversions API and Google Ads so algorithms optimize for real buyers, not cheap forms
+- Flexible engagement: works as a front-end AI-CRM layer on top of existing campaigns/CRMs (no CRM replacement required) OR as a full end-to-end managed system, starting with a focused 30-day pilot (7–14 business days setup)
 
 ## Who we serve
 Profit Media works with high-ticket businesses that close sales through calls, WhatsApp, or meetings — not shopping carts.

@@ -7,7 +7,45 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /v2/
+Disallow: /v3/
+Disallow: /v4/
+Disallow: /v5/
+Disallow: /v6/
+Disallow: /v7/
+Disallow: /v8/
+Disallow: /v9/
 Disallow: /donhin/ab-stats
+Disallow: /donhin/
+Disallow: /adv_lp3/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /v2/
+Disallow: /v3/
+Disallow: /v4/
+Disallow: /v5/
+Disallow: /v6/
+Disallow: /v7/
+Disallow: /v8/
+Disallow: /v9/
+Disallow: /donhin/
+Disallow: /adv_lp3/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /v2/
+Disallow: /v3/
+Disallow: /v4/
+Disallow: /v5/
+Disallow: /v6/
+Disallow: /v7/
+Disallow: /v8/
+Disallow: /v9/
+Disallow: /prat/
+Disallow: /hatzara/
+Disallow: /ru/prat
+Disallow: /ru/hatzara
 Disallow: /donhin/
 Disallow: /adv_lp3/
 

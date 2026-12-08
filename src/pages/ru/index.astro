@@ -1,106 +1,2062 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import '../../styles/preview.css';
-import Header from '../../components/Header.astro';
-import PreviewHero from '../../components/preview/PreviewHero.astro';
-import HomeJsonLd from '../../components/HomeJsonLd.astro';
-import AgencyStats from '../../components/AgencyStats.astro';
-import DealsContrast from '../../components/deals/DealsContrast.astro';
-import DealsSystemProcess from '../../components/deals/system/DealsSystemProcess.astro';
-import DealsResults from '../../components/deals/DealsResults.astro';
-import TargetAudience from '../../components/TargetAudience.astro';
-import Clients from '../../components/Clients.astro';
-import NamedOffer from '../../components/NamedOffer.astro';
-import VideoTestimonials from '../../components/VideoTestimonials.astro';
-import PreviewPortfolio from '../../components/preview/PreviewPortfolio.astro';
-import PreviewFaq from '../../components/preview/PreviewFaq.astro';
-import BlogPreview from '../../components/BlogPreview.astro';
-import PreviewContactForm from '../../components/preview/PreviewContactForm.astro';
-import LeadCaptureModal from '../../components/preview/LeadCaptureModal.astro';
-import StickyMobileCta from '../../components/preview/StickyMobileCta.astro';
-import Footer from '../../components/Footer.astro';
-import { getContent } from '../../i18n/content';
+import { videoTestimonials } from '../../data/site';
+import { getBlogPosts } from '../../lib/blog';
 
-const locale = 'ru';
-const { home, ui } = getContent(locale);
-const contactCopy = {
-  quote: '«Когда реклама, страница и CRM связаны, видно, где инвестиции действительно создают встречи и сделки».',
-  quoteFooter: 'Так работает система, которая измеряет ценность, а не только лиды',
-  benefitsLabel: ui.modal.benefitsLabel,
-  benefits: ['Сопоставление расходов со встречами и сделками', 'Рекомендации по аналитике и оптимизации', 'Личный ответ в течение 24 часов'],
-  eyebrow: 'Без обязательств',
-  title: 'Оставьте контакты и получите бесплатную диагностику рекламы',
+const blogPosts = (await getBlogPosts('ru')).map(({ data }) => data).slice(0, 3);
+
+const waText = encodeURIComponent(
+  'Привет, Лев! Посмотрел сайт ProfitMedia, хочу обсудить диагностику и живое демо системы AI-CRM'
+);
+const waHref = `https://wa.me/972525938688?text=${waText}`;
+
+const namedLogos = [
+  { src: '/images/clients/02.svg', alt: 'Maccabi Health Services' },
+  { src: '/images/clients/03.svg', alt: 'Bhadrei Haredim' },
+  { src: '/images/clients/contact.svg', alt: 'Contact' },
+  { src: '/images/clients/05.svg', alt: 'Prog' },
+  { src: '/images/clients/06.svg', alt: 'Xtra Mile' },
+  { src: '/images/clients/07.svg', alt: 'Trilogy' },
+  { src: '/images/clients/08.svg', alt: 'Sano' },
+  { src: '/images/clients/09.svg', alt: 'Linkshake' },
+  { src: '/images/clients/sears2.svg', alt: 'Sears' },
+  { src: '/images/clients/activitec.png', alt: 'Activitec' },
+  { src: '/images/clients/13.svg', alt: 'Клиент ProfitMedia' },
+  { src: '/images/clients/14.svg', alt: 'Клиент ProfitMedia' },
+];
+
+const ruFaqs = [
+  {
+    q: 'У нас уже есть CRM или система бронирования — нужно ли их менять?',
+    a: 'Совсем нет. ProfitMedia AI-CRM работает как умный входной AI-слой поверх ваших текущих процессов. Система отвечает клиентам в WhatsApp 24/7, записывает на встречи и передаёт вашим менеджерам уже горячих клиентов, сохраняя точную привязку сделок к каждому объявлению.',
+  },
+  {
+    q: 'Не звучит ли WhatsApp AI-агент как шаблонный робот «нажмите 1»?',
+    a: 'Нет. Это живой AI-агент, который ведёт естественный диалог на иврите или русском, отвечает на профессиональные вопросы, отправляет каталог и бронирует слот в календаре. В любой момент ваш менеджер может подключиться к переписке одним кликом.',
+  },
+  {
+    q: 'Сколько времени занимает запуск и сколько нужно моего времени?',
+    a: 'Инфраструктура уже готова и работает в Израиле. От вас требуется всего ~30 минут на старте — остальную настройку сценариев, каталога, календаря и связки с Meta/Google мы берём на себя за 7–14 рабочих дней, после чего стартует 30-дневный пилот.',
+  },
+  {
+    q: 'Как убедиться, что система работает, без годового контракта?',
+    a: 'Мы начинаем с 30-дневного пилота на одном направлении или кампании — без годового обязательства. Через месяц вместе смотрим реальные цифры: скорость ответа, количество встреч, реальную стоимость сделки (CAC) и продажи.',
+  },
+  {
+    q: 'Можно ли подключить только слой AI-CRM без смены текущего рекламного агентства?',
+    a: 'Да. У нас два понятных трека: установка только слоя AI-CRM поверх вашей текущей рекламы (A/B-виджеты, WhatsApp AI 24/7, календарь + Waze и сквозная аналитика) или полная система, где ProfitMedia также ведёт рекламу в Meta и Google.',
+  },
+  {
+    q: 'Почему низкая цена лида (CPL) — это ловушка для бизнеса?',
+    a: 'Дешёвый лид часто закрывается в 3–4 раза хуже и заваливает отдел продаж пустыми звонками. В ProfitMedia мы измеряем всю цепочку до денег: стоимость встречи, реальную стоимость сделки (CAC) и выручку в разрезе каждой аудитории и объявления.',
+  },
+  {
+    q: 'Как работает обратная передача данных из CRM в Meta и Google?',
+    a: 'Когда заявка переходит в назначенную встречу или закрытую сделку (с суммой), система автоматически отправляет сигнал конверсии в Meta Conversions API (CAPI) и Google Offline Conversions. Алгоритмы начинают искать похожих покупателей, а не просто любителей заполнять формы.',
+  },
+  {
+    q: 'Сколько стоит работа и какой рекламный бюджет нужен?',
+    a: 'Стоимость зависит от объёма заявок и выбранного трека (только слой AI-CRM или полная система с ведением рекламы). Рекламный бюджет вы оплачиваете напрямую Meta и Google со своего аккаунта. Максимальный ROI получают бизнесы от 100+ обращений или с медиабюджетом от ₪8,000+/мес.',
+  },
+  {
+    q: 'Даёте ли вы гарантию продаж?',
+    a: 'Мы не даём пустых обещаний без аудита цифр — в B2B это красный флаг. Мы гарантируем прозрачную сквозную аналитику до каждого объявления, мгновенный WhatsApp AI 24/7, постоянные A/B-тесты и оптимизацию строго на реальные сделки.',
+  },
+  {
+    q: 'Что именно я получу на бесплатной диагностике и демо?',
+    a: 'Короткий 15-минутный созвон (ответ в течение 24 часов): разбор, где именно сегодня утекает бюджет на дешёвых лидах и вечерних заявках, плюс живая демонстрация WhatsApp AI-агента и календаря с Waze — без обязательств.',
+  },
+];
+
+const jsonLdGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://profitmedia.co.il/#organization',
+      name: 'Profit Media',
+      alternateName: 'ProfitMedia AI-CRM',
+      url: 'https://profitmedia.co.il/ru/',
+      logo: 'https://profitmedia.co.il/images/logo-white.svg',
+      telephone: '+972-52-593-8688',
+      email: 'info@profitmedia.co.il',
+      areaServed: { '@type': 'Country', name: 'Israel' },
+      founder: { '@id': 'https://profitmedia.co.il/#founder' },
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://profitmedia.co.il/#founder',
+      name: 'Лев Осиновский',
+      alternateName: 'Lev Usinovsky',
+      jobTitle: 'Основатель Profit Media, эксперт по AI-CRM и рекламе на сделки в Израиле',
+      image: 'https://profitmedia.co.il/images/about/lev-usinovsky.webp',
+      url: 'https://profitmedia.co.il/ru/about',
+      worksFor: { '@id': 'https://profitmedia.co.il/#organization' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://profitmedia.co.il/ru/#website',
+      url: 'https://profitmedia.co.il/ru/',
+      name: 'Profit Media — система AI-CRM для сделок из рекламы в Израиле',
+      inLanguage: 'ru-IL',
+      publisher: { '@id': 'https://profitmedia.co.il/#organization' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://profitmedia.co.il/ru/#faq',
+      mainEntity: ruFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
 };
 ---
 
-<Layout
-  title={home.seo.title}
-  description={home.seo.description}
-  canonical={home.seo.canonical}
-  preloadImage="/images/hero/photo-min.svg"
-  locale={locale}
-  routeId="home"
->
-  <HomeJsonLd slot="head" locale={locale} content={home} />
-  <div
-    class="preview-page"
-    data-lead-page
-    data-locale={locale}
-    data-lead-source="homepage"
-    data-lead-source-prefix="home"
-    data-thank-you="/ru/thank-you"
-  >
-    <Header locale={locale} routeId="home" nav={home.nav} cta={home.cta} />
-    <main id="main-content">
-      <PreviewHero content={home.hero} illustrationAlt="Иллюстрация цифровой рекламы" />
-      <AgencyStats
-        stats={home.agencyStats}
-        title="Опыт и результаты в цифрах"
-        ariaLabel="Показатели Profit Media"
-      />
-      <DealsContrast content={home.dealsContrast} versusLabel="и" />
-      <DealsSystemProcess sectionId="how-it-works" content={home.dealsProcess} locale={locale} />
-      <DealsResults content={home.dealsResults} chartLabel="Сравнение количества сделок в месяц до и после" />
-      <NamedOffer content={home.namedOffer} fallbackCta={home.cta} includesTitle={ui.sections.offerIncludes} />
-      <Clients
-        logos={home.clientLogos}
-        title={ui.sections.clients}
-        ariaLabel={ui.accessibility.carouselClients}
-        nextLabel={ui.accessibility.carouselNext}
-        previousLabel={ui.accessibility.carouselPrevious}
-      />
-      <TargetAudience content={home.targetAudience} outcomeLabel={ui.sections.audienceOutcome} />
-      <VideoTestimonials videos={home.videoTestimonials} title={ui.sections.videoTestimonials} videoPlayerLabel={ui.accessibility.videoPlayer} />
-      <PreviewPortfolio
-        landings={home.landings}
-        labels={ui.portfolio}
-        carouselLabel={ui.accessibility.carouselLandings}
-        nextLabel={ui.accessibility.carouselNext}
-        previousLabel={ui.accessibility.carouselPrevious}
-      />
-      <PreviewFaq items={home.faqs} title={ui.sections.faqTitle} subtitle={ui.sections.faqSubtitle} />
-      <PreviewContactForm
-        locale={locale}
-        cta={home.cta}
-        strings={ui.form}
-        thankYouUrl="/ru/thank-you"
-        privacyHref="/ru/prat"
-        copy={contactCopy}
-      />
-      <BlogPreview locale={locale} labels={ui.blog} />
-    </main>
-    <Footer locale={locale} routeId="home" />
-    <LeadCaptureModal
-      locale={locale}
-      strings={ui.form}
-      thankYouUrl="/ru/thank-you"
-      modal={ui.modal}
-      privacyHref="/ru/prat"
-    />
-    <StickyMobileCta
-      label={home.cta}
-      ariaLabel={ui.accessibility.ctaRegion}
-      opensLeadModal
-    />
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="pm-release" content="2026-12-08-v9-launch-ru" />
+  <meta name="pm-turnstile-site-key" content={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''} />
+  <title>Profit Media — система AI-CRM и оптимизация рекламы на сделки в Израиле</title>
+  <meta
+    name="description"
+    content="Оптимизация на реальные сделки, а не на цену лида: сквозная аналитика до объявления, WhatsApp AI 24/7, A/B-виджеты на текущий сайт, календарь с Waze и возврат данных в Meta и Google."
+  />
+  <link rel="canonical" href="https://profitmedia.co.il/ru/" />
+  <link rel="alternate" hreflang="he" href="https://profitmedia.co.il/" />
+  <link rel="alternate" hreflang="ru" href="https://profitmedia.co.il/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://profitmedia.co.il/" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site context" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:locale:alternate" content="he_IL" />
+  <meta property="og:site_name" content="Profit Media" />
+  <meta property="og:title" content="Profit Media — система AI-CRM и оптимизация рекламы на сделки" />
+  <meta property="og:description" content="Сквозная аналитика до объявления, WhatsApp AI 24/7, самозапись + Waze и обучение алгоритмов Meta и Google на реальных сделках." />
+  <meta property="og:url" content="https://profitmedia.co.il/ru/" />
+  <meta property="og:image" content="https://profitmedia.co.il/icons/site-icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Profit Media — система AI-CRM для сделок из рекламы" />
+  <meta name="twitter:description" content="Оптимизация на сделки (CAC), WhatsApp AI 24/7 и 30-дневный пилот без годового договора." />
+  <meta name="twitter:image" content="https://profitmedia.co.il/icons/site-icon.png" />
+
+  <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/site-icon.png?v=3" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3" />
+  <meta name="theme-color" content="#060912" />
+
+  <!-- Google Analytics 4 + Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V1VC7NHQRZ"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-V1VC7NHQRZ', { page_language: 'ru' });
+    window.gtag('config', 'AW-706095450');
+  </script>
+
+  <!-- Meta Pixel + Server-Side Meta CAPI + Contact Click Lead Tracking -->
+  <script is:inline>
+    (function (pixelId, gadsLabel) {
+      var loaded = false;
+      function readCookie(name) {
+        var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : '';
+      }
+      function sendCapi(event, eventId) {
+        fetch('/api/meta-event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event: event,
+            eventId: eventId,
+            pageUrl: location.href,
+            tracking: { fbp: readCookie('_fbp'), fbc: readCookie('_fbc') },
+          }),
+        }).catch(function () {});
+      }
+      function loadPixel() {
+        if (loaded) return;
+        loaded = true;
+        !function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+          t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', pixelId);
+        var pageViewEventId = '';
+        try { pageViewEventId = crypto.randomUUID(); } catch (e) { pageViewEventId = String(Date.now()); }
+        fbq('track', 'PageView', {}, { eventID: pageViewEventId });
+        sendCapi('PageView', pageViewEventId);
+        document.addEventListener('click', function (ev) {
+          var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]') : null;
+          if (!link) return;
+          if (window.fbq) fbq('track', 'Lead');
+          if (window.gtag && gadsLabel) window.gtag('event', 'conversion', { send_to: gadsLabel });
+        });
+      }
+      loadPixel();
+    })('176544999928090', 'AW-706095450/ILkZCISTo9sCENrS2NAC');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=176544999928090&ev=PageView&noscript=1" alt="" />
+  </noscript>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+
+  <style is:inline>
+    :root {
+      --bg-obsidian: #060912;
+      --bg-indigo: #0c1326;
+      --bg-plum: #131129;
+      --surface: #11192e;
+      --surface-2: #18223d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f5f7fc;
+      --text-2: #b4c0d6;
+      --text-muted: #8290ab;
+
+      --pm-pink: #e70092;
+      --pm-orange: #f05213;
+      --pm-grad: linear-gradient(135deg, #f05213 0%, #e70092 100%);
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --green: #10b981;
+      --green-bright: #34d399;
+      --wa-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --red-soft: #f87171;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-obsidian);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body { background: var(--bg-obsidian); color: var(--text); line-height: 1.58; overflow-x: hidden; }
+    section[id] { scroll-margin-top: 104px; }
+    ::selection { background: rgba(231, 0, 146, 0.36); color: #ffffff; }
+    :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #060912; }
+    ::-webkit-scrollbar-thumb { background: #2c3854; border-radius: 99px; }
+
+    .num { font-variant-numeric: tabular-nums; display: inline-block; }
+
+    .scroll-track { position: fixed; top: 0; right: 0; left: 0; height: 3px; z-index: 120; pointer-events: none; }
+    .scroll-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pm-orange), var(--pm-pink), var(--blue)); transform-origin: left center; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); position: relative; z-index: 2; }
+
+    /* ================= NAVBAR ================= */
+    .nav-wrap { position: fixed; top: 14px; right: 0; left: 0; z-index: 100; padding: 0 clamp(14px, 3.5vw, 44px); pointer-events: none; }
+    .nav-bar {
+      max-width: 1240px; margin: 0 auto; height: 64px; padding: 0 20px; border-radius: 999px;
+      background: rgba(11, 16, 30, 0.88); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.13); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.46);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; pointer-events: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #ffffff; flex-shrink: 0; }
+    .brand img { height: 30px; width: auto; display: block; }
+    .brand-sep { width: 1px; height: 18px; background: var(--border-strong); }
+    .brand-tag { font-weight: 800; font-size: 0.84rem; color: var(--text-2); letter-spacing: 0.04em; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--text-2); font-weight: 700; font-size: 0.9rem; transition: color 0.2s ease; white-space: nowrap; }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-links a.nav-ai-link { color: var(--green-bright); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-pill { text-decoration: none; color: var(--text-2); font-size: 0.82rem; font-weight: 800; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-strong); }
+    .lang-pill:hover { color: #ffffff; }
+    .nav-btn {
+      background: var(--pm-grad); color: #ffffff; padding: 9px 18px; border-radius: 999px;
+      font-weight: 800; font-size: 0.86rem; text-decoration: none; white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(231, 0, 146, 0.28); transition: transform 0.2s var(--ease-out), filter 0.2s ease;
+    }
+    .nav-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .menu-toggle { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.06); color: #ffffff; cursor: pointer; align-items: center; justify-content: center; }
+    .mobile-drawer {
+      display: none; max-width: 1240px; margin: 10px auto 0; padding: 16px; border-radius: 22px;
+      background: rgba(11, 16, 30, 0.97); border: 1px solid var(--border-strong); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      pointer-events: auto; flex-direction: column; gap: 4px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { text-decoration: none; color: #e2e8f0; font-weight: 700; font-size: 1rem; padding: 11px 14px; border-radius: 10px; }
+
+    /* ================= BUTTONS ================= */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--pm-grad); color: #ffffff; text-decoration: none; font-weight: 800; font-size: 1rem;
+      padding: 15px 28px; border-radius: 999px; border: none; cursor: pointer; font-family: inherit;
+      box-shadow: 0 12px 30px rgba(231, 0, 146, 0.3); transition: transform 0.25s var(--ease-out), filter 0.2s ease;
+    }
+    .btn-brand:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--wa-grad); color: #ffffff; text-decoration: none; font-weight: 800; font-size: 0.98rem;
+      padding: 15px 26px; border-radius: 999px; border: none; cursor: pointer; font-family: inherit;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.28); transition: transform 0.25s var(--ease-out), filter 0.2s ease;
+    }
+    .btn-wa:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .btn-glass {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.07); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.96rem;
+      padding: 14px 24px; border-radius: 999px; border: 1px solid var(--border-strong); cursor: pointer; font-family: inherit;
+      transition: background 0.2s ease, transform 0.25s var(--ease-out);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+
+    /* ================= 1. HERO ================= */
+    .hero { position: relative; padding: 126px 0 68px; background: var(--bg-obsidian); overflow: hidden; }
+    .vol-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.9; }
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 55% at 78% 40%, rgba(59, 130, 246, 0.12), transparent 68%),
+        radial-gradient(ellipse 50% 45% at 20% 20%, rgba(231, 0, 146, 0.11), transparent 68%),
+        radial-gradient(circle at 50% 45%, transparent 18%, rgba(6, 9, 18, 0.78) 80%, #060912 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+    .hero-h1 { font-size: clamp(2.4rem, 4.6vw, 4.15rem); font-weight: 800; line-height: 1.07; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 20px; text-wrap: balance; }
+    .hero-h1 .win { color: var(--green-bright); }
+    .hero-h1 .dim { color: #71809e; text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, 0.8); text-decoration-thickness: 3px; }
+    .hero-sub { font-size: clamp(1.04rem, 1.38vw, 1.2rem); color: var(--text-2); line-height: 1.65; max-width: 53ch; margin-bottom: 28px; }
+    .hero-sub strong { color: #ffffff; }
+    .hero-micro { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+    .hero-proof-row {
+      margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; font-size: 0.92rem; color: var(--text-muted); font-weight: 600;
+    }
+    .hero-proof-row strong { color: #ffffff; font-weight: 800; }
+
+    .tilt-scene { perspective: 1100px; }
+    .hero-card {
+      background: rgba(17, 25, 46, 0.9); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; padding: 28px;
+      box-shadow: 0 34px 84px rgba(0, 0, 0, 0.65); transform-style: preserve-3d; will-change: transform;
+    }
+    .hc-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border); gap: 10px; }
+    .live-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 700; color: var(--green-bright); background: transparent; padding: 0; white-space: nowrap; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-bright); flex-shrink: 0; }
+
+    .curve-draw { stroke-dasharray: 520; stroke-dashoffset: 520; animation: drawCurve 1.3s var(--ease-out) 0.2s forwards; }
+    .curve-fade { opacity: 0; animation: fadeIn 0.7s ease 0.65s forwards; }
+    @keyframes drawCurve { to { stroke-dashoffset: 0; } }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .curve-draw { stroke-dashoffset: 0; animation: none; } .curve-fade { opacity: 1; animation: none; } }
+
+    .hc-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .hc-kpi { padding: 14px 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border); }
+    .hc-kpi-lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .hc-kpi-val { font-size: 1.38rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
+
+    /* ================= LOGOS ================= */
+    .logos-band { padding: 28px 0 36px; border-top: 1px solid var(--border); background: var(--bg-obsidian); overflow: hidden; position: relative; }
+    .logos-label { text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 18px; }
+    .logos-marquee-wrap { position: relative; width: 100%; overflow: hidden; }
+    .logos-marquee-wrap::before, .logos-marquee-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: clamp(56px, 10vw, 150px); z-index: 3; pointer-events: none; }
+    .logos-marquee-wrap::before { left: 0; background: linear-gradient(90deg, var(--bg-obsidian) 0%, transparent 100%); }
+    .logos-marquee-wrap::after { right: 0; background: linear-gradient(270deg, var(--bg-obsidian) 0%, transparent 100%); }
+    .logos-marquee { width: 100%; mix-blend-mode: screen; }
+    .logos-track { display: flex; align-items: center; width: max-content; animation: logoMarquee 40s linear infinite; }
+    .logos-marquee:hover .logos-track { animation-play-state: paused; }
+    .logos-group { display: flex; align-items: center; gap: clamp(32px, 4.5vw, 58px); padding-right: clamp(32px, 4.5vw, 58px); }
+    .logo-item { flex: 0 0 auto; height: 68px; display: flex; align-items: center; justify-content: center; }
+    .logo-item img { height: 68px; width: auto; max-width: 160px; object-fit: contain; display: block; filter: grayscale(100%) invert(100%) contrast(1.9) brightness(1.28); opacity: 0.82; transition: opacity 0.25s ease; }
+    .logo-item:hover img { opacity: 1; }
+    @keyframes logoMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .logos-track { animation: none; } }
+
+    /* ================= SECTIONS ================= */
+    .sec { padding: clamp(70px, 8vw, 108px) 0; position: relative; border-top: 1px solid var(--border); }
+    .sec-obsidian { background: var(--bg-obsidian); }
+    .sec-indigo { background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(59, 130, 246, 0.11), transparent 65%), var(--bg-indigo); }
+    .sec-plum { background: radial-gradient(ellipse 65% 45% at 80% 10%, rgba(231, 0, 146, 0.11), transparent 65%), var(--bg-plum); }
+
+    .h2-title { font-size: clamp(1.9rem, 3.5vw, 2.95rem); font-weight: 800; line-height: 1.11; letter-spacing: -0.028em; margin-bottom: 14px; color: #ffffff; text-wrap: balance; }
+    .h2-sub { font-size: clamp(1rem, 1.3vw, 1.15rem); max-width: 66ch; line-height: 1.62; color: var(--text-2); }
+
+    /* ================= 2. FIELD PROOF ================= */
+    .ab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+    .aud-card { border-radius: 24px; padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .aud-card.trap { background: rgba(239, 68, 68, 0.07); border: 1px solid rgba(239, 68, 68, 0.36); }
+    .aud-card.winner { background: linear-gradient(160deg, rgba(16, 185, 129, 0.14) 0%, rgba(17, 25, 46, 0.95) 70%); border: 1px solid rgba(52, 211, 153, 0.55); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42); }
+    .aud-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); gap: 10px; flex-wrap: wrap; }
+    .aud-name { font-size: 1.22rem; font-weight: 800; color: #ffffff; }
+    .aud-tag { font-size: 0.84rem; font-weight: 700; }
+    .trap .aud-tag { color: #fca5a5; }
+    .winner .aud-tag { color: var(--green-bright); }
+    .aud-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .aud-box { padding: 14px 16px; border-radius: 14px; background: rgba(6, 9, 18, 0.52); border: 1px solid var(--border); }
+    .aud-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+    .aud-val { font-size: clamp(1.6rem, 2.5vw, 2.15rem); font-weight: 800; line-height: 1.1; }
+    .aud-sub-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 13px; border-radius: 14px; text-align: center; }
+    .trap .aud-sub-row { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); }
+    .winner .aud-sub-row { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.26); }
+    .aud-sub-mid { border-right: 1px solid var(--border); border-left: 1px solid var(--border); }
+    .aud-sub-lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 2px; }
+    .winner .aud-sub-lbl { color: #a7f3d0; }
+    .aud-sub-val { font-size: 1.2rem; font-weight: 800; color: #ffffff; }
+    .aud-bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; }
+    .aud-bar-track { height: 11px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .aud-bar-fill { height: 100%; border-radius: 99px; width: 0%; transition: width 1s var(--ease-out); }
+    .trap .aud-bar-fill { background: #ef4444; }
+    .winner .aud-bar-fill { background: linear-gradient(90deg, #10b981, #60a5fa); }
+    .aud-verdict { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: 14px; font-size: 0.92rem; line-height: 1.56; font-weight: 600; }
+    .trap .aud-verdict { background: rgba(239, 68, 68, 0.13); color: #fecaca; }
+    .winner .aud-verdict { background: rgba(16, 185, 129, 0.15); color: #d1fae5; }
+
+    .named-row { margin-top: 24px; display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 22px; }
+    .aran-card {
+      padding: 28px 30px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(231, 0, 146, 0.13), rgba(17, 25, 46, 0.96) 55%, rgba(59, 130, 246, 0.13));
+      border: 1px solid rgba(231, 0, 146, 0.36);
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+    }
+    .aran-infographic { background: rgba(6, 9, 18, 0.56); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .ski-card {
+      padding: 26px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border-strong);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+
+    /* ================= 3. 60-SEC INTERACTIVE AI AUDIT ================= */
+    .ai-magnet-shell { margin-top: 38px; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: stretch; }
+    .ai-chat-card {
+      background: rgba(14, 21, 39, 0.94); border: 1px solid rgba(52, 211, 153, 0.36); border-radius: 26px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 76px rgba(0, 0, 0, 0.55);
+    }
+    .ai-chat-head {
+      padding: 16px 22px; background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(59, 130, 246, 0.14));
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .ai-progress-track { height: 4px; background: rgba(255, 255, 255, 0.08); width: 100%; }
+    .ai-progress-bar { height: 100%; width: 25%; background: linear-gradient(90deg, #f05213, #e70092, #34d399); transition: width 0.4s var(--ease-out); }
+    .ai-chat-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 300px; }
+    .ai-bubble { max-width: 92%; padding: 13px 16px; border-radius: 16px; font-size: 0.96rem; line-height: 1.55; animation: fadeIn 0.28s ease; }
+    .ai-bubble.bot { align-self: flex-start; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-strong); color: #f1f5f9; border-top-left-radius: 4px; }
+    .ai-bubble.user { align-self: flex-end; background: linear-gradient(135deg, rgba(240, 82, 19, 0.25), rgba(231, 0, 146, 0.28)); border: 1px solid rgba(231, 0, 146, 0.48); color: #ffffff; font-weight: 700; border-top-right-radius: 4px; }
+    .ai-options-wrap { padding: 16px 22px 20px; border-top: 1px solid var(--border); background: rgba(6, 9, 18, 0.52); }
+    .ai-options-label { font-size: 0.9rem; color: #ffffff; font-weight: 800; margin-bottom: 12px; }
+    .ai-options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ai-opt-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+      padding: 13px 16px; border-radius: 12px; background: rgba(59, 130, 246, 0.14);
+      border: 1.5px solid rgba(96, 165, 250, 0.44); color: #ffffff; font-family: inherit;
+      font-size: 0.92rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+    }
+    .ai-opt-btn:hover { background: var(--pm-grad); border-color: transparent; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(231, 0, 146, 0.34); }
+    .ai-opt-btn svg { flex-shrink: 0; opacity: 0.85; transition: transform 0.2s var(--ease-out); }
+    .ai-opt-btn:hover svg { transform: translateX(3px); opacity: 1; }
+
+    .ai-report-card {
+      background: linear-gradient(155deg, rgba(24, 34, 61, 0.94), rgba(11, 16, 30, 0.97));
+      border: 1px solid var(--border-strong); border-radius: 26px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .ai-report-card.ready { border-color: rgba(52, 211, 153, 0.58); box-shadow: 0 28px 80px rgba(16, 185, 129, 0.16); }
+    .ai-report-metric { padding: 16px 18px; border-radius: 16px; background: rgba(6, 9, 18, 0.56); border: 1px solid var(--border); }
+    .ai-recs-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .ai-recs-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.93rem; color: #e2e8f0; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .ai-recs-list li:last-child { border-bottom: none; }
+
+    /* ================= 4. RED OCEAN VS BLUE OCEAN ================= */
+    .ocean-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 38px; }
+    .ocean-card { border-radius: 22px; padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; gap: 14px; }
+    .ocean-card.red { background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.26); }
+    .ocean-card.blue { background: linear-gradient(155deg, rgba(16, 185, 129, 0.1) 0%, rgba(17, 25, 46, 0.96) 65%, rgba(59, 130, 246, 0.09) 100%); border: 1px solid rgba(52, 211, 153, 0.36); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
+    .ocean-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .ocean-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; line-height: 1.56; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .ocean-list li:last-child { border-bottom: none; padding-bottom: 4px; }
+    .ocean-card.red .ocean-list li { color: #fecaca; }
+    .ocean-card.blue .ocean-list li { color: #ecfdf5; }
+    .strike-cliche { text-decoration: line-through; text-decoration-color: rgba(248, 113, 113, 0.85); color: #fda4af; font-weight: 800; }
+
+    /* ================= 5. CLOSED-LOOP ORBIT ================= */
+    .loop-showcase {
+      margin-top: 38px; background: rgba(17, 25, 46, 0.9); border: 1px solid var(--border-strong);
+      border-radius: 28px; padding: clamp(24px, 4vw, 46px); box-shadow: 0 36px 90px rgba(0, 0, 0, 0.58);
+      position: relative; overflow: hidden;
+    }
+    .loop-orbit-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.82; }
+    .orbit-flow { stroke-dasharray: 12 12; animation: orbitRun 16s linear infinite; }
+    @keyframes orbitRun { to { stroke-dashoffset: -240; } }
+    @media (prefers-reduced-motion: reduce) { .orbit-flow { animation: none; } }
+
+    .loop-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 236px 1fr; grid-template-rows: auto auto auto; gap: 20px; align-items: center; justify-items: center; }
+    .loop-node { width: 100%; max-width: 390px; padding: 18px 20px; border-radius: 18px; border: 1.5px solid var(--border-strong); text-align: center; background: #10182b; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42); }
+    .loop-node.n1 { grid-column: 1 / 4; grid-row: 1; border-color: #3b82f6; background: #0e1933; }
+    .loop-node.n2 { grid-column: 3; grid-row: 2; border-color: #10b981; background: #07281e; }
+    .loop-node.n3 { grid-column: 1 / 4; grid-row: 3; border-color: #60a5fa; background: #131e38; }
+    .loop-node.n4 { grid-column: 1; grid-row: 2; border-color: #e70092; background: #2c0d24; }
+    .loop-step-badge { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); font-size: 0.84rem; font-weight: 800; margin-right: 8px; color: #ffffff; }
+    .loop-node-title { font-size: 1.04rem; font-weight: 800; color: #ffffff; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+    .loop-node-sub { font-size: 0.88rem; font-weight: 600; }
+    .loop-node.n1 .loop-node-sub { color: #93c5fd; }
+    .loop-node.n2 .loop-node-sub { color: #6ee7b7; }
+    .loop-node.n3 .loop-node-sub { color: #bfdbfe; }
+    .loop-node.n4 .loop-node-sub { color: #f9a8d4; }
+    .loop-center { grid-column: 2; grid-row: 2; width: 210px; height: 210px; border-radius: 50%; background: rgba(10, 14, 24, 0.97); border: 1.5px solid rgba(255, 255, 255, 0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+
+    /* ================= 6. 4 COMPONENTS ================= */
+    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
+    .comp-card { background: rgba(17, 25, 46, 0.92); border: 1px solid var(--border-strong); border-radius: 24px; padding: clamp(22px, 2.8vw, 30px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); }
+    .comp-step { font-size: 0.82rem; font-weight: 800; color: var(--blue-bright); margin-bottom: 6px; }
+    .comp-h3 { font-size: 1.28rem; font-weight: 800; color: #ffffff; line-height: 1.22; margin-bottom: 8px; }
+    .comp-p { font-size: 0.94rem; color: var(--text-2); line-height: 1.58; }
+
+    .wa-phone { background: #0b141a; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .wa-bar { background: #1f2c34; padding: 11px 15px; display: flex; align-items: center; justify-content: space-between; color: #eef3f6; }
+    .wa-user { display: flex; align-items: center; gap: 10px; }
+    .wa-av { width: 32px; height: 32px; border-radius: 50%; background: var(--pm-grad); display: grid; place-items: center; font-weight: 800; font-size: 0.8rem; color: #fff; flex-shrink: 0; }
+    .wa-msgs { padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+    .w-msg { max-width: 88%; padding: 8px 12px; border-radius: 12px; font-size: 0.86rem; line-height: 1.46; color: #eef3f6; }
+    .w-msg.in { background: #202c33; align-self: flex-start; border-top-left-radius: 4px; }
+    .w-msg.out { background: #005c4b; align-self: flex-end; border-top-right-radius: 4px; }
+    .w-t { display: block; font-size: 0.68rem; color: rgba(238, 243, 246, 0.65); margin-top: 3px; text-align: right; }
+    .waze-chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; padding: 4px 10px; border-radius: 8px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; font-size: 0.78rem; font-weight: 700; }
+
+    .cal-slot-btn { padding: 10px; text-align: center; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-strong); color: var(--text-2); font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .cal-slot-btn:hover { border-color: var(--blue-bright); color: #ffffff; }
+    .cal-slot-btn.active { background: var(--blue); border-color: var(--blue); color: #ffffff; font-weight: 800; }
+
+    /* ================= 7. FUNNEL + ROI CALCULATOR ================= */
+    .leaks-calc-grid { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 24px; margin-top: 38px; align-items: stretch; }
+    .funnel-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .funnel-stage { margin-bottom: 10px; }
+    .funnel-stage-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    .funnel-bar-bg { height: 28px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); overflow: hidden; display: flex; align-items: center; }
+    .funnel-bar-fill { height: 100%; border-radius: 10px; display: flex; align-items: center; padding: 0 10px; font-size: 0.82rem; font-weight: 800; color: #ffffff; }
+    .funnel-drop { font-size: 0.82rem; font-weight: 700; color: #fca5a5; margin: 4px 0 12px; display: flex; align-items: center; gap: 6px; }
+
+    .calc-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .sl-group { margin-bottom: 18px; }
+    .sl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 10px; }
+    .sl-label { font-size: 0.94rem; font-weight: 700; color: #e2e8f0; }
+    .sl-val { font-size: 1.34rem; font-weight: 800; color: var(--blue-bright); }
+    input[type="range"] { -webkit-appearance: none; width: 100%; height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; border: 3px solid var(--pm-pink); cursor: pointer; }
+    .calc-outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .calc-mini { padding: 13px 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border); }
+    .calc-hero-res { padding: 18px 20px; border-radius: 18px; background: linear-gradient(135deg, rgba(231, 0, 146, 0.18), rgba(59, 130, 246, 0.2)); border: 1px solid rgba(231, 0, 146, 0.44); }
+
+    /* ================= 8. ROADMAP + TRACKS ================= */
+    .roadmap-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 34px; margin-bottom: 34px; }
+    .roadmap-step { padding: 18px 16px; border-radius: 18px; background: rgba(17, 25, 46, 0.92); border: 1px solid var(--border-strong); display: flex; flex-direction: column; gap: 8px; }
+    .roadmap-num { font-size: 0.92rem; font-weight: 800; color: var(--blue-bright); letter-spacing: 0.04em; line-height: 1; }
+    .roadmap-title { font-size: 0.98rem; font-weight: 800; color: #ffffff; line-height: 1.25; }
+    .roadmap-desc { font-size: 0.84rem; color: var(--text-2); line-height: 1.48; }
+
+    .tracks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .track-card { background: rgba(17, 25, 46, 0.9); border: 1px solid var(--border-strong); border-radius: 24px; padding: clamp(26px, 3.2vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .track-card.featured { background: linear-gradient(155deg, rgba(231, 0, 146, 0.13) 0%, rgba(17, 25, 46, 0.96) 52%, rgba(59, 130, 246, 0.14) 100%); border-color: rgba(231, 0, 146, 0.5); }
+    .arch-mini { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-radius: 14px; background: rgba(6, 9, 18, 0.62); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 800; margin-bottom: 14px; flex-wrap: wrap; }
+    .arch-node { padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.07); color: #e2e8f0; }
+    .arch-node.accent { background: rgba(16, 185, 129, 0.2); color: var(--green-bright); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .arch-node.pink { background: rgba(231, 0, 146, 0.2); color: #f9a8d4; border: 1px solid rgba(231, 0, 146, 0.4); }
+    .track-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .track-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.94rem; color: var(--text-2); line-height: 1.52; }
+    .track-list strong { color: #ffffff; }
+
+    .deliverable-stack { margin-top: 24px; padding: 24px 26px; border-radius: 22px; background: rgba(17, 25, 46, 0.88); border: 1px solid rgba(59, 130, 246, 0.34); }
+    .deliverable-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .deliv-item { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); font-size: 0.88rem; color: #e2e8f0; display: flex; align-items: flex-start; gap: 9px; line-height: 1.48; }
+
+    .risk-bar { margin-top: 22px; padding: 18px 24px; border-radius: 18px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.34); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.93rem; font-weight: 700; color: #d1fae5; }
+    .risk-items { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+    .risk-item { display: inline-flex; align-items: center; gap: 7px; }
+
+    /* ================= 9. VERTICALS + FOUNDER + VIDEOS + FAQ + BLOG ================= */
+    .v-pills { display: inline-flex; gap: 6px; padding: 6px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px; margin: 24px 0 32px; flex-wrap: wrap; }
+    .v-pill { border: none; background: transparent; font-family: inherit; font-size: 0.92rem; font-weight: 700; color: var(--text-2); padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .v-pill:hover { color: #ffffff; }
+    .v-pill.active { background: var(--pm-grad); color: #ffffff; }
+    .v-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: clamp(28px, 5vw, 56px); align-items: center; }
+    .v-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin-top: 18px; }
+    .v-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; color: #e2e8f0; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .v-list li:last-child { border-bottom: none; }
+
+    .founder-card { display: grid; grid-template-columns: 210px 1fr; gap: clamp(24px, 4vw, 44px); align-items: center; padding: clamp(26px, 4vw, 40px); border-radius: 26px; background: linear-gradient(145deg, rgba(24, 34, 61, 0.92), rgba(13, 19, 38, 0.96)); border: 1px solid var(--border-strong); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45); }
+    .founder-photo { width: 210px; height: 210px; border-radius: 20px; object-fit: cover; object-position: top center; border: 1px solid rgba(255, 255, 255, 0.14); display: block; }
+    .founder-pills { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .founder-pill { font-size: 0.9rem; font-weight: 700; color: #e2e8f0; }
+
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 28px; margin-top: 34px; }
+    .video-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px; padding: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+    .video-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #0b101b; }
+    .video-trigger { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; display: block; }
+    .video-trigger img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.8); transition: transform 0.35s var(--ease-out); }
+    .video-trigger:hover img { transform: scale(1.03); }
+    .video-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 62px; height: 62px; border-radius: 50%; background: var(--pm-grad); color: #ffffff; display: grid; place-items: center; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .video-caption { margin-top: 10px; text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--text-2); }
+
+    .faq-accordion { margin-top: 34px; display: flex; flex-direction: column; gap: 10px; max-width: 900px; margin-inline: auto; }
+    .faq-item { border-radius: 16px; background: rgba(17, 25, 46, 0.88); border: 1px solid var(--border); transition: border-color 0.2s ease; }
+    .faq-item[open] { border-color: rgba(231, 0, 146, 0.48); background: rgba(24, 34, 61, 0.95); }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 1.04rem; font-weight: 800; color: #ffffff; user-select: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-icon { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-strong); display: grid; place-items: center; flex-shrink: 0; color: var(--blue-bright); transition: transform 0.25s var(--ease-out); }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--pm-grad); color: #ffffff; border-color: transparent; }
+    .faq-body { padding: 0 22px 20px; font-size: 0.96rem; color: var(--text-2); line-height: 1.66; }
+
+    .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 34px; }
+    .blog-card { border-radius: 20px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform 0.25s var(--ease-out), border-color 0.2s ease; }
+    .blog-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .blog-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .blog-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 10px; }
+    .blog-meta { font-size: 0.8rem; color: var(--blue-bright); font-weight: 700; }
+    .blog-card h3 { font-size: 1.06rem; font-weight: 800; color: #ffffff; line-height: 1.35; }
+    .blog-card p { font-size: 0.88rem; color: var(--text-2); line-height: 1.55; }
+
+    /* ================= 10. CLOSING + DARK-MAGENTA FORM CARD ================= */
+    .closing {
+      position: relative; padding: clamp(82px, 10vw, 128px) 0;
+      background:
+        radial-gradient(ellipse 65% 55% at 80% 80%, rgba(16, 185, 129, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 55% at 15% 25%, rgba(231, 0, 146, 0.2), transparent 65%),
+        linear-gradient(180deg, #0b1122 0%, #060912 100%);
+      border-top: 1px solid rgba(231, 0, 146, 0.28); overflow: hidden;
+    }
+    .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 52px); align-items: stretch; }
+    .pilot-box {
+      padding: clamp(28px, 3.6vw, 40px); border-radius: 26px;
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.14) 0%, rgba(17, 25, 46, 0.94) 65%);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+    }
+    .pilot-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .pilot-list li { display: flex; align-items: flex-start; gap: 10px; color: #e2f5ee; font-size: 0.96rem; font-weight: 600; }
+    .channels-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
+    .ch-pill { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 0.88rem; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.06); color: #ffffff; transition: background 0.2s ease, transform 0.2s var(--ease-out); }
+    .ch-pill:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
+    .ch-pill.wa { background: var(--wa-grad); border-color: transparent; }
+
+    .diag-form-card {
+      padding: clamp(28px, 3.6vw, 40px); border-radius: 26px;
+      background: linear-gradient(155deg, rgba(231, 0, 146, 0.16) 0%, rgba(17, 25, 46, 0.96) 58%);
+      color: #ffffff; border: 1px solid rgba(231, 0, 146, 0.44);
+      box-shadow: 0 28px 74px rgba(0, 0, 0, 0.52);
+    }
+    .form-field { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.88rem; font-weight: 800; color: #e2e8f0; margin-bottom: 6px; }
+    .form-input {
+      width: 100%; padding: 14px 16px; border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22); background: #f1f5f9;
+      color: #0c1220; font-family: inherit; font-size: 1rem; font-weight: 700; outline: none;
+      text-align: left; transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-input::placeholder { color: #64748b; font-weight: 500; }
+    .form-input:focus { border-color: var(--pm-pink); background: #ffffff; box-shadow: 0 0 0 3px rgba(231, 0, 146, 0.28); }
+    .form-input.err { border-color: #f87171; background: #fef2f2; }
+    .form-err { color: #fca5a5; font-size: 0.84rem; font-weight: 700; margin-top: 5px; display: none; }
+    .form-err.show { display: block; }
+    .privacy-row { display: flex; align-items: flex-start; gap: 10px; font-size: 0.84rem; color: #cbd5e1; margin: 14px 0 18px; cursor: pointer; }
+    .privacy-row input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--pm-pink); }
+    .privacy-row a { color: #93c5fd; text-decoration: underline; font-weight: 700; }
+    .form-status { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; display: none; }
+    .form-status.error { display: block; background: rgba(239, 68, 68, 0.16); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.4); }
+
+    footer { padding: 34px 0; border-top: 1px solid var(--border); background: #04060b; font-size: 0.88rem; color: var(--text-muted); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { color: var(--text-2); text-decoration: none; font-weight: 600; }
+    .foot-links a:hover { color: #ffffff; }
+
+    .mobile-sticky-cta { display: none; position: fixed; bottom: 0; right: 0; left: 0; z-index: 95; padding: 10px 14px; background: rgba(11, 16, 30, 0.96); backdrop-filter: blur(18px); border-top: 1px solid var(--border-strong); gap: 10px; }
+    .mobile-sticky-cta a { flex: 1; text-align: center; padding: 12px 14px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; text-decoration: none; color: #ffffff; }
+    .mobile-sticky-wa { background: var(--wa-grad); }
+    .mobile-sticky-diag { background: var(--pm-grad); }
+
+    @media (max-width: 1120px) { .nav-links { display: none; } .menu-toggle { display: inline-flex; } .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deliverable-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 980px) {
+      .hero-grid, .ab-grid, .named-row, .aran-card, .ai-magnet-shell, .ocean-grid, .comp-grid, .leaks-calc-grid, .tracks-grid, .v-grid, .blog-grid, .contact-split { grid-template-columns: 1fr; }
+      .loop-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .loop-node.n1, .loop-node.n2, .loop-node.n3, .loop-node.n4, .loop-center { grid-column: 1; grid-row: auto; }
+      .loop-orbit-svg { display: none; }
+      .founder-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .founder-pills { justify-content: center; }
+    }
+    @media (max-width: 768px) { .mobile-sticky-cta { display: flex; } footer { padding-bottom: 84px; } }
+    @media (max-width: 600px) {
+      .hc-kpis, .aud-metrics, .calc-outputs, .roadmap-grid, .deliverable-grid, .channels-4, .ai-options-grid { grid-template-columns: 1fr; }
+      .arch-mini { justify-content: flex-start; gap: 6px; padding: 10px 12px; font-size: 0.72rem; }
+      .arch-node { padding: 4px 8px; }
+      .video-grid { grid-template-columns: minmax(0, 300px); }
+      .brand-tag, .brand-sep, .lang-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-track" aria-hidden="true"><div class="scroll-fill" id="scrollFill"></div></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <div class="nav-wrap">
+    <header class="nav-bar">
+      <a href="#top" class="brand">
+        <img src="/images/logo-white.svg" alt="Profit Media" />
+        <span class="brand-sep"></span>
+        <span class="brand-tag">AI-CRM</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#deal-opt">Результаты</a>
+        <a href="#ai-audit" class="nav-ai-link">AI-диагностика</a>
+        <a href="#stages">Как работает</a>
+        <a href="/ru/blog">Блог</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/" class="lang-pill">עברית</a>
+        <a href="#contact" class="nav-btn">Аудит + демо</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Мобильное меню">
+      <a href="#deal-opt">Результаты и кейсы</a>
+      <a href="#ai-audit">AI-диагностика (60 сек)</a>
+      <a href="#stages">Как работает система</a>
+      <a href="#calculator">Калькулятор ROI</a>
+      <a href="#faq">Частые вопросы</a>
+      <a href="/ru/blog">Блог</a>
+      <a href="/">עברית</a>
+    </nav>
   </div>
-</Layout>
+
+  <main id="top">
+
+    <!-- ================= 1. HERO ================= -->
+    <section class="hero">
+      <canvas id="heroCanvas" class="vol-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-h1">
+              Оптимизация на <span class="win">сделки</span>.<br />
+              А не на <span class="dim">цену лида</span>.
+            </h1>
+            <p class="hero-sub">
+              Система AI-CRM от ProfitMedia отслеживает каждого клиента <strong>до конкретной аудитории и объявления</strong>, отвечает в WhatsApp AI круглосуточно (24/7) — и обучает алгоритмы Meta и Google приводить реальных покупателей вместо дешёвых лидов, которые не закрываются.
+            </p>
+            <div class="btn-row">
+              <a href="#ai-audit" class="btn-brand">
+                <span>Пройти AI-диагностику (60 сек)</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+              </a>
+              <a href="#deal-opt" class="btn-glass">Смотреть реальные цифры</a>
+            </div>
+            <div class="hero-micro">Без ввода контактов заранее — персональный план на экране сразу + живое демо бесплатно</div>
+            <div class="hero-proof-row">
+              <span><strong>223+</strong> клиентов в Израиле</span>
+              <span><strong>₪6M+</strong> рекламных бюджетов</span>
+              <span><strong>Aran Cucine:</strong> более <strong>₪450K</strong>/мес на пике</span>
+            </div>
+          </div>
+
+          <div class="tilt-scene">
+            <div class="hero-card" id="tiltCard">
+              <div class="hc-top">
+                <div>
+                  <div style="font-weight:800; font-size:1.04rem; color:#ffffff;">Оптимизация по закрытым сделкам</div>
+                  <div style="font-size:0.82rem; color:var(--text-muted);">Сквозная аналитика до каждого объявления</div>
+                </div>
+                <span class="live-pill"><span class="status-dot"></span>Активно 24/7</span>
+              </div>
+
+              <svg viewBox="0 0 420 206" width="100%" style="display:block; overflow:visible;">
+                <defs>
+                  <linearGradient id="gFillRu" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+                  </linearGradient>
+                  <linearGradient id="gStrokeRu" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f05213" />
+                    <stop offset="50%" stop-color="#e70092" />
+                    <stop offset="100%" stop-color="#34d399" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="44" x2="420" y2="44" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                <line x1="0" y1="100" x2="420" y2="100" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                <line x1="0" y1="156" x2="420" y2="156" stroke="rgba(255,255,255,0.12)" />
+                <path d="M 10 152 C 110 150, 210 148, 404 144" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6 6" />
+                <text x="404" y="182" text-anchor="end" fill="#94a3b8" font-size="13" font-weight="700">Оптимизация на цену лида (CPL)</text>
+                <path class="curve-fade" d="M 10 152 C 95 144, 165 116, 240 84 C 305 56, 355 40, 404 30 L 404 162 L 10 162 Z" fill="url(#gFillRu)" />
+                <path class="curve-draw" d="M 10 152 C 95 144, 165 116, 240 84 C 305 56, 355 40, 404 30" fill="none" stroke="url(#gStrokeRu)" stroke-width="4.5" stroke-linecap="round" />
+                <g class="curve-fade">
+                  <circle cx="404" cy="30" r="15" fill="rgba(52,211,153,0.22)" />
+                  <circle cx="404" cy="30" r="6" fill="#34d399" />
+                </g>
+                <text class="curve-fade" x="378" y="16" text-anchor="end" fill="#ffffff" font-size="14.5" font-weight="800">Оптимизация на сделки (CAC)</text>
+              </svg>
+
+              <div class="hc-kpis">
+                <div class="hc-kpi">
+                  <div class="hc-kpi-lbl">Рост продаж</div>
+                  <div class="hc-kpi-val" style="color:var(--green-bright);"><span class="num">×3–4</span></div>
+                </div>
+                <div class="hc-kpi">
+                  <div class="hc-kpi-lbl">Стоимость сделки (CAC)</div>
+                  <div class="hc-kpi-val" style="color:var(--blue-bright);">в <span class="num">3.4</span>× ниже</div>
+                </div>
+                <div class="hc-kpi">
+                  <div class="hc-kpi-lbl">Ответ клиентам</div>
+                  <div class="hc-kpi-val"><span class="num">24/7</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOGOS ================= -->
+    <section class="logos-band" aria-label="Клиенты ProfitMedia">
+      <div class="container">
+        <div class="logos-label">Более 223 компаний и брендов в Израиле уже работали с ProfitMedia</div>
+      </div>
+      <div class="logos-marquee-wrap">
+        <div class="logos-marquee">
+          <div class="logos-track">
+            <div class="logos-group">
+              {namedLogos.map((logo) => (
+                <div class="logo-item"><img src={logo.src} alt={logo.alt} loading="lazy" /></div>
+              ))}
+            </div>
+            <div class="logos-group" aria-hidden="true">
+              {namedLogos.map((logo) => (
+                <div class="logo-item"><img src={logo.src} alt="" loading="lazy" /></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. FIELD PROOF ================= -->
+    <section class="sec sec-indigo" id="deal-opt">
+      <div class="container">
+        <h2 class="h2-title">
+          Реальные данные: когда лид дороже на 53%, но сделка <span style="color:var(--green-bright);">дешевле в 3.4 раза</span>
+        </h2>
+        <p class="h2-sub">
+          Без сквозной аналитики до каждого объявления невозможно увидеть, что «дешёвый лид» в отчёте на деле обходится бизнесу в разы дороже на каждой закрытой сделке.
+        </p>
+
+        <div class="ab-grid" id="abCaseBox">
+          <div class="aud-card trap">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="aud-top">
+                <div class="aud-name">Объявление A — «Дешёвый лид»</div>
+                <span class="aud-tag">Выглядит победителем в обычном отчёте</span>
+              </div>
+              <div class="aud-metrics">
+                <div class="aud-box"><div class="aud-lbl">Цена лида (CPL)</div><div class="aud-val" style="color:var(--blue-bright);">₪49</div></div>
+                <div class="aud-box"><div class="aud-lbl">Реальная цена сделки (CAC)</div><div class="aud-val" style="color:var(--red-soft);">₪2,692</div></div>
+              </div>
+              <div class="aud-sub-row">
+                <div><div class="aud-sub-lbl">Бюджет</div><div class="aud-sub-val">₪10,769</div></div>
+                <div class="aud-sub-mid"><div class="aud-sub-lbl">Лидов в отдел</div><div class="aud-sub-val">219</div></div>
+                <div><div class="aud-sub-lbl">Сделок</div><div class="aud-sub-val" style="color:var(--red-soft);">4</div></div>
+              </div>
+              <div>
+                <div class="aud-bar-head"><span style="color:var(--text-2);">Конверсия из лида во встречу</span><span style="color:var(--red-soft);">30.6%</span></div>
+                <div class="aud-bar-track"><div class="aud-bar-fill" data-w="31%"></div></div>
+              </div>
+            </div>
+            <div class="aud-verdict">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.4" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="9" /><line x1="5.6" y1="5.6" x2="18.4" y2="18.4" /></svg>
+              <span>Объявление даёт сделки — но обходится <strong>в 3.4 раза дороже на каждую сделку</strong> и заваливает отдел продаж 219 звонками.</span>
+            </div>
+          </div>
+
+          <div class="aud-card winner">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="aud-top">
+                <div class="aud-name">Объявление B — «Лид дороже на 53%»</div>
+                <span class="aud-tag">В 3.4× выгоднее по сделке</span>
+              </div>
+              <div class="aud-metrics">
+                <div class="aud-box"><div class="aud-lbl">Цена лида (CPL)</div><div class="aud-val" style="color:#fbbf24;">₪75</div></div>
+                <div class="aud-box"><div class="aud-lbl">Реальная цена сделки (CAC)</div><div class="aud-val" style="color:var(--green-bright);">₪799</div></div>
+              </div>
+              <div class="aud-sub-row">
+                <div><div class="aud-sub-lbl">Бюджет</div><div class="aud-sub-val">₪3,997</div></div>
+                <div class="aud-sub-mid"><div class="aud-sub-lbl">Лидов в отдел</div><div class="aud-sub-val">53</div></div>
+                <div><div class="aud-sub-lbl">Сделок</div><div class="aud-sub-val" style="color:var(--green-bright);">5</div></div>
+              </div>
+              <div>
+                <div class="aud-bar-head"><span style="color:var(--text-2);">Конверсия из лида во встречу</span><span style="color:var(--green-bright);">50.9%</span></div>
+                <div class="aud-bar-track"><div class="aud-bar-fill" data-w="88%"></div></div>
+              </div>
+            </div>
+            <div class="aud-verdict">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Обычное агентство выключило бы его из-за цены лида. На деле оно принесло <strong>больше сделок за половину бюджета</strong> и в 4 раза меньше нагрузки.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="named-row">
+          <div class="aran-card">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <h3 style="font-size:clamp(1.38rem, 2.1vw, 1.8rem); font-weight:800; color:#ffffff;">
+                Aran Cucine: от единичных сделок в месяц до пиков 10+ сделок
+              </h3>
+              <p style="color:var(--text-2); font-size:0.94rem; line-height:1.6;">
+                После запуска и поэтапного внедрения AI-CRM сеть итальянских кухонь перешла от месяцев с 0–4 сделками к двузначным пикам свыше 10 сделок и оборотам более ₪450,000 в месяц — на том же рекламном бюджете.
+              </p>
+              <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                <a href="/ru/blog/kejs-aran-cucine" class="btn-glass" style="padding:10px 18px; font-size:0.86rem;">Читать полный кейс →</a>
+                <span style="font-size:0.8rem; color:var(--text-muted);">Пиковые обороты: <strong style="color:var(--green-bright);">более ₪450K/мес</strong></span>
+              </div>
+            </div>
+
+            <div class="aran-infographic">
+              <div style="font-size:0.82rem; font-weight:800; color:#e2e8f0; margin-bottom:10px; text-align:center;">Сделок в месяц на том же бюджете</div>
+              <svg viewBox="0 0 260 154" width="100%" role="img" aria-label="Рост с 0-4 сделок до 10+ сделок в месяц">
+                <defs>
+                  <linearGradient id="aranBarRu" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="100%" stop-color="#3b82f6" />
+                  </linearGradient>
+                </defs>
+                <line x1="20" y1="122" x2="240" y2="122" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+                <rect x="44" y="88" width="58" height="34" rx="8" fill="#334155" />
+                <text x="73" y="78" text-anchor="middle" fill="#94a3b8" font-size="16" font-weight="800">0–4</text>
+                <text x="73" y="142" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="700">До</text>
+                <path d="M 114 96 Q 130 60 148 44" fill="none" stroke="#e70092" stroke-width="2.5" stroke-dasharray="4 3" />
+                <polygon points="151,40 142,42 148,50" fill="#e70092" />
+                <rect x="158" y="24" width="58" height="98" rx="8" fill="url(#aranBarRu)" />
+                <text x="187" y="16" text-anchor="middle" fill="#34d399" font-size="18" font-weight="800">10+</text>
+                <text x="187" y="142" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Пики с AI-CRM</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="ski-card">
+            <div>
+              <div style="font-size:0.84rem; font-weight:800; color:var(--blue-bright);">SKI VIP Travel</div>
+              <div style="font-size:2.9rem; font-weight:800; color:var(--green-bright); line-height:1.05; margin:12px 0 6px;">-46%</div>
+              <div style="font-weight:800; color:#ffffff; margin-bottom:12px;">Снижение цены качественного лида</div>
+              <p style="font-size:0.93rem; color:#d4dce9; line-height:1.6; font-style:italic;">«Мы снизили стоимость лида на 46% за счёт точного таргетинга и постоянной оптимизации кампаний. Рекомендую всем, кто хочет больше клиентов за меньшие деньги.»</p>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); border-top:1px solid var(--border); padding-top:12px;">
+              Игорь Шапиро • SKI VIP Travel
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. 60-SEC AI DIAGNOSTIC ================= -->
+    <section class="sec sec-plum" id="ai-audit">
+      <div class="container">
+        <div style="max-width:780px;">
+          <span class="live-pill" style="margin-bottom:14px;"><span class="status-dot"></span>Интерактивная AI-диагностика • без ввода контактов заранее</span>
+          <h2 class="h2-title">Живая AI-диагностика вашей воронки — узкое горлышко и план действий за 60 секунд</h2>
+          <p class="h2-sub">
+            Вместо догадок, почему реклама не окупается — ответьте на 4 коротких вопроса нажатием кнопок и сразу получите на экране диагноз, оценку потерь и 3 конкретных шага для роста.
+          </p>
+        </div>
+
+        <div class="ai-magnet-shell">
+          <div class="ai-chat-card">
+            <div class="ai-chat-head">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="wa-av" style="width:36px; height:36px; font-size:0.85rem;">AI</div>
+                <div>
+                  <div style="font-weight:800; color:#ffffff; font-size:0.96rem;">AI-диагност ProfitMedia</div>
+                  <div style="font-size:0.78rem; color:var(--green-bright); font-weight:700;" id="aiStepLabel">Шаг 1 из 4 • выберите ответ ниже</div>
+                </div>
+              </div>
+              <button type="button" id="aiResetBtn" class="btn-glass" style="padding:7px 14px; font-size:0.8rem;">Начать заново ↺</button>
+            </div>
+            <div class="ai-progress-track"><div class="ai-progress-bar" id="aiProgressBar"></div></div>
+            <div class="ai-chat-body" id="aiChatFeed"></div>
+            <div class="ai-options-wrap">
+              <div class="ai-options-label" id="aiOptionsLabel">Нажмите на подходящий вариант, чтобы начать →</div>
+              <div class="ai-options-grid" id="aiOptionsGrid"></div>
+            </div>
+          </div>
+
+          <div class="ai-report-card" id="aiReportCard">
+            <div id="aiReportContent">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+                <span style="font-size:0.82rem; font-weight:800; color:var(--blue-bright);">Персональный отчёт (обновляется живо)</span>
+                <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Без паролей и доступов</span>
+              </div>
+              <h3 style="font-size:1.35rem; font-weight:800; color:#ffffff; margin-bottom:10px;">Ваш персональный отчёт появится здесь сразу после 4 ответов</h3>
+              <p style="font-size:0.94rem; color:var(--text-2); line-height:1.62; margin-bottom:16px;">Ответьте на 4 коротких вопроса, чтобы увидеть:</p>
+              <ul class="ai-recs-list">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Главное узкое горлышко</strong>, которое съедает ваш рекламный бюджет</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Оценку ежемесячных потерь выручки</strong> по вашей нише и объёму</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>План из 3 шагов + рекомендуемый трек</strong> с отправкой Льву в WhatsApp в 1 клик</span></li>
+              </ul>
+            </div>
+            <div style="padding-top:14px; border-top:1px solid var(--border); font-size:0.83rem; color:var(--text-muted);">
+              Именно такой интерактивный AI-прогрев мы можем внедрить и для ваших клиентов перед звонком продажника.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. RED OCEAN VS BLUE OCEAN ================= -->
+    <section class="sec sec-obsidian" id="blue-ocean">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="h2-title">Почему бизнес застревает в <span style="color:var(--red-soft);">старом рынке</span> — и как работает <span style="color:var(--green-bright);">ProfitMedia</span></h2>
+          <p class="h2-sub">
+            Обычные агентства конкурируют за «лид по ₪4». Мы работаем в Blue Ocean: замкнутый цикл от клика до денег в кассе.
+          </p>
+        </div>
+
+        <div class="ocean-grid">
+          <div class="ocean-card red">
+            <div class="aud-top">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:40px; height:40px; border-radius:50%; background:rgba(239,68,68,0.18); border:1.5px solid rgba(248,113,113,0.6); display:grid; place-items:center; flex-shrink:0;" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5"><circle cx="12" cy="12" r="9.5" /><line x1="5.3" y1="5.3" x2="18.7" y2="18.7" /></svg>
+                </span>
+                <div>
+                  <div class="aud-name">Старый рынок (Red Ocean)</div>
+                  <div style="font-size:0.8rem; color:#fca5a5; font-weight:700;">Гонка за дешёвым лидом</div>
+                </div>
+              </div>
+              <span class="aud-tag" style="color:#fca5a5;">Обычное агентство</span>
+            </div>
+            <ul class="ocean-list">
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(239,68,68,0.16)" stroke="#f87171" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><line x1="5.3" y1="5.3" x2="18.7" y2="18.7" /></svg><span><span class="strike-cliche">Гонятся за «лидом по ₪4»</span> — и заваливают отдел пустыми заявками.</span></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(239,68,68,0.16)" stroke="#f87171" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><line x1="5.3" y1="5.3" x2="18.7" y2="18.7" /></svg><span><span class="strike-cliche">Перезванивают только на следующее утро</span> — теряя 38% вечерних и выходных заявок.</span></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(239,68,68,0.16)" stroke="#f87171" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><line x1="5.3" y1="5.3" x2="18.7" y2="18.7" /></svg><span><span class="strike-cliche">Холодная форма на шаблонном лендинге</span> — клиент не получает ценности до звонка.</span></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(239,68,68,0.16)" stroke="#f87171" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><line x1="5.3" y1="5.3" x2="18.7" y2="18.7" /></svg><span><span class="strike-cliche">Нет связи между рекламой и CRM</span> — алгоритм Meta/Google продолжает вести холодный трафик.</span></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(239,68,68,0.16)" stroke="#f87171" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><line x1="5.3" y1="5.3" x2="18.7" y2="18.7" /></svg><span><span class="strike-cliche">Годовой ретейнер и младший менеджер</span> — месяцы оплаты без понимания CAC.</span></li>
+            </ul>
+          </div>
+
+          <div class="ocean-card blue">
+            <div class="aud-top">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:40px; height:40px; border-radius:50%; background:rgba(16,185,129,0.22); border:1.5px solid rgba(52,211,153,0.7); display:grid; place-items:center; flex-shrink:0;" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div>
+                  <div class="aud-name">Система ProfitMedia (Blue Ocean)</div>
+                  <div style="font-size:0.8rem; color:#6ee7b7; font-weight:700;">Оптимизация на реальные сделки</div>
+                </div>
+              </div>
+              <span class="aud-tag" style="color:var(--green-bright);">Замкнутый цикл ROI</span>
+            </div>
+            <ul class="ocean-list">
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><polyline points="8.2 12.4 10.8 15 16 9.5" /></svg><span><strong>Оптимизация на сделки и выручку (CAC)</strong> — бюджет идёт только туда, где есть продажи.</span></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><polyline points="8.2 12.4 10.8 15 16 9.5" /></svg><span><strong>WhatsApp AI-агент 24/7</strong> — отвечает за секунды, шлёт каталог и бронирует встречу + Waze.</span></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><polyline points="8.2 12.4 10.8 15 16 9.5" /></svg><span><strong>A/B-виджеты + AI-прогрев</strong> — клиент приходит на звонок уже тёплым.</span></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><polyline points="8.2 12.4 10.8 15 16 9.5" /></svg><span><strong>Передача конверсий в Meta CAPI и Google Offline</strong> — алгоритм учится находить покупателей.</span></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="9.5" /><polyline points="8.2 12.4 10.8 15 16 9.5" /></svg><span><strong>Пилот 30 дней + запуск за 7–14 дней</strong> — работа напрямую с основателем, 100% владение аккаунтами.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. CLOSED-LOOP ORBIT ================= -->
+    <section class="sec sec-indigo" id="loop-hero">
+      <div class="container">
+        <div style="text-align:center; max-width:780px; margin:0 auto;">
+          <h2 class="h2-title">Замкнутый цикл данных (Closed-Loop ROI)</h2>
+          <p class="h2-sub" style="margin:0 auto;">
+            Каждая заявка, диалог в WhatsApp, встреча и закрытая сделка возвращаются в рекламный алгоритм — превращая рекламу в управляемый двигатель продаж.
+          </p>
+        </div>
+
+        <div class="loop-showcase">
+          <svg class="loop-orbit-svg" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bigLoopGradRu" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f05213" />
+                <stop offset="35%" stop-color="#e70092" />
+                <stop offset="70%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <rect x="130" y="70" width="740" height="320" rx="160" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12" />
+            <rect x="130" y="70" width="740" height="320" rx="160" fill="none" stroke="url(#bigLoopGradRu)" stroke-width="4" class="orbit-flow" />
+          </svg>
+
+          <div class="loop-grid">
+            <div class="loop-node n1">
+              <div class="loop-node-title"><span class="loop-step-badge">1</span>Реклама Meta &amp; Google + A/B-виджет</div>
+              <div class="loop-node-sub">Click-to-WhatsApp или умный виджет на ваш текущий сайт</div>
+            </div>
+            <div class="loop-node n4">
+              <div class="loop-node-title"><span class="loop-step-badge">4</span>Возврат конверсий</div>
+              <div class="loop-node-sub">Обучает алгоритм по реальным закрытым сделкам</div>
+            </div>
+            <div class="loop-center">
+              <div style="font-size:2.4rem; font-weight:800; color:#ffffff; line-height:1;">×3–4</div>
+              <div style="font-size:0.94rem; font-weight:800; color:var(--green-bright); margin-top:8px;">Оптимизация на сделки</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">до уровня объявления</div>
+            </div>
+            <div class="loop-node n2">
+              <div class="loop-node-title"><span class="loop-step-badge">2</span>WhatsApp AI-агент</div>
+              <div class="loop-node-sub">Живой диалог 24/7 • каталог • календарь + Waze</div>
+            </div>
+            <div class="loop-node n3">
+              <div class="loop-node-title"><span class="loop-step-badge">3</span>Учёт сделок и сумм в CRM</div>
+              <div class="loop-node-sub">Встреча • сделка закрыта • нецелевой • точная привязка к объявлению</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. 4 SYSTEM COMPONENTS ================= -->
+    <section class="sec sec-plum" id="stages">
+      <div class="container">
+        <h2 class="h2-title">4 компонента системы — как каждый из них приносит прибыль</h2>
+        <p class="h2-sub">Всё работает как единый механизм — от первого клика до повторных продаж по старой базе.</p>
+
+        <div class="comp-grid">
+          <div class="comp-card">
+            <div>
+              <div class="comp-step">Компонент 01 • Виджеты и A/B-тесты на сайте</div>
+              <h3 class="comp-h3">Больше заявок с текущего сайта — без переделки</h3>
+              <p class="comp-p">Живые A/B-тесты виджетов без чужих логотипов, напрямую связанные с WhatsApp AI и данными объявления.</p>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="padding:16px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid var(--border);">
+                <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Вариант A — обычная форма</div>
+                <div style="font-size:2rem; font-weight:800; color:var(--text-2); margin:6px 0;">4.2%</div>
+                <div style="height:7px; border-radius:99px; background:#1e293b; overflow:hidden;"><div style="width:42%; height:100%; background:#64748b;"></div></div>
+              </div>
+              <div style="padding:16px; border-radius:14px; background:rgba(231,0,146,0.13); border:1px solid rgba(231,0,146,0.44);">
+                <div style="font-size:0.8rem; color:#f472b6; font-weight:800;">Вариант B — умный виджет</div>
+                <div style="font-size:2rem; font-weight:800; color:#ffffff; margin:6px 0;">7.8%</div>
+                <div style="height:7px; border-radius:99px; background:rgba(255,255,255,0.12); overflow:hidden;"><div style="width:84%; height:100%; background:var(--pm-grad);"></div></div>
+                <div style="font-size:0.8rem; color:var(--green-bright); font-weight:800; margin-top:6px;">+85% больше обращений</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-card">
+            <div>
+              <div class="comp-step">Компонент 02 • Автономный ответ 24/7</div>
+              <h3 class="comp-h3">Естественный диалог в WhatsApp AI</h3>
+              <p class="comp-p">Задержка ответа на час снижает шанс сделки на 70%. AI отвечает мгновенно вечером и в шаббат, шлёт каталог и квалифицирует клиента.</p>
+            </div>
+            <div class="wa-phone">
+              <div class="wa-bar">
+                <div class="wa-user">
+                  <div class="wa-av">AI</div>
+                  <div>
+                    <div style="font-weight:800; font-size:0.88rem;">Агент WhatsApp AI</div>
+                    <div style="font-size:0.72rem; color:#8696a0;">Мгновенный ответ 24/7</div>
+                  </div>
+                </div>
+                <span class="status-dot"></span>
+              </div>
+              <div class="wa-msgs">
+                <div class="w-msg in">Здравствуйте, можно каталог и цены? <span class="w-t">22:34</span></div>
+                <div class="w-msg out">Конечно! Отправил актуальный каталог. Завтра свободно в 10:30 или 14:00 для короткого созвона — когда удобнее? <span class="w-t">22:34 ✓✓</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-card">
+            <div>
+              <div class="comp-step">Компонент 03 • Самозапись + Waze</div>
+              <h3 class="comp-h3">Календарь без ручной переписки и неявок</h3>
+              <p class="comp-p">Клиент сам выбирает удобное время встречи или приёма и получает автоматическое напоминание со ссылкой на Waze.</p>
+            </div>
+            <div style="background:#0b141a; border:1px solid rgba(59,130,246,0.34); border-radius:18px; padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:0.84rem;">
+                <strong style="color:#ffffff;">Нажмите на время для теста ↓</strong>
+                <span style="color:var(--blue-bright); font-weight:800;">Без участия менеджера</span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;">
+                <button type="button" class="cal-slot-btn" data-time="09:30">09:30</button>
+                <button type="button" class="cal-slot-btn active" data-time="11:00">11:00 ✓</button>
+                <button type="button" class="cal-slot-btn" data-time="12:30">12:30</button>
+                <button type="button" class="cal-slot-btn" data-time="14:00">14:00</button>
+                <button type="button" class="cal-slot-btn" data-time="16:00">16:00</button>
+                <button type="button" class="cal-slot-btn" data-time="17:30">17:30</button>
+              </div>
+              <div style="font-size:0.86rem; color:#e2e8f0;">
+                Авто-напоминание: <strong id="calSelectedText" style="color:var(--green-bright);">«Ждём вас завтра в 11:00!»</strong>
+                <div><span class="waze-chip">Прямая навигация в Waze в 1 клик</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-card">
+            <div>
+              <div class="comp-step">Компонент 04 • Деньги из текущей базы</div>
+              <h3 class="comp-h3">Ремаркетинг в WhatsApp + личные VIP-купоны</h3>
+              <p class="comp-p">Повторные сделки от клиентов, которые уже обращались раньше — без повторной оплаты рекламы, с одноразовым кодом на 48 часов.</p>
+            </div>
+            <div class="wa-phone">
+              <div class="wa-bar">
+                <div class="wa-user">
+                  <div class="wa-av">VIP</div>
+                  <div>
+                    <div style="font-weight:800; font-size:0.88rem;">Персональное предложение</div>
+                    <div style="font-size:0.72rem; color:#8696a0;">Одноразовый код • 48 часов</div>
+                  </div>
+                </div>
+                <span class="status-dot"></span>
+              </div>
+              <div class="wa-msgs">
+                <div class="w-msg out">Даниэль, для вас сохранён личный купон на ₪500:<br /><strong style="color:#7dd3fc;">VIP-4829 (действует 48 часов)</strong> <span class="w-t">10:15 ✓✓</span></div>
+                <div class="w-msg in">Отлично! Запишите на завтра в 11:30 <span class="w-t">10:17</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. FUNNEL + ROI CALCULATOR ================= -->
+    <section class="sec sec-indigo" id="calculator">
+      <div class="container">
+        <h2 class="h2-title">Калькулятор ROI: сколько денег вы экономите и возвращаете в месяц?</h2>
+        <p class="h2-sub">
+          Двигайте ползунки для прямого денежного расчёта: экономия на часах сотрудников + возврат выручки всего с 3% остывших обращений.
+        </p>
+
+        <div class="leaks-calc-grid">
+          <div class="funnel-card">
+            <div>
+              <div style="font-size:1.15rem; font-weight:800; color:#ffffff; margin-bottom:4px;">Как 100 обращений превращаются всего в 8 сделок</div>
+              <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:20px;">Инфографика утечки без слоя AI-CRM</div>
+
+              <div class="funnel-stage">
+                <div class="funnel-stage-head"><span>Входящие заявки (вы за них заплатили)</span><span style="color:var(--blue-bright);">100%</span></div>
+                <div class="funnel-bar-bg"><div class="funnel-bar-fill" style="width:100%; background:linear-gradient(90deg,#2563eb,#60a5fa);">100 заявок</div></div>
+                <div class="funnel-drop">↓ -38% написали вечером или в выходные без ответа</div>
+              </div>
+              <div class="funnel-stage">
+                <div class="funnel-stage-head"><span>Отдел перезвонил только назавтра</span><span>62%</span></div>
+                <div class="funnel-bar-bg"><div class="funnel-bar-fill" style="width:62%; background:#475569;">62</div></div>
+                <div class="funnel-drop">↓ -34% не взяли трубку или уже ушли к конкуренту</div>
+              </div>
+              <div class="funnel-stage">
+                <div class="funnel-stage-head"><span>Назначили встречу или визит</span><span>28%</span></div>
+                <div class="funnel-bar-bg"><div class="funnel-bar-fill" style="width:28%; background:#d97706;">28</div></div>
+                <div class="funnel-drop">↓ -20% неявки и холодные аудитории</div>
+              </div>
+              <div class="funnel-stage" style="margin-bottom:0;">
+                <div class="funnel-stage-head"><span>Реально закрытые сделки</span><span style="color:var(--red-soft);">~8%</span></div>
+                <div class="funnel-bar-bg"><div class="funnel-bar-fill" style="width:14%; min-width:54px; background:#dc2626;">~8</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <div>
+              <div class="sl-group">
+                <div class="sl-head"><label for="leadsRange" class="sl-label">Обращений / сообщений в месяц</label><span class="sl-val" id="leadsVal">600</span></div>
+                <input type="range" id="leadsRange" min="100" max="5000" step="50" value="600" />
+              </div>
+              <div class="sl-group">
+                <div class="sl-head"><label for="staffRange" class="sl-label">Менеджеров / администраторов</label><span class="sl-val" id="staffVal">4</span></div>
+                <input type="range" id="staffRange" min="1" max="30" step="1" value="4" />
+              </div>
+              <div class="sl-group" style="margin-bottom:0;">
+                <div class="sl-head"><label for="dealRange" class="sl-label">Средний чек сделки (₪)</label><span class="sl-val" id="dealVal">₪4,500</span></div>
+                <input type="range" id="dealRange" min="500" max="30000" step="500" value="4500" />
+              </div>
+            </div>
+
+            <div class="calc-outputs">
+              <div class="calc-mini">
+                <div style="font-size:0.78rem; color:var(--text-muted);">Экономия часов команды/мес</div>
+                <div style="font-size:1.3rem; font-weight:800; color:var(--blue-bright); margin-top:2px;" id="hoursSaved">192 ч</div>
+              </div>
+              <div class="calc-mini">
+                <div style="font-size:0.78rem; color:var(--text-muted);">Экономия на ФОТ/мес</div>
+                <div style="font-size:1.3rem; font-weight:800; color:var(--green-bright); margin-top:2px;" id="payrollSaved">₪13,440</div>
+              </div>
+            </div>
+
+            <div class="calc-hero-res">
+              <div style="font-size:0.86rem; color:#e2e8f0;">Потенциал дополнительной выручки в месяц</div>
+              <div style="font-size:clamp(1.9rem, 3vw, 2.55rem); font-weight:800; color:#ffffff; line-height:1.1; margin:4px 0 14px;" id="revRecovered">₪81,000</div>
+              <a id="calcWaBtn" href={waHref} target="_blank" rel="noopener" class="btn-wa" style="width:100%; justify-content:center; padding:13px 18px; font-size:0.93rem;">
+                <span id="calcWaText">Остановить утечку ₪81,000? Отправить цифры в WhatsApp</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. 5-STEP ROADMAP + 2 TRACKS ================= -->
+    <section class="sec sec-obsidian" id="tracks">
+      <div class="container">
+        <div style="max-width:820px;">
+          <span class="live-pill" style="margin-bottom:14px;"><span class="status-dot"></span>Запуск за 7–14 рабочих дней • 30-дневный пилот</span>
+          <h2 class="h2-title">Дорожная карта: от настройки до оптимизации на сделки</h2>
+          <p class="h2-sub">Не нужно увольнять текущее агентство и ломать CRM — 5 чётких шагов запуска с минимальной нагрузкой на вас.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-step"><div class="roadmap-num">01</div><div class="roadmap-title">Аудит утечек и стратегия</div><div class="roadmap-desc">Разбор текущих кампаний, времени ответа и объявлений, сливающих бюджет.</div></div>
+          <div class="roadmap-step"><div class="roadmap-num">02</div><div class="roadmap-title">A/B-виджеты на сайт</div><div class="roadmap-desc">Установка умных кнопок и прогрева поверх вашего текущего сайта.</div></div>
+          <div class="roadmap-step"><div class="roadmap-num">03</div><div class="roadmap-title">WhatsApp AI + Waze</div><div class="roadmap-desc">Обучение AI вашему каталогу, подключение календаря и напоминаний.</div></div>
+          <div class="roadmap-step"><div class="roadmap-num">04</div><div class="roadmap-title">CRM + Meta CAPI</div><div class="roadmap-desc">Привязка каждой сделки к объявлению и передача конверсий в алгоритм.</div></div>
+          <div class="roadmap-step"><div class="roadmap-num">05</div><div class="roadmap-title">Пилот 30 дней и рост</div><div class="roadmap-desc">Прозрачный отчёт по CAC и масштабирование прибыльных связок.</div></div>
+        </div>
+
+        <div class="tracks-grid">
+          <div class="track-card">
+            <div>
+              <div class="arch-mini">
+                <span class="arch-node">Ваша текущая реклама</span>
+                <span style="color:var(--text-muted);">→</span>
+                <span class="arch-node accent">+ слой AI-CRM</span>
+                <span style="color:var(--text-muted);">→</span>
+                <span class="arch-node">Сделки</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; color:var(--blue-bright); margin-bottom:6px;">Трек 1 • Только слой AI-CRM</div>
+              <h3 style="font-size:1.4rem; font-weight:800; color:#ffffff; margin-bottom:8px;">Уже есть агентство или кампании?</h3>
+              <p style="color:var(--text-2); font-size:0.94rem; line-height:1.6;">Ставим AI-слой и сквозную аналитику поверх текущей рекламы — без замены CRM и остановки кампаний.</p>
+              <ul class="track-list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Умные виджеты + A/B-тесты на текущем сайте</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>WhatsApp AI-агент 24/7 + календарь и Waze</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Ремаркетинг по старой базе с VIP-купонами</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Привязка сделок к объявлениям и передача в Meta/Google</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn-glass" style="justify-content:center; width:100%;">Обсудить пилот AI-CRM</a>
+          </div>
+
+          <div class="track-card featured">
+            <div>
+              <div class="arch-mini">
+                <span class="arch-node pink">Meta &amp; Google</span>
+                <span style="color:var(--text-muted);">→</span>
+                <span class="arch-node accent">AI-CRM + WhatsApp</span>
+                <span style="color:var(--text-muted);">↺</span>
+                <span class="arch-node accent">×3–4 сделки</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; color:#f472b6; margin-bottom:6px;">Трек 2 • Полная система (самый популярный)</div>
+              <h3 style="font-size:1.4rem; font-weight:800; color:#ffffff; margin-bottom:8px;">Реклама + AI-CRM + оптимизация на сделки</h3>
+              <p style="color:var(--text-2); font-size:0.94rem; line-height:1.6;">Единая ответственность от первого клика и креативов до реальных продаж в кассе.</p>
+              <ul class="track-list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Всё из Трека 1</strong> (AI-CRM, WhatsApp 24/7, календарь, купоны)</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Анализ конкурентов, усиление оффера и конверсионные креативы</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Ведение Meta и Google Ads в вашем рекламном аккаунте</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Оптимизация по стоимости встречи и реальной сделки (CAC)</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn-brand" style="justify-content:center; width:100%;">Получить аудит + живое демо (бесплатно) →</a>
+          </div>
+        </div>
+
+        <div class="deliverable-stack">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:1.12rem; font-weight:800; color:#ffffff;">Что конкретно вы получаете в 30-дневном пилоте</div>
+              <div style="font-size:0.86rem; color:var(--text-2);">6 осязаемых модулей, которые полностью принадлежат вам</div>
+            </div>
+            <span class="live-pill">Запуск за 7–14 рабочих дней</span>
+          </div>
+          <div class="deliverable-grid">
+            <div class="deliv-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Персональный WhatsApp AI-агент</strong> — говорит в стиле вашего бренда 24/7</span></div>
+            <div class="deliv-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Живые A/B-виджеты</strong> на вашем текущем сайте без его переделки</span></div>
+            <div class="deliv-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Календарь самозаписи + Waze</strong> для снижения неявок</span></div>
+            <div class="deliv-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Сквозная аналитика до объявления</strong> + Meta CAPI и Google Offline</span></div>
+            <div class="deliv-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>VIP-ремаркетинг в WhatsApp</strong> для возврата старых клиентов</span></div>
+            <div class="deliv-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Прозрачный разбор со Львом</strong> через 30 дней — решение по реальным сделкам</span></div>
+          </div>
+        </div>
+
+        <div class="risk-bar">
+          <div class="risk-items">
+            <span class="risk-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8"><polyline points="20 6 9 17 4 12" /></svg>Без годового контракта</span>
+            <span class="risk-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8"><polyline points="20 6 9 17 4 12" /></svg>100% владение аккаунтами и данными</span>
+            <span class="risk-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8"><polyline points="20 6 9 17 4 12" /></svg>От вас всего 30 минут на старте — мы настраиваем всё за 7–14 дней</span>
+          </div>
+          <span style="font-size:0.84rem; color:#a7f3d0;">Рекомендуемый медиабюджет: от ₪8,000+/мес</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. VERTICALS + FOUNDER + VIDEOS ================= -->
+    <section class="sec sec-indigo" id="verticals">
+      <div class="container">
+        <h2 class="h2-title">Не только для продаж — также для клиник, туризма и сервиса</h2>
+        <p class="h2-sub">Выберите вашу сферу и посмотрите живой пример диалога WhatsApp AI ↓</p>
+
+        <div class="v-pills" role="tablist">
+          <button type="button" class="v-pill active" data-v="travel" role="tab">Туризм</button>
+          <button type="button" class="v-pill" data-v="brands" role="tab">Бренды и сервис</button>
+          <button type="button" class="v-pill" data-v="dental" role="tab">Стоматологии и клиники</button>
+          <button type="button" class="v-pill" data-v="showroom" role="tab">Шоурумы и высокий чек</button>
+        </div>
+
+        <div class="v-grid">
+          <div id="vertText"></div>
+          <div class="wa-phone">
+            <div class="wa-bar">
+              <div class="wa-user">
+                <div class="wa-av" id="vAv">TR</div>
+                <div>
+                  <div style="font-weight:800; font-size:0.9rem;" id="vName"></div>
+                  <div style="font-size:0.74rem; color:#8696a0;">Мгновенный ответ 24/7 • без ожидания</div>
+                </div>
+              </div>
+              <span class="status-dot"></span>
+            </div>
+            <div class="wa-msgs" id="vChat"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-plum" id="founder">
+      <div class="container">
+        <div class="founder-card">
+          <img src="/images/about/lev-usinovsky.webp" alt="Лев Осиновский — основатель Profit Media" class="founder-photo" loading="lazy" />
+          <div>
+            <h2 style="font-size:clamp(1.6rem, 2.6vw, 2.2rem); font-weight:800; color:#ffffff; margin-bottom:10px;">
+              Лев Осиновский — основатель ProfitMedia
+            </h2>
+            <p style="color:var(--text-2); font-size:0.98rem; line-height:1.66; max-width:62ch;">
+              Более 18 лет опыта в диджитал-рекламе и построении систем продаж в Израиле. Вёл кампании для ведущих брендов рынка — <strong>Osem, Sano, Partner, Maccabi, Bank Hapoalim, Cellcom</strong> — и объединяет маркетинг с программированием (John Bryce). Вы работаете напрямую с основателем, без передачи младшим менеджерам.
+            </p>
+            <div class="founder-pills">
+              <span class="founder-pill">18+ лет опыта</span>
+              <span class="founder-pill">223+ клиентов и брендов</span>
+              <span class="founder-pill">Маркетинг + разработка AI-CRM</span>
+              <span class="founder-pill">Личная работа с основателем</span>
+            </div>
+            <a href="/ru/about" class="btn-glass" style="padding:10px 20px; font-size:0.9rem;">Подробнее о подходе →</a>
+          </div>
+        </div>
+
+        <div id="testimonials" style="margin-top:64px; text-align:center;">
+          <h2 class="h2-title">Отзывы клиентов</h2>
+          <p class="h2-sub" style="margin:0 auto;">Реальные результаты владельцев бизнеса, которые работают с нами.</p>
+          <div class="video-grid">
+            {videoTestimonials.map((vid) => (
+              <div class="video-card">
+                <div class="video-frame" data-yt={vid.youtubeId}>
+                  <button type="button" class="video-trigger" aria-label={`Воспроизвести ${vid.title}`}>
+                    <img src={`https://i.ytimg.com/vi/${vid.youtubeId}/hqdefault.jpg`} alt={vid.title} loading="lazy" />
+                    <span class="video-play-btn" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+                    </span>
+                  </button>
+                </div>
+                <div class="video-caption">{vid.title}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ + BLOG ================= -->
+    <section class="sec sec-indigo" id="faq">
+      <div class="container">
+        <div style="text-align:center; max-width:720px; margin:0 auto;">
+          <h2 class="h2-title">Частые вопросы перед стартом</h2>
+          <p class="h2-sub" style="margin:0 auto;">Прямые ответы про AI-CRM, 30-дневный пилот, интеграции и оптимизацию на сделки.</p>
+        </div>
+
+        <div class="faq-accordion">
+          {ruFaqs.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary aria-expanded={idx === 0 ? 'true' : 'false'}>
+                <span>{item.q}</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                </span>
+              </summary>
+              <div class="faq-body">{item.a}</div>
+            </details>
+          ))}
+        </div>
+
+        {blogPosts.length > 0 && (
+          <div id="blog" style="margin-top:80px; padding-top:64px; border-top:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+              <div>
+                <h2 class="h2-title">Кейсы и гайды из практики</h2>
+                <p class="h2-sub">Реальные разборы рекламы в Израиле, CAC против CPL и сквозной аналитики.</p>
+              </div>
+              <a href="/ru/blog" class="btn-glass" style="padding:10px 18px; font-size:0.9rem;">Все статьи в блоге →</a>
+            </div>
+            <div class="blog-grid">
+              {blogPosts.map((post) => (
+                <a href={`/ru/blog/${post.slug}`} class="blog-card">
+                  <img src={post.imageWide} alt={post.imageWideAlt} loading="lazy" />
+                  <div class="blog-card-body">
+                    <div>
+                      <div class="blog-meta">{post.category} • {post.readingMinutes} мин чтения</div>
+                      <h3 style="margin-top:6px;">{post.title}</h3>
+                      <p style="margin-top:6px;">{post.excerpt}</p>
+                    </div>
+                    <div style="font-size:0.86rem; font-weight:800; color:#ffffff;">Читать дальше →</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- ================= 10. CLOSING + FORM ================= -->
+    <section class="closing" id="contact">
+      <canvas id="closingCanvas" class="vol-canvas" aria-hidden="true" style="opacity:0.5;"></canvas>
+
+      <div class="container">
+        <div style="text-align:center; max-width:740px; margin:0 auto 48px;">
+          <img src="/images/logo-white.svg" alt="Profit Media" style="height:44px; width:auto; margin:0 auto 22px; display:block;" />
+          <h2 class="h2-title">Хватит покупать дешёвые лиды.<br /><span style="color:var(--green-bright);">Пора генерировать сделки.</span></h2>
+          <p class="h2-sub" style="margin:0 auto;">
+            Выберите удобный канал: WhatsApp, звонок, почта или заявка на бесплатную диагностику + живое демо в течение 24 часов.
+          </p>
+        </div>
+
+        <div class="contact-split">
+          <div class="pilot-box">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <span class="live-pill" style="width:fit-content;"><span class="status-dot"></span>Быстрый старт • пилот 30 дней</span>
+              <h3 style="font-size:1.55rem; font-weight:800; color:#ffffff;">Обсудите пилот напрямую со Львом</h3>
+              <p style="color:#cbd5e1; font-size:0.96rem; line-height:1.6;">
+                Запускаем умный слой AI-CRM на одном направлении за 7–14 рабочих дней — без замены ваших систем и без годового договора.
+              </p>
+              <ul class="pilot-list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Разбор текущих расходов против реальных встреч и сделок</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Живое демо WhatsApp AI-агента + календаря + Waze</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12" /></svg><span>Разговор напрямую со Львом Осиновским — без продажников-посредников</span></li>
+              </ul>
+            </div>
+
+            <div class="channels-4">
+              <a href={waHref} target="_blank" rel="noopener" class="ch-pill wa">WhatsApp напрямую →</a>
+              <a href="tel:0525938688" class="ch-pill">Тел: 052-593-8688</a>
+              <a href="mailto:info@profitmedia.co.il" class="ch-pill">info@profitmedia.co.il</a>
+              <a href="#ai-audit" class="ch-pill">AI-аудит (60 сек) ↑</a>
+            </div>
+          </div>
+
+          <div class="diag-form-card">
+            <span class="live-pill" style="color:#f9a8d4; margin-bottom:10px;"><span class="status-dot" style="background:#e70092;"></span>Личный ответ в течение 24 часов</span>
+            <h3 style="font-size:1.55rem; font-weight:800; color:#ffffff; margin-bottom:6px;">Получить аудит + живое демо (бесплатно)</h3>
+            <p style="font-size:0.88rem; color:#cbd5e1; font-weight:600; margin-bottom:20px;">Без обязательств — оставьте контакты, и я свяжусь с вами лично</p>
+
+            <form id="ruContactForm" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="ru-name">Ваше имя</label>
+                <input class="form-input" id="ru-name" name="name" type="text" placeholder="Имя и фамилия" required autocomplete="name" />
+                <div class="form-err" id="ru-name-err">Укажите ваше имя</div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ru-phone">Мобильный телефон</label>
+                <input class="form-input" id="ru-phone" name="phone" type="tel" placeholder="050-000-0000" required autocomplete="tel" />
+                <div class="form-err" id="ru-phone-err">Введите корректный номер телефона</div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ru-vertical">Сфера бизнеса</label>
+                <input class="form-input" id="ru-vertical" name="vertical" type="text" placeholder="Например: стоматология / кухни / туризм / B2B" required />
+                <div class="form-err" id="ru-vertical-err">Укажите сферу вашего бизнеса</div>
+              </div>
+              <label class="privacy-row">
+                <input type="checkbox" id="ru-privacy" required />
+                <span>Я прочитал(а) и принимаю <a href="/ru/prat" target="_blank" rel="noopener">политику конфиденциальности</a> и согласен(на) на обработку заявки.</span>
+              </label>
+              <div class="form-err" id="ru-privacy-err" style="margin-top:-12px; margin-bottom:14px;">Необходимо принять политику конфиденциальности</div>
+
+              <button type="submit" id="ruSubmitBtn" class="btn-brand" style="width:100%; justify-content:center; padding:16px 24px;">
+                <span>Получить аудит + живое демо (бесплатно)</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+              </button>
+              <div class="form-status" id="ruFormStatus" role="alert"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;">
+        <span>© ProfitMedia — AI-CRM, автоматизация и реклама на сделки в Израиле</span>
+        <a href="tel:0525938688" style="color:#ffffff; text-decoration:none; font-weight:700;">052-593-8688</a>
+        <a href="mailto:info@profitmedia.co.il" style="color:var(--text-2); text-decoration:none;">info@profitmedia.co.il</a>
+      </div>
+      <div class="foot-links">
+        <a href="/ru/about">О нас</a>
+        <a href="/ru/blog">Блог</a>
+        <a href="/">עברית</a>
+        <a href="/ru/hatzara">Доступность</a>
+        <a href="/ru/prat">Конфиденциальность</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-cta" aria-label="Быстрые действия">
+    <a href={waHref} target="_blank" rel="noopener" class="mobile-sticky-wa">WhatsApp</a>
+    <a href="#ai-audit" class="mobile-sticky-diag">AI-аудит (60 сек)</a>
+  </div>
+
+  <script is:inline>
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (menuToggle && mobileDrawer) {
+      menuToggle.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }));
+    }
+
+    // 3D Volumetric Constellation
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function initConstellation(canvasId, density, interactive) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || reduceMotion) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      let cw = 0, ch = 0, nodes = [];
+      const mouse = { nx: 0, ny: 0 };
+      function resize() {
+        cw = canvas.width = canvas.offsetWidth;
+        ch = canvas.height = canvas.offsetHeight;
+        const count = Math.min(density, Math.max(24, Math.floor((cw * ch) / 17000)));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * cw, y: Math.random() * ch,
+          vx: (Math.random() - 0.5) * 0.36, vy: (Math.random() - 0.5) * 0.36,
+          r: Math.random() * 2.2 + 0.9, depth: Math.random() * 0.85 + 0.35,
+          color: Math.random() > 0.55 ? '#e70092' : (Math.random() > 0.42 ? '#3b82f6' : '#34d399')
+        }));
+      }
+      window.addEventListener('resize', resize);
+      if (interactive) {
+        window.addEventListener('mousemove', e => {
+          mouse.nx = (e.clientX / window.innerWidth) - 0.5;
+          mouse.ny = (e.clientY / window.innerHeight) - 0.5;
+        }, { passive: true });
+      }
+      resize();
+      (function draw() {
+        ctx.clearRect(0, 0, cw, ch);
+        const sx = interactive ? -mouse.nx * 44 : 0, sy = interactive ? -mouse.ny * 44 : 0;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > cw) a.vx *= -1;
+          if (a.y < 0 || a.y > ch) a.vy *= -1;
+          const ax = a.x + sx * a.depth, ay = a.y + sy * a.depth;
+          ctx.beginPath(); ctx.arc(ax, ay, a.r, 0, Math.PI * 2); ctx.fillStyle = a.color; ctx.fill();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const bx = b.x + sx * b.depth, by = b.y + sy * b.depth;
+            const d = Math.hypot(ax - bx, ay - by);
+            if (d < 145) {
+              ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+              ctx.strokeStyle = `rgba(255,255,255,${(1 - d / 145) * 0.13})`; ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      })();
+    }
+    initConstellation('heroCanvas', 68, true);
+    initConstellation('closingCanvas', 38, false);
+
+    // Hero card 3D tilt
+    const tiltCard = document.getElementById('tiltCard');
+    if (tiltCard && window.innerWidth > 980 && !reduceMotion) {
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+      tiltCard.addEventListener('pointermove', e => {
+        const r = tiltCard.getBoundingClientRect();
+        ty = (0.5 - (e.clientX - r.left) / r.width) * 9;
+        tx = ((e.clientY - r.top) / r.height - 0.5) * 9;
+      });
+      tiltCard.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+      (function loop() {
+        cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+        tiltCard.style.transform = `rotateX(${cx}deg) rotateY(${cy}deg)`;
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    // Scroll progress + Ad A/B bars
+    const scrollFill = document.getElementById('scrollFill');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollFill) scrollFill.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }, { passive: true });
+
+    const abBox = document.getElementById('abCaseBox');
+    if (abBox) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          e.target.querySelectorAll('.aud-bar-fill').forEach(b => { b.style.width = b.dataset.w; });
+          obs.unobserve(e.target);
+        });
+      }, { threshold: 0.2 });
+      obs.observe(abBox);
+    }
+
+    // 60-Second Interactive AI Diagnostic (RU)
+    const aiSteps = [
+      {
+        key: 'vertical',
+        bot: 'Здравствуйте! Давайте за 60 секунд найдём, где утекает ваш рекламный бюджет. В какой сфере работает ваш бизнес?',
+        options: [
+          { label: 'Шоурум / кухни / дизайн', avgDeal: 28000 },
+          { label: 'Стоматология / эстетика', avgDeal: 7500 },
+          { label: 'Туризм и путешествия', avgDeal: 9500 },
+          { label: 'B2B / проф. услуги', avgDeal: 12000 },
+          { label: 'Бренд с колл-центром', avgDeal: 2800 }
+        ]
+      },
+      {
+        key: 'leads',
+        bot: 'Сколько обращений в месяц приходит к вам сейчас из рекламы (Meta / Google / сайт)?',
+        options: [
+          { label: 'До 100 заявок/мес', vol: 80 },
+          { label: '100–300 заявок/мес', vol: 200 },
+          { label: '300–800 заявок/мес', vol: 500 },
+          { label: '800+ заявок/мес', vol: 1100 }
+        ]
+      },
+      {
+        key: 'leak',
+        bot: 'Какое узкое горлышко сегодня болит сильнее всего?',
+        options: [
+          { label: 'Дешёвые лиды не закрываются', code: 'cpl_trap' },
+          { label: 'Долгий ответ / вечер и выходные', code: 'slow_reply' },
+          { label: 'Неявки на встречи и приёмы', code: 'no_show' },
+          { label: 'Не видно, какая реклама даёт деньги', code: 'no_capi' }
+        ]
+      },
+      {
+        key: 'speed',
+        bot: 'Последний вопрос: если клиент пишет в 21:00 или в пятницу — через сколько он получает ответ?',
+        options: [
+          { label: 'В течение минут', mult: 0.025 },
+          { label: 'Через 1–2 часа', mult: 0.035 },
+          { label: 'На следующее утро', mult: 0.048 },
+          { label: 'Только в воскресенье', mult: 0.06 }
+        ]
+      }
+    ];
+    const aiFeed = document.getElementById('aiChatFeed'), aiOpts = document.getElementById('aiOptionsGrid'), aiOptsLabel = document.getElementById('aiOptionsLabel'), aiStepLabel = document.getElementById('aiStepLabel'), aiProg = document.getElementById('aiProgressBar'), aiReportCard = document.getElementById('aiReportCard'), aiReportContent = document.getElementById('aiReportContent'), aiResetBtn = document.getElementById('aiResetBtn');
+    const initialReportHtml = aiReportContent ? aiReportContent.innerHTML : '';
+    let aiIdx = 0, aiAnswers = {};
+
+    function addBubble(text, who) {
+      const div = document.createElement('div');
+      div.className = `ai-bubble ${who}`;
+      div.textContent = text;
+      aiFeed.appendChild(div);
+    }
+    function renderAiStep() {
+      const step = aiSteps[aiIdx];
+      aiStepLabel.textContent = `Шаг ${aiIdx + 1} из ${aiSteps.length} • выберите ответ ниже`;
+      aiProg.style.width = `${((aiIdx + 1) / aiSteps.length) * 100}%`;
+      addBubble(step.bot, 'bot');
+      aiOpts.innerHTML = '';
+      aiOptsLabel.textContent = aiIdx === 0 ? 'Нажмите на подходящий вариант, чтобы начать →' : 'Нажмите на один вариант для продолжения →';
+      step.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'ai-opt-btn';
+        b.innerHTML = `<span>${opt.label}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+        b.addEventListener('click', () => {
+          aiAnswers[step.key] = opt;
+          addBubble(opt.label, 'user');
+          aiIdx++;
+          if (aiIdx < aiSteps.length) renderAiStep();
+          else finishAiAudit();
+        });
+        aiOpts.appendChild(b);
+      });
+    }
+    function finishAiAudit() {
+      const v = aiAnswers.vertical, l = aiAnswers.leads, lk = aiAnswers.leak, sp = aiAnswers.speed;
+      const deals = Math.max(2, Math.round(l.vol * sp.mult * 0.45));
+      const estStr = '₪' + (deals * v.avgDeal).toLocaleString('en-US');
+      const map = {
+        cpl_trap: {
+          title: 'Ловушка дешёвого лида (нет фильтрации и возврата сделок)',
+          track: 'Трек 2 — Полная система + оптимизация на сделки',
+          recs: ['Разделить объявления по реальному CAC вместо CPL и отключить пустые аудитории.', 'Подключить Meta CAPI и Google Offline для обучения алгоритма на покупателях.', 'Запустить WhatsApp AI-агента, который фильтрует нецелевых до созвона.']
+        },
+        slow_reply: {
+          title: 'Вечерняя утечка (потеря 38%+ заявок до ответа менеджера)',
+          track: 'Трек 1 — Слой AI-CRM + WhatsApp 24/7 поверх текущей рекламы',
+          recs: ['Включить WhatsApp AI-агента с ответом за секунды вечером и в шаббат.', 'Подключить календарь самозаписи, чтобы клиент сразу фиксировал время.', 'Запустить VIP-ремаркетинг в WhatsApp по заявкам за последние 90 дней.']
+        },
+        no_show: {
+          title: 'Потери на неявках и переносах встреч',
+          track: 'Трек 1 — Слой AI-CRM + календарь самозаписи и Waze',
+          recs: ['Перевести запись в календарь с авто-подтверждением и напоминаниями в WhatsApp.', 'Отправлять прямую ссылку Waze утром в день визита.', 'Высылать каталог заранее, чтобы клиент приходил прогретым.']
+        },
+        no_capi: {
+          title: 'Слепая аналитика (нет привязки сделок к объявлениям)',
+          track: 'Трек 2 — Полная система с замкнутым циклом CRM',
+          recs: ['Привязать каждый чат WhatsApp и заявку к конкретному объявлению в CRM.', 'Построить прозрачный дашборд стоимости встречи и сделки (CAC).', 'Передавать закрытые сделки обратно в Meta/Google для кратного роста.']
+        }
+      };
+      const res = map[lk.code] || map.cpl_trap;
+      aiStepLabel.textContent = 'Диагностика завершена • отчёт готов справа';
+      aiProg.style.width = '100%';
+      addBubble(`Готово! Определил главное узкое горлышко для сферы «${v.label}». Отчёт уже на экране — можно отправить его Льву в WhatsApp в 1 клик.`, 'bot');
+      aiOptsLabel.textContent = 'Диагностика завершена ✓';
+      aiOpts.innerHTML = `<button type="button" class="ai-opt-btn" id="aiRestartInline"><span>Пройти с другими данными</span><span>↺</span></button>`;
+      document.getElementById('aiRestartInline').addEventListener('click', resetAiAudit);
+
+      const waSummary = `Привет, Лев! Прошёл AI-диагностику на сайте:\n• Сфера: ${v.label}\n• Заявок: ${l.label}\n• Боль: ${lk.label}\n• Скорость ответа: ${sp.label}\n• Оценка потерь: ~${estStr}/мес (+${deals} сделок)\nХочу обсудить демо и пилот 30 дней.`;
+      const waReportLink = `https://wa.me/972525938688?text=${encodeURIComponent(waSummary)}`;
+      aiReportCard.classList.add('ready');
+      aiReportContent.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+          <span class="live-pill"><span class="status-dot"></span>Персональный отчёт готов</span>
+          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">${v.label}</span>
+        </div>
+        <h3 style="font-size:1.26rem; font-weight:800; color:#ffffff; margin-bottom:12px;">${res.title}</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+          <div class="ai-report-metric">
+            <div style="font-size:0.78rem; color:var(--text-muted);">Оценка потерь выручки/мес</div>
+            <div style="font-size:1.5rem; font-weight:800; color:var(--green-bright); margin-top:2px;">~${estStr}</div>
+          </div>
+          <div class="ai-report-metric">
+            <div style="font-size:0.78rem; color:var(--text-muted);">Потенциал доп. сделок</div>
+            <div style="font-size:1.5rem; font-weight:800; color:var(--blue-bright); margin-top:2px;">+${deals} / мес</div>
+          </div>
+        </div>
+        <div style="font-size:0.84rem; font-weight:800; color:#f9a8d4; margin-bottom:10px;">Рекомендуемый трек: ${res.track}</div>
+        <ul class="ai-recs-list" style="margin-bottom:16px;">
+          ${res.recs.map(r => `<li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>${r}</span></li>`).join('')}
+        </ul>
+        <div class="btn-row">
+          <a href="${waReportLink}" target="_blank" rel="noopener" class="btn-wa" style="flex:1; justify-content:center; padding:13px 18px; font-size:0.93rem;">Отправить отчёт Льву в WhatsApp →</a>
+          <a href="#contact" id="aiJumpFormBtn" class="btn-glass" style="padding:13px 18px; font-size:0.88rem;">Или оставить заявку</a>
+        </div>
+      `;
+      const jb = document.getElementById('aiJumpFormBtn');
+      if (jb) jb.addEventListener('click', () => { const inp = document.getElementById('ru-vertical'); if (inp) inp.value = v.label; });
+    }
+    function resetAiAudit() { aiIdx = 0; aiAnswers = {}; aiFeed.innerHTML = ''; aiReportCard.classList.remove('ready'); aiReportContent.innerHTML = initialReportHtml; renderAiStep(); }
+    if (aiResetBtn) aiResetBtn.addEventListener('click', resetAiAudit);
+    renderAiStep();
+
+    // Calendar slots
+    const calBtns = document.querySelectorAll('.cal-slot-btn'), calSelectedText = document.getElementById('calSelectedText');
+    calBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.time;
+      calBtns.forEach(b => { const m = b === btn; b.classList.toggle('active', m); b.textContent = m ? `${b.dataset.time} ✓` : b.dataset.time; });
+      if (calSelectedText) calSelectedText.textContent = `«Ждём вас завтра в ${t}!»`;
+    }));
+
+    // ROI Calculator
+    const leadsR = document.getElementById('leadsRange'), staffR = document.getElementById('staffRange'), dealR = document.getElementById('dealRange');
+    const calcWaBtn = document.getElementById('calcWaBtn'), calcWaText = document.getElementById('calcWaText');
+    function calc() {
+      const l = Number(leadsR.value), s = Number(staffR.value), d = Number(dealR.value);
+      document.getElementById('leadsVal').textContent = l.toLocaleString('en-US');
+      document.getElementById('staffVal').textContent = String(s);
+      document.getElementById('dealVal').textContent = '₪' + d.toLocaleString('en-US');
+      const h = Math.round(s * 48), p = Math.round(h * 70), rev = Math.max(1, Math.round(l * 0.03)) * d;
+      const revStr = '₪' + rev.toLocaleString('en-US');
+      document.getElementById('hoursSaved').textContent = h + ' ч';
+      document.getElementById('payrollSaved').textContent = '₪' + p.toLocaleString('en-US');
+      document.getElementById('revRecovered').textContent = revStr;
+      if (calcWaText) calcWaText.textContent = `Остановить утечку ${revStr}? Отправить цифры в WhatsApp`;
+      if (calcWaBtn) calcWaBtn.href = `https://wa.me/972525938688?text=${encodeURIComponent(`Привет, Лев! Посчитал в калькуляторе (${l} заявок/мес, ${s} сотрудников, чек ₪${d.toLocaleString('en-US')} → потенциал ${revStr}/мес). Хочу аудит и живое демо.`)}`;
+    }
+    [leadsR, staffR, dealR].forEach(r => r && r.addEventListener('input', calc));
+    calc();
+
+    // Verticals (RU)
+    const verticals = {
+      travel: {
+        av: 'TR', name: 'AI-агент по туризму 24/7',
+        title: 'Турагентства: закрываем туры даже в 23:00.',
+        lead: 'Клиент выбирает отпуск вечером или в шаббат. Вместо потери заявки до воскресенья AI собирает направление, даты и бюджет, показывает варианты и назначает звонок.',
+        points: ['Работает как входной слой без смены системы бронирования.', 'Экономит менеджерам часы пустых вопросов «просто узнать цену».', 'Передаёт в Meta и Google данные о реальных покупках туров.'],
+        msgs: [
+          { t: 'in', text: 'Добрый вечер, ищем семейный отдых в Греции в августе, 2+2', time: '22:40' },
+          { t: 'out', text: 'Добрый вечер! Есть отличные пакеты на Крит и Родос. Какой примерный бюджет?', time: '22:40 ✓✓' },
+          { t: 'in', text: 'Около ₪20,000, важен аквапарк для детей', time: '22:41' },
+          { t: 'out', text: 'Отправил 3 отеля ровно в бюджет! Забронировать созвон на завтра в 10:30 на 5 минут?', time: '22:41 ✓✓' }
+        ]
+      },
+      brands: {
+        av: 'CS', name: 'AI-консультант сервиса',
+        title: 'Бренды и производители: мгновенный подбор без нагрузки на колл-центр.',
+        lead: 'Тысячи обращений в месяц по выбору и применению товаров. AI отвечает в WhatsApp за секунды и снимает 70%+ рутины.',
+        points: ['Персональный подбор продукта и инструкции в WhatsApp.', 'Снижает нагрузку на службу поддержки более чем на 70%.', 'Сложные вопросы сразу передаются живому сотруднику с историей.'],
+        msgs: [
+          { t: 'in', text: 'Здравствуйте, пролили красное вино на светлый ковёр, какое средство подойдёт?', time: '21:12' },
+          { t: 'out', text: 'Для светлых ковров подойдёт наш кислородный спрей без хлора. Нанести на 5 минут и промокнуть.', time: '21:12 ✓✓' },
+          { t: 'in', text: 'Спасибо! А для деликатной ткани безопасно?', time: '21:13' },
+          { t: 'out', text: 'Да, рекомендуем тест на незаметном участке. Отправить список сетей, где товар в наличии?', time: '21:13 ✓✓' }
+        ]
+      },
+      dental: {
+        av: 'MD', name: 'AI-администратор клиники',
+        title: 'Стоматологии и клиники: полное расписание и авто-возврат базы.',
+        lead: 'Самозапись 24/7, напоминания с Waze и автоматический вызов пациентов на чистку (שיננית) и проверку раз в 6–24 месяца — работает даже без бюджета на рекламу.',
+        points: ['Пациенты сами записываются вечером и в выходные + получают Waze.', 'Автоматический возврат пациентов, которые не были 6–24 месяца.', 'Снижение нагрузки на секретаря и фокус на высокомаржинальных процедурах.'],
+        msgs: [
+          { t: 'in', text: 'Здравствуйте, можно записаться на консультацию по имплантации?', time: '19:45' },
+          { t: 'out', text: 'Здравствуйте! Есть свободное время в среду в 16:00 или четверг в 10:30. Что удобнее?', time: '19:45 ✓✓' },
+          { t: 'in', text: 'Четверг в 10:30 отлично', time: '19:46' },
+          { t: 'out', text: 'Записал на четверг в 10:30! Пришлю напоминание и прямую ссылку Waze до парковки.', time: '19:46 ✓✓', waze: true }
+        ]
+      },
+      showroom: {
+        av: 'PM', name: 'AI-менеджер шоурума',
+        title: 'Шоурумы и высокий чек: модель, давшая рост продаж в 3–4 раза.',
+        lead: 'Клиент смотрит каталог в WhatsApp, сам бронирует визит с Waze — а каждая закрытая сделка обучает рекламу приводить таких же покупателей.',
+        points: ['Интерактивный каталог мгновенно после обращения.', 'Автоматическая запись без траты времени дизайнеров и продавцов.', 'Сквозная аналитика до каждого объявления.'],
+        msgs: [
+          { t: 'in', text: 'Добрый вечер, хотим записаться на встречу в шоуруме', time: '20:22' },
+          { t: 'out', text: 'С радостью! Прикрепил новый каталог. В какой день удобно приехать к дизайнеру?', time: '20:22 ✓✓' },
+          { t: 'in', text: 'Пятница в 10:00 свободна?', time: '20:23' },
+          { t: 'out', text: 'Свободна и забронирована! Отправил подтверждение и ссылку на Waze.', time: '20:23 ✓✓', waze: true }
+        ]
+      }
+    };
+    const vBtns = document.querySelectorAll('.v-pill');
+    function renderV(k) {
+      const d = verticals[k];
+      document.getElementById('vAv').textContent = d.av;
+      document.getElementById('vName').textContent = d.name;
+      document.getElementById('vertText').innerHTML = `
+        <h3 style="font-size:clamp(1.45rem, 2.4vw, 1.95rem); font-weight:800; color:#ffffff; line-height:1.18; margin-bottom:12px;">${d.title}</h3>
+        <p style="font-size:0.98rem; color:#b4c0d6; line-height:1.64;">${d.lead}</p>
+        <ul class="v-list">${d.points.map(p => `<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.8" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>${p}</span></li>`).join('')}</ul>
+      `;
+      document.getElementById('vChat').innerHTML = d.msgs.map(m => `
+        <div class="w-msg ${m.t}">${m.text}${m.waze ? `<div><span class="waze-chip">Навигация в Waze</span></div>` : ''}<span class="w-t">${m.time}</span></div>
+      `).join('');
+    }
+    vBtns.forEach(b => b.addEventListener('click', () => { vBtns.forEach(x => x.classList.toggle('active', x === b)); renderV(b.dataset.v); }));
+    renderV('travel');
+
+    // Video facades
+    document.querySelectorAll('.video-frame[data-yt]').forEach(frame => {
+      const tr = frame.querySelector('.video-trigger');
+      if (!tr) return;
+      tr.addEventListener('click', () => {
+        frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${frame.dataset.yt}?autoplay=1&rel=0" title="Отзыв клиента" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }, { once: true });
+    });
+
+    // FAQ aria-expanded
+    document.querySelectorAll('.faq-item').forEach(det => {
+      const sum = det.querySelector('summary');
+      det.addEventListener('toggle', () => { if (sum) sum.setAttribute('aria-expanded', det.open ? 'true' : 'false'); });
+    });
+
+    // Contact Form -> /api/contact + Meta/GAds Lead
+    const form = document.getElementById('ruContactForm');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('ru-name'), phoneEl = document.getElementById('ru-phone'), vertEl = document.getElementById('ru-vertical'), privEl = document.getElementById('ru-privacy');
+        const btn = document.getElementById('ruSubmitBtn'), status = document.getElementById('ruFormStatus');
+        const checks = [
+          { el: nameEl, err: 'ru-name-err', ok: nameEl.value.trim().length > 1 },
+          { el: phoneEl, err: 'ru-phone-err', ok: /^[0-9\-+() ]{9,15}$/.test(phoneEl.value.trim()) },
+          { el: vertEl, err: 'ru-vertical-err', ok: vertEl.value.trim().length > 1 },
+          { el: privEl, err: 'ru-privacy-err', ok: privEl.checked }
+        ];
+        let valid = true;
+        checks.forEach(c => {
+          const eEl = document.getElementById(c.err);
+          if (c.el.type !== 'checkbox') c.el.classList.toggle('err', !c.ok);
+          if (eEl) eEl.classList.toggle('show', !c.ok);
+          if (!c.ok) valid = false;
+        });
+        if (!valid) return;
+        btn.disabled = true; btn.querySelector('span').textContent = 'Отправляем…'; status.className = 'form-status';
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: nameEl.value.trim(), phone: phoneEl.value.trim(), email: '',
+              vertical: vertEl.value.trim(), verticalLabel: vertEl.value.trim(),
+              pageUrl: window.location.href, landingUrl: window.location.href,
+              source: 'homepage_ru', formType: 'inline_form', ctaLabel: 'Получить аудит + живое демо (бесплатно)',
+              referrer: document.referrer || '', language: navigator.language, locale: 'ru',
+              device: window.innerWidth < 768 ? 'Mob' : 'Desk'
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error('failed');
+          if (window.fbq) fbq('track', 'Lead');
+          if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-706095450/ILkZCISTo9sCENrS2NAC' });
+          window.location.href = '/ru/thank-you';
+        } catch {
+          status.textContent = 'Ошибка отправки. Попробуйте ещё раз или напишите напрямую в WhatsApp.';
+          status.className = 'form-status error';
+          btn.disabled = false; btn.querySelector('span').textContent = 'Получить аудит + живое демо (бесплатно)';
+        }
+      });
+    }
+  </script>
+
+  <!-- Israeli Accessibility Widget (deferred after load) -->
+  <script is:inline>
+    (function () {
+      var loaded = false;
+      function loadA11y() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.src = 'https://profitmedia.co.il/a11y/v1/profitmedia.js?v=3.7.1';
+        s.defer = true;
+        document.body.appendChild(s);
+      }
+      if (document.readyState === 'complete') {
+        window.setTimeout(loadA11y, 400);
+      } else {
+        window.addEventListener('load', function () { window.setTimeout(loadA11y, 400); }, { once: true });
+      }
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) {
+        window.addEventListener(t, loadA11y, { once: true, passive: true });
+      });
+    })();
+  </script>
+</body>
+</html>
