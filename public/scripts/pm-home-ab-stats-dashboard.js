@@ -56,6 +56,11 @@
       diagnosis: 'אבחון + הדגמה (Поп-ап)',
       free_demo: 'להדגמה חיה חינם (Поп-ап)',
     },
+    roi_cta: {
+      stop_leak: 'Остановить утечку ₪X? Получить план',
+      get_demo: 'Как вернуть ₪X/мес? Заказать демо',
+      audit_calc: 'Узнать, как вернуть ₪X (бесплатный аудит)',
+    },
     mid_cta: {
       diagnosis: 'Mid CTA: אבחון',
       order_system: 'Mid CTA: הזמנת מערכת',
@@ -71,7 +76,8 @@
       mid_cta: 'Mid-page CTA → modal',
       offer_cta: 'Offer CTA → modal',
       sticky: 'Sticky → modal',
-      hero_cta: 'Hero CTA → modal',
+      hero_cta: 'Кнопка наверху → поп-ап',
+      roi_cta: 'Калькулятор ROI → поп-ап',
     },
   };
 
@@ -82,6 +88,7 @@
     popup_scroll: 'Скролл popup',
     bottom_copy: 'Нижняя форма (заголовок + кнопка)',
     top_cta: 'Кнопка наверху (открывает поп-ап)',
+    roi_cta: 'Кнопка в калькуляторе ROI (3 варианта → поп-ап)',
     mid_cta: 'Mid-page CTA',
     offer_cta: 'Блок offer / diagnosis',
     lead_source: 'Источники заявок',
@@ -94,9 +101,10 @@
     popup_scroll: ['50pct', '65pct'],
     bottom_copy: ['diagnosis', 'order_system'],
     top_cta: ['diagnosis', 'free_demo'],
+    roi_cta: ['stop_leak', 'get_demo', 'audit_calc'],
     mid_cta: ['diagnosis', 'order_system'],
     offer_cta: ['diagnosis', 'order_system'],
-    lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta'],
+    lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta', 'roi_cta'],
   };
 
   function getActiveList(experiment) {

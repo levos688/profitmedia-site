@@ -140,7 +140,7 @@ const jsonLdGraph = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pm-release" content="2026-12-08-v9-utm-attribution" />
+  <meta name="pm-release" content="2026-12-08-v9-roi-popup-ab" />
   <meta name="pm-turnstile-site-key" content={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''} />
   <script defer src="/scripts/pm-contact-guard.js"></script>
   <title>Profit Media — מערכת AI-CRM ואופטימיזציה על עסקאות מהפרסום</title>
@@ -1573,10 +1573,10 @@ const jsonLdGraph = {
             <div class="calc-hero-res">
               <div style="font-size:0.86rem; color:#e2e8f0;">פוטנציאל הכנסה חודשי שנשאר אצלכם</div>
               <div style="font-size:clamp(1.9rem, 3vw, 2.55rem); font-weight:800; color:#ffffff; line-height:1.1; margin:4px 0 14px;" id="revRecovered">₪81,000</div>
-              <a id="calcWaBtn" href={waHref} target="_blank" rel="noopener" class="btn-wa" style="width:100%; justify-content:center; padding:13px 18px; font-size:0.95rem;">
-                <span id="calcWaText">רוצים לעצור דליפה של ₪81,000? שלחו לנו את המספרים</span>
+              <button type="button" id="calcWaBtn" class="btn-wa" style="width:100%; justify-content:center; padding:13px 18px; font-size:0.95rem; border:none; cursor:pointer; font-family:inherit;">
+                <span id="calcWaText">לעצור דליפה של ₪81,000? קבלו תוכנית חינם</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -2303,6 +2303,7 @@ const jsonLdGraph = {
     const dealR = document.getElementById('dealRange');
     const calcWaBtn = document.getElementById('calcWaBtn');
     const calcWaText = document.getElementById('calcWaText');
+    let latestRoiState = { revStr: '₪81,000', summary: '' };
     function calc() {
       const leads = Number(leadsR.value);
       const staff = Number(staffR.value);
@@ -2317,11 +2318,23 @@ const jsonLdGraph = {
       document.getElementById('hoursSaved').textContent = hours.toLocaleString('he-IL') + ' שעות';
       document.getElementById('payrollSaved').textContent = '₪' + payroll.toLocaleString('he-IL');
       document.getElementById('revRecovered').textContent = revStr;
-      if (calcWaText) calcWaText.textContent = `רוצים לעצור דליפה של ${revStr}? שלחו לנו את המספרים`;
-      if (calcWaBtn) {
-        const msg = `היי לב, חישבתי במחשבון באתר (${leads} פניות/חודש, ${staff} נציגים, שווי עסקה ₪${deal.toLocaleString('he-IL')} → פוטנציאל של ${revStr} בחודש). אשמח לאבחון והדגמה חיה.`;
-        calcWaBtn.href = `https://wa.me/972525938688?text=${encodeURIComponent(msg)}`;
+      latestRoiState = {
+        revStr,
+        summary: `ROI ${revStr}/mo (${leads} leads, ${staff} staff, ₪${deal.toLocaleString('he-IL')} deal)`
+      };
+      if (calcWaText) {
+        calcWaText.textContent = window.__pmV9Ab && window.__pmV9Ab.getRoiCtaLabel
+          ? window.__pmV9Ab.getRoiCtaLabel(revStr)
+          : `לעצור דליפה של ${revStr}? קבלו תוכנית חינם`;
       }
+    }
+    if (calcWaBtn) {
+      calcWaBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.__pmV9Ab && window.__pmV9Ab.openModalFromRoi) {
+          window.__pmV9Ab.openModalFromRoi(latestRoiState);
+        }
+      });
     }
     [leadsR, staffR, dealR].forEach(r => r && r.addEventListener('input', calc));
     calc();

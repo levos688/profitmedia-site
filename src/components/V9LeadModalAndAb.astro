@@ -292,6 +292,18 @@ const copy = isRu
           },
         };
 
+    const ROI_COPY = isRu
+      ? {
+          stop_leak: (rev) => `Остановить утечку ${rev}? Получить план`,
+          get_demo: (rev) => `Как вернуть ${rev}/мес? Заказать демо`,
+          audit_calc: (rev) => `Узнать, как вернуть ${rev} (аудит бесплатно)`,
+        }
+      : {
+          stop_leak: (rev) => `לעצור דליפה של ${rev}? קבלו תוכנית חינם`,
+          get_demo: (rev) => `איך מחזירים ${rev} בחודש? להדגמה חיה`,
+          audit_calc: (rev) => `בדקו איך לחסוך ${rev} בעסק (אבחון חינם)`,
+        };
+
     function detectChannel() {
       const qs = new URLSearchParams(window.location.search);
       const utmSource = (qs.get('utm_source') || '').trim().toLowerCase();
@@ -334,7 +346,7 @@ const copy = isRu
       if (forced && choices.includes(forced)) return forced;
       const state = readState();
       if (state[key] && choices.includes(state[key])) return state[key];
-      const chosen = choices[Math.random() < 0.5 ? 0 : 1];
+      const chosen = choices[Math.floor(Math.random() * choices.length)];
       state[key] = chosen;
       writeState(state);
       return chosen;
@@ -343,11 +355,31 @@ const copy = isRu
     const channel = detectChannel();
     const topVariant = pickVariant('top_cta', ['diagnosis', 'free_demo'], 'ab_top');
     const bottomVariant = pickVariant('bottom_copy', ['diagnosis', 'order_system'], 'ab_bottom');
+    const roiVariant = pickVariant('roi_cta', ['stop_leak', 'get_demo', 'audit_calc'], 'ab_roi');
+
+    let modalTrigger = 'top_cta';
+    let activeRoiCtaLabel = '';
+    let activeRoiSummary = '';
 
     window.__pmV9Ab = {
       channel,
       topVariant,
       bottomVariant,
+      roiVariant,
+      getRoiCtaLabel(revStr) {
+        const fn = ROI_COPY[roiVariant] || ROI_COPY.stop_leak;
+        return fn(revStr || '₪81,000');
+      },
+      openModalFromRoi({ revStr, summary }) {
+        modalTrigger = 'roi_cta';
+        activeRoiCtaLabel = this.getRoiCtaLabel(revStr);
+        activeRoiSummary = summary || '';
+        this.track([
+          { experiment: 'roi_cta', variant: roiVariant, metric: 'click' },
+          { experiment: 'lead_source', variant: 'roi_cta', metric: 'click' },
+        ]);
+        openModal(activeRoiCtaLabel);
+      },
       track(events) {
         try {
           const payload = JSON.stringify({ channel, events });
@@ -373,6 +405,17 @@ const copy = isRu
       topCta.setAttribute('data-ab-variant', topVariant);
     }
 
+    // Apply initial ROI Calculator CTA variant
+    const roiTextEl = document.getElementById('calcWaText');
+    const roiBtnEl = document.getElementById('calcWaBtn');
+    const revEl = document.getElementById('revRecovered');
+    if (roiTextEl) {
+      roiTextEl.textContent = window.__pmV9Ab.getRoiCtaLabel(revEl ? revEl.textContent.trim() : '₪81,000');
+    }
+    if (roiBtnEl) {
+      roiBtnEl.setAttribute('data-ab-variant', roiVariant);
+    }
+
     // Apply Bottom Form variant (heading + submit button)
     const bottomHeading = document.getElementById('v9BottomFormTitle');
     const bottomSubmit = document.getElementById(isRu ? 'ruSubmitBtn' : 'v6SubmitBtn');
@@ -386,8 +429,10 @@ const copy = isRu
     window.__pmV9Ab.track([
       { experiment: 'top_cta', variant: topVariant, metric: 'impression' },
       { experiment: 'bottom_copy', variant: bottomVariant, metric: 'impression' },
+      { experiment: 'roi_cta', variant: roiVariant, metric: 'impression' },
       { experiment: 'lead_source', variant: 'hero_cta', metric: 'impression' },
       { experiment: 'lead_source', variant: 'simple', metric: 'impression' },
+      { experiment: 'lead_source', variant: 'roi_cta', metric: 'impression' },
     ]);
 
     // Modal open / close logic
@@ -397,9 +442,9 @@ const copy = isRu
     const modalTitle = document.getElementById('v9ModalTitle');
     const modalSubmitSpan = document.querySelector('#v9mSubmitBtn span');
 
-    function openModal() {
+    function openModal(customTitle) {
       if (!modal) return;
-      if (modalTitle) modalTitle.textContent = TOP_COPY[topVariant];
+      if (modalTitle) modalTitle.textContent = customTitle || TOP_COPY[topVariant];
       if (modalSubmitSpan) modalSubmitSpan.textContent = copy.submitText;
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -416,11 +461,13 @@ const copy = isRu
     if (topCta) {
       topCta.addEventListener('click', (e) => {
         e.preventDefault();
+        modalTrigger = 'top_cta';
+        activeRoiSummary = '';
         window.__pmV9Ab.track([
           { experiment: 'top_cta', variant: topVariant, metric: 'click' },
           { experiment: 'lead_source', variant: 'hero_cta', metric: 'click' },
         ]);
-        openModal();
+        openModal(TOP_COPY[topVariant]);
       });
     }
 
@@ -464,6 +511,7 @@ const copy = isRu
         try {
           const attr = window.pmGetLeadAttribution ? window.pmGetLeadAttribution() : { utm: {}, landingUrl: window.location.href, referrer: document.referrer || '' };
           const tracking = window.pmGetLeadTracking ? window.pmGetLeadTracking() : {};
+          const isRoi = modalTrigger === 'roi_cta';
           const res = await fetch('/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -478,8 +526,9 @@ const copy = isRu
               utm: attr.utm,
               tracking,
               source: isRu ? 'homepage_ru' : 'homepage',
-              formType: 'top_popup_modal',
-              ctaLabel: TOP_COPY[topVariant],
+              formType: isRoi ? 'roi_popup_modal' : 'top_popup_modal',
+              ctaLabel: isRoi ? activeRoiCtaLabel : TOP_COPY[topVariant],
+              quizAnswer: isRoi ? activeRoiSummary : '',
               referrer: attr.referrer,
               language: navigator.language,
               locale,
@@ -488,10 +537,17 @@ const copy = isRu
           });
           const data = await res.json();
           if (!res.ok || !data.ok) throw new Error('submit failed');
-          window.__pmV9Ab.track([
-            { experiment: 'top_cta', variant: topVariant, metric: 'conversion' },
-            { experiment: 'lead_source', variant: 'hero_cta', metric: 'conversion' },
-          ]);
+          window.__pmV9Ab.track(
+            isRoi
+              ? [
+                  { experiment: 'roi_cta', variant: roiVariant, metric: 'conversion' },
+                  { experiment: 'lead_source', variant: 'roi_cta', metric: 'conversion' },
+                ]
+              : [
+                  { experiment: 'top_cta', variant: topVariant, metric: 'conversion' },
+                  { experiment: 'lead_source', variant: 'hero_cta', metric: 'conversion' },
+                ]
+          );
           if (window.fbq) fbq('track', 'Lead');
           if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-706095450/ILkZCISTo9sCENrS2NAC' });
           window.location.href = copy.thankYouHref;

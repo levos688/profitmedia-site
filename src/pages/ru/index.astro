@@ -121,7 +121,7 @@ const jsonLdGraph = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pm-release" content="2026-12-08-v9-utm-attribution-ru" />
+  <meta name="pm-release" content="2026-12-08-v9-roi-popup-ab-ru" />
   <meta name="pm-turnstile-site-key" content={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''} />
   <script defer src="/scripts/pm-contact-guard.js"></script>
   <title>Profit Media — система AI-CRM и оптимизация рекламы на сделки в Израиле</title>
@@ -1307,10 +1307,10 @@ const jsonLdGraph = {
             <div class="calc-hero-res">
               <div style="font-size:0.86rem; color:#e2e8f0;">Потенциал дополнительной выручки в месяц</div>
               <div style="font-size:clamp(1.9rem, 3vw, 2.55rem); font-weight:800; color:#ffffff; line-height:1.1; margin:4px 0 14px;" id="revRecovered">₪81,000</div>
-              <a id="calcWaBtn" href={waHref} target="_blank" rel="noopener" class="btn-wa" style="width:100%; justify-content:center; padding:13px 18px; font-size:0.93rem;">
-                <span id="calcWaText">Остановить утечку ₪81,000? Отправить цифры в WhatsApp</span>
+              <button type="button" id="calcWaBtn" class="btn-wa" style="width:100%; justify-content:center; padding:13px 18px; font-size:0.93rem; border:none; cursor:pointer; font-family:inherit;">
+                <span id="calcWaText">Остановить утечку ₪81,000? Получить план</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -1893,6 +1893,7 @@ const jsonLdGraph = {
     // ROI Calculator
     const leadsR = document.getElementById('leadsRange'), staffR = document.getElementById('staffRange'), dealR = document.getElementById('dealRange');
     const calcWaBtn = document.getElementById('calcWaBtn'), calcWaText = document.getElementById('calcWaText');
+    let latestRoiState = { revStr: '₪81,000', summary: '' };
     function calc() {
       const l = Number(leadsR.value), s = Number(staffR.value), d = Number(dealR.value);
       document.getElementById('leadsVal').textContent = l.toLocaleString('en-US');
@@ -1903,8 +1904,23 @@ const jsonLdGraph = {
       document.getElementById('hoursSaved').textContent = h + ' ч';
       document.getElementById('payrollSaved').textContent = '₪' + p.toLocaleString('en-US');
       document.getElementById('revRecovered').textContent = revStr;
-      if (calcWaText) calcWaText.textContent = `Остановить утечку ${revStr}? Отправить цифры в WhatsApp`;
-      if (calcWaBtn) calcWaBtn.href = `https://wa.me/972525938688?text=${encodeURIComponent(`Привет, Лев! Посчитал в калькуляторе (${l} заявок/мес, ${s} сотрудников, чек ₪${d.toLocaleString('en-US')} → потенциал ${revStr}/мес). Хочу аудит и живое демо.`)}`;
+      latestRoiState = {
+        revStr,
+        summary: `ROI ${revStr}/mo (${l} leads, ${s} staff, ₪${d.toLocaleString('en-US')} deal)`
+      };
+      if (calcWaText) {
+        calcWaText.textContent = window.__pmV9Ab && window.__pmV9Ab.getRoiCtaLabel
+          ? window.__pmV9Ab.getRoiCtaLabel(revStr)
+          : `Остановить утечку ${revStr}? Получить план`;
+      }
+    }
+    if (calcWaBtn) {
+      calcWaBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.__pmV9Ab && window.__pmV9Ab.openModalFromRoi) {
+          window.__pmV9Ab.openModalFromRoi(latestRoiState);
+        }
+      });
     }
     [leadsR, staffR, dealR].forEach(r => r && r.addEventListener('input', calc));
     calc();

@@ -27,9 +27,10 @@ export const AB_EXPERIMENTS = {
   popup_scroll: ['50pct', '65pct'],
   bottom_copy: ['diagnosis', 'order_system'],
   top_cta: ['diagnosis', 'free_demo'],
+  roi_cta: ['stop_leak', 'get_demo', 'audit_calc'],
   mid_cta: ['diagnosis', 'order_system'],
   offer_cta: ['diagnosis', 'order_system'],
-  lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta'],
+  lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta', 'roi_cta'],
 } as const;
 
 /** Live traffic variants only (retired rows stay in stats but get 0 traffic). */
@@ -40,6 +41,7 @@ export const ACTIVE_AB_VARIANTS: Record<string, readonly string[]> = {
   popup_scroll: ['50pct', '65pct'],
   bottom_copy: ['diagnosis', 'order_system'],
   top_cta: ['diagnosis', 'free_demo'],
+  roi_cta: ['stop_leak', 'get_demo', 'audit_calc'],
   mid_cta: ['diagnosis', 'order_system'],
   offer_cta: ['diagnosis', 'order_system'],
 };
