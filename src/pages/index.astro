@@ -1,6 +1,8 @@
 ---
 import { videoTestimonials, campaignResults } from '../data/site';
 import { getBlogPosts } from '../lib/blog';
+import '../styles/a11y-contrast.css';
+import A11yWidget from '../components/A11yWidget.astro';
 
 const aranCase = campaignResults[0];
 const skiCase = campaignResults[1];
@@ -137,7 +139,7 @@ const jsonLdGraph = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pm-release" content="2026-12-08-v9-inner-pages" />
+  <meta name="pm-release" content="2026-12-08-v9-a11y-edge-fab" />
   <meta name="pm-turnstile-site-key" content={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''} />
   <title>Profit Media — מערכת AI-CRM ואופטימיזציה על עסקאות מהפרסום</title>
   <meta
@@ -2505,27 +2507,6 @@ const jsonLdGraph = {
       });
     }
   </script>
-  <!-- Israeli Accessibility Widget (deferred after load) -->
-  <script is:inline>
-    (function () {
-      var loaded = false;
-      function loadA11y() {
-        if (loaded) return;
-        loaded = true;
-        var s = document.createElement('script');
-        s.src = 'https://profitmedia.co.il/a11y/v1/profitmedia.js?v=3.7.1';
-        s.defer = true;
-        document.body.appendChild(s);
-      }
-      if (document.readyState === 'complete') {
-        window.setTimeout(loadA11y, 400);
-      } else {
-        window.addEventListener('load', function () { window.setTimeout(loadA11y, 400); }, { once: true });
-      }
-      ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) {
-        window.addEventListener(t, loadA11y, { once: true, passive: true });
-      });
-    })();
-  </script>
+  <A11yWidget />
 </body>
 </html>
