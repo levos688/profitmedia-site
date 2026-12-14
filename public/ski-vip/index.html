@@ -64,9 +64,15 @@
     .brand img { height: 32px; display: block; }
     .brand-sep { width: 1px; height: 20px; background: var(--border-strong); }
     .brand-tag { font-weight: 700; font-size: .92rem; color: var(--text-2); }
-    .personal-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      background: rgba(15,21,34,.75); border: 1px solid var(--border-strong); font-size: .86rem; font-weight: 700; color: var(--text-2); }
-    .personal-pill b { color: var(--text); }
+    .personal-pill { display: inline-flex; align-items: center; gap: 10px; padding: 5px 6px 5px 14px; border-radius: 999px;
+      background: rgba(15,21,34,.82); border: 1px solid rgba(0,118,188,.45); font-size: .86rem; font-weight: 700; color: var(--text-2);
+      box-shadow: 0 8px 24px rgba(0,118,188,.14); }
+    .client-badge { display: inline-flex; align-items: center; gap: 7px; background: #ffffff; padding: 4px 11px 4px 8px; border-radius: 999px;
+      font-weight: 800; font-size: .92rem; letter-spacing: .02em; box-shadow: 0 2px 8px rgba(0,0,0,.25); direction: ltr; }
+    .client-badge-txt { display: inline-flex; gap: 4px; direction: ltr; }
+    .client-badge img { width: 22px; height: 22px; border-radius: 50%; object-fit: contain; display: block; }
+    .client-badge .c-ski { color: #d0202f; }
+    .client-badge .c-vip { color: #0076bc; }
 
     /* 1. HERO (Matching profitmedia.co.il growth chart card — NO buttons) */
     .hero { min-height: 96vh; display: flex; align-items: center; padding: 112px 0 76px; overflow: hidden; }
@@ -202,11 +208,20 @@
     .checks li::before { content: "✓"; color: var(--green-b); font-weight: 800; flex-shrink: 0; }
     @media (max-width: 900px) { .addon { grid-template-columns: minmax(0,1fr); gap: 26px; } }
 
-    /* Phone mockup */
-    .phone { width: 100%; max-width: 365px; margin: 0 auto; border-radius: 32px; padding: 10px; background: #0b0f18; border: 1px solid var(--border-strong); box-shadow: 0 28px 70px rgba(0,0,0,.6); }
-    .phone-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #1f2c34; border-radius: 24px 24px 0 0; }
-    .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#0ea5e9,#10b981); display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
-    .phone-top b { font-size: .95rem; } .phone-top small { display: block; color: #8fa3ad; font-size: .78rem; }
+    /* Phone mockup (SKI VIP branded: #0076bc & #d0202f) */
+    .phone { width: 100%; max-width: 365px; margin: 0 auto; border-radius: 32px; padding: 10px; background: #0b0f18;
+      border: 1.5px solid rgba(0,118,188,.45); box-shadow: 0 28px 70px rgba(0,0,0,.62), 0 0 36px rgba(0,118,188,.14); }
+    .phone-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 24px 24px 0 0; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #072b47 0%, #102536 65%, #2b1319 100%);
+      border-bottom: 2px solid #0076bc; }
+    .phone-top::after { content: ""; position: absolute; bottom: -2px; right: 0; width: 38%; height: 2px; background: #d0202f; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: #ffffff; padding: 3px;
+      border: 2px solid #0076bc; box-shadow: 0 0 0 1px rgba(208,32,47,.4);
+      display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .wa-name { display: inline-flex; align-items: center; gap: 5px; font-size: .98rem; font-weight: 800; color: #ffffff; }
+    .wa-verified { width: 15px; height: 15px; border-radius: 50%; background: #0076bc; color: #fff; font-size: .62rem; display: inline-grid; place-items: center; }
+    .phone-top small { display: block; color: #9fc5de; font-size: .78rem; font-weight: 600; }
     .chat-day { align-self: center; background: #182229; color: #8fa3ad; font-size: .74rem; font-weight: 700; padding: 3px 10px; border-radius: 8px; margin-bottom: 4px; }
     .chat { background: #0b141a; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 360px; border-radius: 0 0 24px 24px; font-size: .92rem; }
     .msg { max-width: 86%; padding: 8px 12px; border-radius: 12px; line-height: 1.45; opacity: 0; transform: translateY(8px); transition: all .45s var(--ease); }
@@ -326,7 +341,10 @@
       <span class="brand-sep"></span>
       <span class="brand-tag">שדרוג קמפייני הסקי</span>
     </div>
-    <div class="personal-pill">הצעה אישית עבור <b data-agency></b></div>
+    <div class="personal-pill">
+      <span>הצעה אישית עבור</span>
+      <span class="client-badge"><img src="ski-vip-icon.png" alt="SKI VIP" /><span class="client-badge-txt"><span class="c-ski">SKI</span><span class="c-vip">VIP</span></span></span>
+    </div>
   </div>
 </header>
 
@@ -573,7 +591,7 @@
         </ul>
       </div>
       <div class="phone" id="phone1">
-        <div class="phone-top"><div class="avatar">🎿</div><div><b data-agency></b><small>מענה מיידי · 24/7</small></div></div>
+        <div class="phone-top"><div class="avatar"><img src="ski-vip-icon.png" alt="SKI VIP" /></div><div><span class="wa-name"><span data-agency></span><span class="wa-verified" title="מאומת">✓</span></span><small>מענה מיידי · 24/7</small></div></div>
         <div class="chat">
           <div class="chat-day">שישי · 16:40</div>
           <div class="msg in">היי, ראיתי את המודעה לסקי באיטליה. יש חבילה למשפחה בסוף ינואר? ומה כלול?<time>16:40</time></div>
@@ -649,7 +667,7 @@
         <div class="insight" style="margin-top:18px">אם מהמאגר הזה נסגרת <strong>אפילו הזמנת סקי אחת בחודש</strong> — זה כבר שווה את זה ומחזיר את ההשקעה מעל ומעבר.</div>
       </div>
       <div class="phone" id="phone2">
-        <div class="phone-top"><div class="avatar">🎿</div><div><b data-agency></b><small>הצעה אישית ב-WhatsApp</small></div></div>
+        <div class="phone-top"><div class="avatar"><img src="ski-vip-icon.png" alt="SKI VIP" /></div><div><span class="wa-name"><span data-agency></span><span class="wa-verified" title="מאומת">✓</span></span><small>הצעה אישית ב-WhatsApp</small></div></div>
         <div class="chat">
           <div class="msg out">היי איתי! ⛷️ לפני חודש התעניינת בסקי באיטליה. נפתחו 4 מקומות אחרונים לדולומיטים בפברואר (כולל טיסה ישירה וסקי-פס) במחיר מיוחד ללקוחות שפנו אלינו.<time>10:15 ✓✓</time></div>
           <div class="msg in">וואו בדיוק בדקתי! זה כולל העברות וציוד?<time>10:18</time></div>
