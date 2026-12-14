@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>אופטימיזציה על עסקאות, לא על מחיר לליד — שדרוג קמפייני הסקי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070c; --bg-2: #0a0e17; --surface: #0f1522; --surface-2: #151d2e;
+      --border: rgba(255,255,255,.08); --border-strong: rgba(255,255,255,.16);
+      --text: #f5f7fb; --text-2: #a5b0c4; --text-muted: #727f96;
+      --pink: #e70092; --orange: #f05213; --blue: #3b82f6; --blue-b: #60a5fa;
+      --green: #10b981; --green-b: #34d399; --red: #f87171; --red-s: #ef4444;
+      --amber: #f59e0b; --amber-b: #fcd34d;
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text);
+      font-family: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--text); line-height: 1.58; overflow-x: hidden;
+      background-image: radial-gradient(rgba(255,255,255,.038) 1px, transparent 1px);
+      background-size: 32px 32px; background-attachment: fixed; }
+    ::selection { background: rgba(16,185,129,.35); color: #fff; }
+    .tab { font-variant-numeric: tabular-nums; }
+
+    /* Ambient cursor halo */
+    .cursor-halo {
+      position: fixed; width: 440px; height: 440px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,185,129,.1) 0%, rgba(59,130,246,.07) 40%, transparent 70%);
+      pointer-events: none; z-index: 1; transform: translate3d(-50%,-50%,0);
+      opacity: 0; transition: opacity .35s ease;
+    }
+
+    /* Scroll progress */
+    .scroll-track { position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 120; pointer-events: none; }
+    .scroll-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), var(--pink), var(--green-b)); transform-origin: right center; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px,4vw,48px); position: relative; z-index: 2; }
+    section { padding: clamp(68px,9vw,112px) 0; position: relative; }
+    .win { color: var(--green-b); }
+    .grad { background: linear-gradient(90deg, var(--orange), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: .84rem; letter-spacing: .04em;
+      color: var(--green-b); background: rgba(16,185,129,.11); border: 1px solid rgba(16,185,129,.28); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .eyebrow.blue { color: var(--blue-b); background: rgba(59,130,246,.1); border-color: rgba(59,130,246,.25); }
+    h1 { font-size: clamp(2.3rem,5.5vw,4.35rem); line-height: 1.06; font-weight: 800; letter-spacing: -.022em; }
+    h2 { font-size: clamp(1.75rem,3.8vw,2.85rem); line-height: 1.15; font-weight: 800; letter-spacing: -.015em; margin-bottom: 14px; }
+    h3 { font-size: 1.28rem; font-weight: 800; line-height: 1.3; }
+    .lead { font-size: clamp(1.05rem,1.55vw,1.25rem); color: var(--text-2); max-width: 780px; }
+    .sec-head { margin-bottom: 42px; }
+    .card { background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 22px; padding: 26px; min-width: 0; }
+    .card.up { border-color: rgba(16,185,129,.32); background: linear-gradient(180deg, rgba(16,185,129,.06), var(--bg-2) 65%); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Minimal top brand strip (NO navigation menu) */
+    .topbar { position: absolute; top: 0; inset-inline: 0; z-index: 20; padding: 24px 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .brand img { height: 32px; display: block; }
+    .brand-sep { width: 1px; height: 20px; background: var(--border-strong); }
+    .brand-tag { font-weight: 700; font-size: .92rem; color: var(--text-2); }
+    .personal-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(15,21,34,.75); border: 1px solid var(--border-strong); font-size: .86rem; font-weight: 700; color: var(--text-2); }
+    .personal-pill b { color: var(--text); }
+
+    /* 1. HERO (Matching profitmedia.co.il growth chart card — NO buttons) */
+    .hero { min-height: 96vh; display: flex; align-items: center; padding: 112px 0 76px; overflow: hidden; }
+    #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .92; }
+    .hero-vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, transparent 14%, rgba(5,7,12,.84) 78%, #05070c 100%); z-index: 1; pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); gap: 52px; align-items: center; position: relative; z-index: 2; }
+    .hero-h1 { margin-bottom: 22px; }
+    .hero-h1 .accent-win { color: var(--green-b); }
+    .hero-h1 .accent-dim { color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(239,68,68,.78); text-decoration-thickness: 3.5px; }
+    .hero-sub { font-size: clamp(1.08rem,1.5vw,1.28rem); font-weight: 500; color: var(--text-2); line-height: 1.65; max-width: 52ch; }
+    .hero-sub strong { color: var(--text); }
+    @media (max-width: 940px) { .hero-grid { grid-template-columns: minmax(0,1fr); gap: 34px; } }
+
+    /* Growth Chart Card */
+    .tilt-scene { perspective: 1100px; min-width: 0; }
+    .hero-device-card {
+      background: rgba(15,21,34,.88); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,.15); border-radius: 26px; padding: 24px;
+      box-shadow: 0 36px 88px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.13);
+      position: relative; overflow: hidden;
+    }
+    .device-top { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 800;
+      color: var(--green-b); background: rgba(16,185,129,.14); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-b);
+      box-shadow: 0 0 10px var(--green-b); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .45; } }
+
+    .hero-kpi-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 14px; }
+    .kpi-tile { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 14px; padding: 13px 12px; }
+    .kpi-tile.best { border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.08); }
+    .kpi-label { font-size: .8rem; color: var(--text-2); font-weight: 600; margin-bottom: 4px; }
+    .kpi-val { font-size: clamp(1.3rem,2.3vw,1.65rem); font-weight: 800; line-height: 1.1; direction: ltr; text-align: right; }
+
+    /* Curve draw animation */
+    #heroCurve { stroke-dasharray: 520; stroke-dashoffset: 520; animation: drawCurve 1.1s var(--ease) .05s forwards; }
+    #heroArea { opacity: 0; animation: fadeIn .7s ease .55s forwards; }
+    #heroEndDot, #heroLabelHigh, #heroLabelLow { opacity: 0; animation: fadeIn .5s ease .8s forwards; }
+    @keyframes drawCurve { to { stroke-dashoffset: 0; } }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      #heroCurve { stroke-dashoffset: 0; animation: none; }
+      #heroArea, #heroEndDot, #heroLabelHigh, #heroLabelLow { opacity: 1; animation: none; }
+    }
+
+    /* 2. REAL CASE PROOF */
+    .case-band { background: linear-gradient(180deg, rgba(15,21,34,.45), transparent); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ab-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px; }
+    .aud-card { border-radius: 22px; padding: 26px; background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); min-width: 0; }
+    .aud-card.trap { border-color: rgba(248,113,113,.3); }
+    .aud-card.winner { border-color: rgba(16,185,129,.48); background: linear-gradient(180deg, rgba(16,185,129,.09), var(--bg-2) 55%); box-shadow: 0 20px 50px rgba(16,185,129,.09); }
+    .aud-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .aud-name { font-size: 1.18rem; font-weight: 800; }
+    .aud-tag { font-size: .8rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; }
+    .trap .aud-tag { background: rgba(248,113,113,.14); color: var(--red); }
+    .winner .aud-tag { background: rgba(16,185,129,.2); color: var(--green-b); }
+    .aud-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .aud-box { background: rgba(255,255,255,.035); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .aud-lbl { font-size: .82rem; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+    .aud-val { font-size: clamp(1.45rem,2.6vw,1.95rem); font-weight: 800; line-height: 1.1; }
+    .aud-trio { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; padding: 14px 10px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--border); text-align: center; margin-bottom: 16px; }
+    .aud-trio > div:nth-child(2) { border-inline: 1px solid var(--border); }
+    .aud-trio small { display: block; font-size: .8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 2px; }
+    .aud-trio b { font-size: 1.2rem; font-weight: 800; }
+    .aud-bar-head { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 700; margin-bottom: 6px; }
+    .aud-bar-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 16px; }
+    .aud-bar-fill { height: 100%; border-radius: 999px; width: 0; transition: width 1.1s var(--ease); }
+    .trap .aud-bar-fill { background: linear-gradient(90deg, var(--red-s), var(--red)); }
+    .winner .aud-bar-fill { background: linear-gradient(90deg, var(--green), var(--green-b)); }
+    .aud-verdict { font-size: .96rem; color: var(--text-2); padding-top: 12px; border-top: 1px solid var(--border); }
+    .aud-verdict strong { color: var(--text); }
+    @media (max-width: 860px) { .ab-grid { grid-template-columns: minmax(0,1fr); } }
+
+    .insight { margin-top: 22px; padding: 18px 22px; border-radius: 16px; background: rgba(16,185,129,.09); border: 1px solid rgba(16,185,129,.3); font-size: 1.05rem; color: var(--text-2); }
+    .insight b, .insight strong { color: var(--green-b); }
+
+    /* 3. PROBLEM FLOW */
+    .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; }
+    .flow-step { text-align: center; padding: 22px 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+    .flow-step .ic { font-size: 1.9rem; margin-bottom: 8px; }
+    .flow-step b { display: block; font-size: 1.04rem; margin-bottom: 4px; }
+    .flow-step small { color: var(--text-muted); font-weight: 600; font-size: .9rem; }
+    .flow-step.seen { border-color: rgba(52,211,153,.35); }
+    .flow-step.dark { border-color: rgba(248,113,113,.42); background: repeating-linear-gradient(-45deg, rgba(248,113,113,.06) 0 10px, transparent 10px 20px), var(--surface); }
+    .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.4rem; padding: 0 4px; }
+    .flow-legend { display: flex; gap: 22px; margin-top: 14px; color: var(--text-2); font-weight: 600; font-size: .94rem; flex-wrap: wrap; }
+    .flow-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 8px; }
+    .flow-legend .l1::before { background: var(--green-b); } .flow-legend .l2::before { background: var(--red); }
+    @media (max-width: 820px) { .flow { grid-template-columns: minmax(0,1fr); gap: 8px; } .flow-arrow { transform: rotate(90deg); padding: 2px 0; } }
+
+    .pains { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 34px; }
+    .pain .num { font-size: 2rem; font-weight: 800; line-height: 1.1; margin-bottom: 10px; color: var(--red); }
+    .pain p { color: var(--text-2); margin-top: 6px; }
+    @media (max-width: 860px) { .pains { grid-template-columns: minmax(0,1fr); } }
+
+    /* 4. SKI ATTRIBUTION TABLE + PROMINENT SIMULATION BANNER */
+    .sim-banner {
+      display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; margin-bottom: 18px;
+      background: rgba(245,158,11,.13); border: 1.5px solid rgba(245,158,11,.48); color: #fef3c7; font-weight: 700; font-size: 1rem;
+    }
+    .sim-banner .badge-sim { background: var(--amber); color: #05070c; font-weight: 800; font-size: .82rem; padding: 4px 10px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+    @media (max-width: 640px) { .sim-banner { flex-direction: column; align-items: flex-start; gap: 8px; } }
+
+    .dash { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .dash table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .dash th { text-align: start; font-size: .84rem; letter-spacing: .03em; color: var(--text-muted); font-weight: 800; padding: 12px; border-bottom: 1px solid var(--border-strong); }
+    .dash td { padding: 14px 12px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: .96rem; }
+    .dash tr.win td { background: rgba(16,185,129,.08); }
+    .dash tr.lose td { background: rgba(248,113,113,.05); }
+    .tag { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: .8rem; font-weight: 800; white-space: nowrap; }
+    .tag.g { background: rgba(16,185,129,.18); color: var(--green-b); }
+    .tag.r { background: rgba(248,113,113,.15); color: var(--red); }
+    .tag.b { background: rgba(59,130,246,.15); color: var(--blue-b); }
+    .tag.a { background: rgba(245,158,11,.18); color: var(--amber-b); }
+
+    .how { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-top: 34px; }
+    .how .card { padding: 22px; }
+    .how .n { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; margin-bottom: 12px;
+      background: rgba(16,185,129,.18); color: var(--green-b); border: 1px solid rgba(16,185,129,.35); }
+    .how p { color: var(--text-2); font-size: .95rem; margin-top: 6px; }
+    @media (max-width: 920px) { .how { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 560px) { .how { grid-template-columns: minmax(0,1fr); } }
+
+    /* 5. ADD-ONS (GREEN FOR PROFITABLE UPGRADES) */
+    .addon { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 44px; align-items: center; padding: 46px 0; border-top: 1px solid var(--border); }
+    .addon:first-of-type { border-top: 0; padding-top: 10px; }
+    .addon .kicker { display: inline-block; font-weight: 800; color: var(--green-b); background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.28); padding: 4px 12px; border-radius: 999px; font-size: .82rem; margin-bottom: 12px; }
+    .addon h3 { font-size: clamp(1.45rem,2.5vw,1.95rem); margin-bottom: 12px; }
+    .addon p { color: var(--text-2); font-size: 1.05rem; margin-bottom: 14px; }
+    .checks { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
+    .checks li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; color: var(--text); }
+    .checks li::before { content: "✓"; color: var(--green-b); font-weight: 800; flex-shrink: 0; }
+    @media (max-width: 900px) { .addon { grid-template-columns: minmax(0,1fr); gap: 26px; } }
+
+    /* Phone mockup */
+    .phone { width: 100%; max-width: 365px; margin: 0 auto; border-radius: 32px; padding: 10px; background: #0b0f18; border: 1px solid var(--border-strong); box-shadow: 0 28px 70px rgba(0,0,0,.6); }
+    .phone-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #1f2c34; border-radius: 24px 24px 0 0; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#0ea5e9,#10b981); display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
+    .phone-top b { font-size: .95rem; } .phone-top small { display: block; color: #8fa3ad; font-size: .78rem; }
+    .chat-day { align-self: center; background: #182229; color: #8fa3ad; font-size: .74rem; font-weight: 700; padding: 3px 10px; border-radius: 8px; margin-bottom: 4px; }
+    .chat { background: #0b141a; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 360px; border-radius: 0 0 24px 24px; font-size: .92rem; }
+    .msg { max-width: 86%; padding: 8px 12px; border-radius: 12px; line-height: 1.45; opacity: 0; transform: translateY(8px); transition: all .45s var(--ease); }
+    .msg.show { opacity: 1; transform: none; }
+    .msg.in { align-self: flex-start; background: #202c33; border-top-right-radius: 3px; }
+    .msg.out { align-self: flex-end; background: #005c4b; border-top-left-radius: 3px; }
+    .msg time { display: block; font-size: .7rem; color: #8fa3ad; text-align: left; margin-top: 2px; }
+
+    /* Priority Queue + Structured Order Card */
+    .order { width: 100%; max-width: 440px; margin: 0 auto; display: grid; gap: 14px; }
+    .prio-box { padding: 16px 18px; border-radius: 18px; background: var(--surface); border: 1px solid rgba(16,185,129,.35); }
+    .prio-title { display: flex; justify-content: space-between; align-items: center; font-size: .84rem; font-weight: 800; color: var(--green-b); margin-bottom: 10px; }
+    .prio-list { display: grid; gap: 8px; }
+    .prio-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: .88rem; }
+    .prio-item.hot { border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.1); }
+    .prio-item b { display: block; font-size: .92rem; }
+    .prio-item small { color: var(--text-2); font-size: .78rem; }
+
+    .order .card { padding: 20px; border-color: rgba(16,185,129,.3); }
+    .order-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .order-h b { font-size: 1.04rem; }
+    .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .of { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; min-width: 0; }
+    .of small { display: block; color: var(--text-muted); font-weight: 700; font-size: .75rem; }
+    .of b { font-size: .94rem; display: block; }
+    .of.full { grid-column: 1 / -1; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .compare div { border-radius: 14px; padding: 13px 10px; text-align: center; }
+    .compare .bad { background: rgba(248,113,113,.07); border: 1px solid rgba(248,113,113,.25); }
+    .compare .good { background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.38); }
+    .compare b { display: block; font-size: 1.45rem; }
+    .compare .good b { color: var(--green-b); }
+    .compare small { color: var(--text-2); font-weight: 600; font-size: .86rem; }
+
+    /* 6. CALCULATOR */
+    .calc { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 22px; }
+    .field { margin-bottom: 20px; }
+    .field label { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 8px; color: var(--text-2); font-size: .96rem; }
+    .field label b { color: var(--text); font-size: 1.08rem; white-space: nowrap; }
+    input[type=range] { width: 100%; accent-color: var(--green-b); height: 6px; cursor: pointer; }
+    .result { display: flex; flex-direction: column; justify-content: center; gap: 18px; text-align: center;
+      border-color: rgba(16,185,129,.38);
+      background: radial-gradient(circle at 50% 0, rgba(16,185,129,.18), transparent 70%), var(--surface); }
+    .result .big { font-size: clamp(2.2rem,5vw,3.3rem); font-weight: 800; line-height: 1; }
+    .result small { color: var(--text-2); font-weight: 600; }
+    @media (max-width: 860px) { .calc { grid-template-columns: minmax(0,1fr); } }
+
+    /* 7. INTEGRATION */
+    .opts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; }
+    .opt { position: relative; }
+    .opt .badge { position: absolute; top: -12px; inset-inline-start: 22px; background: var(--green); color: #05070c; font-weight: 800; font-size: .78rem; padding: 4px 12px; border-radius: 999px; }
+    .opt h3 { margin-bottom: 10px; font-size: 1.38rem; }
+    .opt p { color: var(--text-2); margin-bottom: 16px; }
+    .pipe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pipe span { padding: 7px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-strong); font-weight: 700; font-size: .88rem; }
+    .pipe span.pm { border-color: rgba(16,185,129,.5); background: rgba(16,185,129,.12); color: var(--green-b); }
+    .pipe em { color: var(--text-muted); font-style: normal; }
+    @media (max-width: 860px) { .opts { grid-template-columns: minmax(0,1fr); } }
+
+    /* 8. PARTNERSHIP & VISION */
+    .concept-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+    .concept-card .ic { font-size: 1.8rem; margin-bottom: 12px; }
+    .concept-card h3 { margin-bottom: 8px; }
+    .concept-card p { color: var(--text-2); font-size: .98rem; }
+    @media (max-width: 860px) { .concept-grid { grid-template-columns: minmax(0,1fr); } }
+
+    .vision-box { margin-top: 26px; padding: 30px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(16,185,129,.11), rgba(59,130,246,.07) 58%, rgba(15,21,34,.92));
+      border: 1px solid rgba(16,185,129,.34); display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 28px; align-items: center; }
+    .vision-box h3 { font-size: clamp(1.35rem,2.4vw,1.75rem); margin-bottom: 10px; }
+    .vision-box p { color: var(--text-2); font-size: 1.03rem; }
+    .stages { display: grid; gap: 10px; }
+    .stage { padding: 14px 16px; border-radius: 14px; background: rgba(5,7,12,.58); border: 1px solid var(--border-strong); }
+    .stage.now { border-color: rgba(16,185,129,.42); }
+    .stage small { color: var(--green-b); font-weight: 800; font-size: .78rem; letter-spacing: .04em; display: block; margin-bottom: 2px; }
+    .stage b { font-size: 1rem; display: block; }
+    .stage span { color: var(--text-2); font-size: .9rem; }
+    @media (max-width: 860px) { .vision-box { grid-template-columns: minmax(0,1fr); padding: 22px; } }
+
+    /* 9. TIMELINE */
+    .tl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+    .tl .card { padding: 22px; border-top: 3px solid var(--green-b); }
+    .tl small { color: var(--green-b); font-weight: 800; letter-spacing: .05em; }
+    .tl h3 { margin: 6px 0 8px; font-size: 1.12rem; }
+    .tl p { color: var(--text-2); font-size: .95rem; }
+    @media (max-width: 920px) { .tl { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 560px) { .tl { grid-template-columns: minmax(0,1fr); } }
+
+    /* 10. FAQ */
+    .faq { display: grid; gap: 12px; max-width: 860px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+    summary { cursor: pointer; font-weight: 800; font-size: 1.06rem; list-style: none; display: flex; justify-content: space-between; gap: 14px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--green-b); font-size: 1.4rem; line-height: 1; flex-shrink: 0; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--text-2); margin-top: 12px; font-size: .98rem; }
+
+    /* 11. CLOSING */
+    .closing { text-align: center; overflow: hidden; }
+    #closingCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .75; pointer-events: none; }
+    .closing h2 { max-width: 840px; margin: 0 auto 16px; }
+    .closing .lead { margin: 0 auto; }
+    footer { padding: 34px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: .88rem; position: relative; z-index: 2; }
+    footer img { height: 26px; opacity: .7; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+<div class="scroll-track" aria-hidden="true"><div class="scroll-fill" id="scrollFill"></div></div>
+
+<!-- Minimal brand header without navigation menu -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <img src="https://profitmedia.co.il/ai-crm_4/logo-white.svg" alt="Profit Media" />
+      <span class="brand-sep"></span>
+      <span class="brand-tag">שדרוג קמפייני הסקי</span>
+    </div>
+    <div class="personal-pill">הצעה אישית עבור <b data-agency></b></div>
+  </div>
+</header>
+
+<!-- 1. HERO (Matching profitmedia.co.il growth chart + 3 concrete owner benefits, NO buttons) -->
+<section class="hero" id="top">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="reveal">
+        <h1 class="hero-h1">
+          אופטימיזציה על <span class="accent-win">עסקאות</span>.<br/>
+          לא על <span class="accent-dim">מחיר לליד</span>.
+        </h1>
+        <p class="hero-sub">
+          קמפייני הסקי שלנו (איטליה, צרפת, אוסטריה וגאורגיה) כבר מייצרים מאות פניות בחודש. השלב הבא הוא לעקוב אחרי כל הזמנה <strong>ברמת הקהל והמודעה</strong>, להפעיל מענה WhatsApp AI 24/7 עם תעדוף אוטומטי ללידים החמים ביותר — ולאמן את Meta להביא גולשים שסוגרים חופשה, לא רק שואלים מחיר.
+        </p>
+      </div>
+
+      <div class="tilt-scene reveal">
+        <div class="hero-device-card">
+          <div class="device-top">
+            <div>
+              <div style="font-weight:800; font-size:1.05rem; color:#ffffff;">אופטימיזציה לפי עסקאות בפועל</div>
+              <div style="font-size:.84rem; color:var(--text-muted);">אנליטיקה מקצה לקצה עד רמת המודעה</div>
+            </div>
+            <span class="live-pill"><span class="live-dot"></span>פעיל 24/7</span>
+          </div>
+
+          <svg viewBox="0 0 420 212" width="100%" direction="ltr" style="display:block; overflow:visible;">
+            <defs>
+              <linearGradient id="gFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+              </linearGradient>
+              <linearGradient id="gStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f05213"/>
+                <stop offset="50%" stop-color="#e70092"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="48" x2="420" y2="48" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="104" x2="420" y2="104" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="160" x2="420" y2="160" stroke="rgba(255,255,255,0.1)"/>
+            <path d="M 10 156 C 110 154, 210 152, 404 148" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6 6"/>
+            <text id="heroLabelLow" x="404" y="184" text-anchor="end" fill="#94a3b8" font-size="14" font-weight="700" font-family="Assistant">אופטימיזציה לפי מחיר לליד</text>
+            <path id="heroArea" d="M 10 156 C 95 148, 165 120, 240 88 C 305 60, 355 44, 404 34 L 404 166 L 10 166 Z" fill="url(#gFill)"/>
+            <path id="heroCurve" d="M 10 156 C 95 148, 165 120, 240 88 C 305 60, 355 44, 404 34" fill="none" stroke="url(#gStroke)" stroke-width="4.5" stroke-linecap="round"/>
+            <g id="heroEndDot">
+              <circle cx="404" cy="34" r="16" fill="rgba(52,211,153,0.22)"/>
+              <circle cx="404" cy="34" r="6.5" fill="#34d399"/>
+            </g>
+            <text id="heroLabelHigh" x="378" y="18" text-anchor="end" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Assistant">אופטימיזציה על עסקאות ★</text>
+          </svg>
+
+          <div class="hero-kpi-strip">
+            <div class="kpi-tile best">
+              <div class="kpi-label">גידול במכירות</div>
+              <div class="kpi-val tab" style="color:var(--green-b);">×3–4</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">עומס על עובדים</div>
+              <div class="kpi-val tab" style="color:var(--blue-b);">-70%</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">זמינות מענה</div>
+              <div class="kpi-val tab" style="color:#fff;">24/7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. REAL FIELD PROOF -->
+<section class="case-band" id="proof">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">01 · נתוני אמת מהשטח</span>
+      <h2>כשליד יקר ב-53% מביא עסקה <span class="win">במחיר זול פי 3.4</span></h2>
+      <p class="lead">אלו נתונים אמיתיים מתוך המערכת שלנו אצל לקוח קיים. שתי המודעות הביאו מכירות, אבל בלי מעקב עסקאות עד רמת המודעה, כל מנהל קמפיינים היה מכבה דווקא את המודעה שהכניסה פי 3.4 יותר רווח.</p>
+    </div>
+
+    <div class="ab-grid">
+      <div class="aud-card trap reveal">
+        <div class="aud-top">
+          <div class="aud-name">מודעה A — ״הליד הזול״</div>
+          <span class="aud-tag">נראית מנצחת בדוח רגיל</span>
+        </div>
+        <div class="aud-metrics">
+          <div class="aud-box">
+            <div class="aud-lbl">עלות לליד (CPL)</div>
+            <div class="aud-val tab" style="color:var(--blue-b);">₪49</div>
+          </div>
+          <div class="aud-box">
+            <div class="aud-lbl">עלות אמיתית לעסקה (CAC)</div>
+            <div class="aud-val tab" style="color:var(--red);">₪2,692</div>
+          </div>
+        </div>
+        <div class="aud-trio tab">
+          <div><small>תקציב שהושקע</small><b>10,769 ₪</b></div>
+          <div><small>לידים למוקד</small><b>219</b></div>
+          <div><small>עסקאות שנסגרו</small><b style="color:var(--red);">4</b></div>
+        </div>
+        <div class="aud-bar-head">
+          <span style="color:var(--text-2);">יחס המרה מליד לפגישה</span>
+          <span class="tab" style="color:var(--red);">30.6%</span>
+        </div>
+        <div class="aud-bar-track"><div class="aud-bar-fill" data-w="31%"></div></div>
+        <div class="aud-verdict">המודעה כן סוגרת עסקאות — אבל עולה <strong>פי 3.4 יותר לכל עסקה</strong> ומעמיסה 219 שיחות על הצוות בשביל 4 עסקאות בלבד.</div>
+      </div>
+
+      <div class="aud-card winner reveal">
+        <div class="aud-top">
+          <div class="aud-name">מודעה B — ״הליד היקר ב-53%״</div>
+          <span class="aud-tag">פי 3.4 יותר רווחית לעסקה ★</span>
+        </div>
+        <div class="aud-metrics">
+          <div class="aud-box">
+            <div class="aud-lbl">עלות לליד (CPL)</div>
+            <div class="aud-val tab" style="color:var(--text);">₪75</div>
+          </div>
+          <div class="aud-box">
+            <div class="aud-lbl">עלות אמיתית לעסקה (CAC)</div>
+            <div class="aud-val tab" style="color:var(--green-b);">₪799</div>
+          </div>
+        </div>
+        <div class="aud-trio tab">
+          <div><small>תקציב שהושקע</small><b>3,997 ₪</b></div>
+          <div><small>לידים למוקד</small><b>53</b></div>
+          <div><small>עסקאות שנסגרו</small><b style="color:var(--green-b);">5</b></div>
+        </div>
+        <div class="aud-bar-head">
+          <span style="color:var(--text-2);">יחס המרה מליד לפגישה</span>
+          <span class="tab" style="color:var(--green-b);">50.9%</span>
+        </div>
+        <div class="aud-bar-track"><div class="aud-bar-fill" data-w="51%"></div></div>
+        <div class="aud-verdict">בניהול רגיל היו מכבים אותה כי הליד יקר ב-53%. בפועל היא הביאה <strong>יותר עסקאות בפחות מחצי התקציב</strong> ועם רבע מהעומס על הצוות.</div>
+      </div>
+    </div>
+
+    <div class="insight reveal"><strong>המשמעות לשורה התחתונה שלכם:</strong> בלי לחבר בין שיחת ה-WhatsApp לבין הזמנת הסקי שנסגרה, אי אפשר לדעת איזו מודעה לאיטליה, צרפת, אוסטריה או גאורגיה באמת מרוויחה כסף — ואיזו רק שורפת תקציב וזמן של נציגים.</div>
+  </div>
+</section>
+
+<!-- 3. THE PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow blue">02 · איפה הכסף בורח היום</span>
+      <h2>WhatsApp מעולה ללקוח. <span class="grad">ונקודה עיוורת</span> לעסק.</h2>
+      <p class="lead">מודעות Click-to-WhatsApp מביאות הרבה פניות כי לגולש קל לכתוב הודעה. אבל ברגע שהשיחה נפתחת — הקשר למודעה מתנתק. Meta לא יודעת מי הזמין חופשת סקי, ולכן ממשיכה להביא את מי שהכי קל לו <b>לשאול</b> — לא את מי שמוכן <b>לשלם</b>.</p>
+    </div>
+
+    <div class="flow reveal">
+      <div class="flow-step seen"><div class="ic">🎿</div><b>מודעת סקי ב-Meta</b><small>איטליה · צרפת · אוסטריה · גאורגיה</small></div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step seen"><div class="ic">💬</div><b>שיחת WhatsApp</b><small>נספרת כ״ליד״ בלבד</small></div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step dark"><div class="ic">❓</div><b>הצעת מחיר · הזמנת סקי</b><small>אין חיבור חזרה למודעה</small></div>
+    </div>
+    <div class="flow-legend reveal"><span class="l1">מה שנמדד היום</span><span class="l2">הפער שאנחנו סוגרים</span></div>
+
+    <div class="pains">
+      <div class="card pain reveal">
+        <div class="num">₪ ?</div>
+        <h3>תקציב בלי תמונת רווח</h3>
+        <p>אי אפשר לדעת איזו מודעה מביאה משפחות וקבוצות שסוגרות חופשה — ואיזו מביאה רק סקרנים ששואלים מחיר ונעלמים.</p>
+      </div>
+      <div class="card pain reveal">
+        <div class="num">שישי ← ראשון</div>
+        <h3>שעות עומס, ערבים וסופ״ש</h3>
+        <p>פנייה שנכנסת בשישי בצהריים או בשבת מחכה עד ראשון בבוקר. בינתיים הגולש פונה לעוד 2–3 סוכנויות — ובבוקר המתחרה מתקשר לפניכם.</p>
+      </div>
+      <div class="card pain reveal">
+        <div class="num">בלי תעדוף</div>
+        <h3>מטפלים לפי סדר כניסה, לא לפי רווח</h3>
+        <p>בראשון בבוקר או בשיא העונה מחכות עשרות שיחות — והנציגים מבזבזים זמן על בירורים כלליים בזמן שמשפחה שמוכנה לסגור באיטליה מחכה בתור.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SKI ATTRIBUTION TABLE -->
+<section id="solution">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">03 · השדרוג המרכזי — שליטה מלאה בתקציב</span>
+      <h2>רואים <span class="win">כל הזמנת סקי</span> — עד המודעה שהביאה אותה.</h2>
+      <p class="lead">כל שיחת WhatsApp נכנסת עם שיוך אוטומטי לקמפיין, לקהל ולמודעה. הנציג מסמן סטטוס בלחיצה — ואז מתקבל דוח ברור שמראה איפה להגדיל תקציב ואיפה לעצור:</p>
+    </div>
+
+    <div class="card dash reveal">
+      <div class="sim-banner">
+        <span class="badge-sim">⚠️ דוגמה להמחשה בלבד</span>
+        <span>המספרים בטבלה הם סימולציה להדגמת המערכת (לא נתונים אמיתיים שלכם). הנתונים האמיתיים של קמפייני הסקי שלכם יופיעו כאן מרגע החיבור.</span>
+      </div>
+
+      <table>
+        <thead><tr>
+          <th>קמפיין סקי (דוגמה)</th><th>שיחות</th><th>עלות לשיחה</th><th>הזמנות</th><th>עלות להזמנה</th><th>החלטה</th>
+        </tr></thead>
+        <tbody class="tab">
+          <tr class="win"><td>איטליה — דולומיטים (משפחות)</td><td>160</td><td>₪38</td><td>12</td><td style="color:var(--green-b);">₪507</td><td><span class="tag g">להגדיל תקציב ↑</span></td></tr>
+          <tr class="win"><td>צרפת — ואל טורנס / לז ארק</td><td>110</td><td>₪44</td><td>7</td><td style="color:var(--green-b);">₪691</td><td><span class="tag g">רווחי מאוד ★</span></td></tr>
+          <tr><td>אוסטריה — אישגל / מאיירהופן</td><td>130</td><td>₪35</td><td>6</td><td>₪758</td><td><span class="tag b">לשפר מודעות</span></td></tr>
+          <tr class="lose"><td>גאורגיה — גודאורי (״ליד זול״)</td><td>340</td><td>₪17</td><td>4</td><td style="color:var(--red);">₪1,445</td><td><span class="tag r">ליד זול, עסקה יקרה</span></td></tr>
+        </tbody>
+      </table>
+      <div class="insight">במעקב לפי הזמנות, <strong>כל שקל בתקציב עובר אוטומטית למודעות וליעדים שמביאים את ההזמנות הרווחיות ביותר</strong> — במקום להישרף על לידים זולים.</div>
+    </div>
+
+    <div class="how">
+      <div class="card up reveal"><div class="n">1</div><h3>שיוך אוטומטי</h3><p>כל פנייה מקבלת את המודעה והקמפיין שממנו הגיעה — בלי שהנציג צריך לשאול.</p></div>
+      <div class="card up reveal"><div class="n">2</div><h3>סטטוס בלחיצה</h3><p>הצעה נשלחה / הוזמן / לא רלוונטי. כמה שניות עבודה לנציג — וזה הכול.</p></div>
+      <div class="card up reveal"><div class="n">3</div><h3>שקיפות מלאה לבעלים</h3><p>עלות אמיתית להזמנה ויחס סגירה לכל יעד (איטליה, צרפת, אוסטריה, גאורגיה).</p></div>
+      <div class="card up reveal"><div class="n">4</div><h3>Meta לומדת מהזמנות</h3><p>ההזמנות משודרות חזרה ל-Meta, והאלגוריתם מתחיל לחפש קונים — לא סקרנים.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHATSAPP AI + PRIORITY SYSTEM -->
+<section id="addons">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">04 · שדרוגים שמגדילים רווח ומורידים עומס</span>
+      <h2>יותר הזמנות <span class="win">מאותו צוות ומאותו תקציב</span>.</h2>
+      <p class="lead">על אותה תשתית אפשר להפעיל שכבת WhatsApp AI שעונה 24/7, מדרגת מי הליד הכי רווחי לטיפול ראשון, ומחזירה פניות שלא סגרו.</p>
+    </div>
+
+    <!-- 24/7 + Friday/Saturday -> Sunday -->
+    <div class="addon reveal">
+      <div>
+        <div class="kicker">שדרוג 01 · מענה מיידי 24/7</div>
+        <h3>אף גולש לא מחכה לבוקר — <span class="win">ובטח לא ליום ראשון.</span></h3>
+        <p>בישראל, פניות שנכנסות בשישי בצהריים או בשבת מקבלות מענה רק בראשון בבוקר. בינתיים הגולש משאיר פרטים בעוד כמה סוכנויות — ובבוקר המתחרה מתקשר אליו לפניכם.</p>
+        <p>סוכן ה-WhatsApp AI עונה תוך שניות גם בשישי, בשבת ובלילה, נותן ללקוח שירות מיידי ואוסף את כל הפרטים — כך שהלקוח מרגיש שכבר מטפלים בו ולא רץ למתחרה.</p>
+        <ul class="checks">
+          <li>מענה מיידי 24/7 על סקי-פס, ציוד, העברות, כבודה והדרכה</li>
+          <li>עוצר את זליגת הפניות של שישי–שבת למתחרים</li>
+          <li>בכל רגע נציג יכול להיכנס לשיחה בלחיצת כפתור</li>
+        </ul>
+      </div>
+      <div class="phone" id="phone1">
+        <div class="phone-top"><div class="avatar">🎿</div><div><b data-agency></b><small>מענה מיידי · 24/7</small></div></div>
+        <div class="chat">
+          <div class="chat-day">שישי · 16:40</div>
+          <div class="msg in">היי, ראיתי את המודעה לסקי באיטליה. יש חבילה למשפחה בסוף ינואר? ומה כלול?<time>16:40</time></div>
+          <div class="msg out">היי! ⛷️ כן, יש חבילות לדולומיטים בסוף ינואר — כוללות טיסות, העברות, 7 לילות חצי פנסיון וסקי-פס ל-6 ימים. כמה מבוגרים וילדים אתם?<time>16:40 ✓✓</time></div>
+          <div class="msg in">2 מבוגרים ו-3 ילדים, רוצים מלון קרוב למעלית<time>16:42</time></div>
+          <div class="msg out">מעולה! שמרתי את כל הפרטים וסימנתי את הפנייה שלכם בעדיפות גבוהה — נציג סקי יחזור אליכם בראשון בבוקר עם הצעה מדויקת. מה רמת הגלישה שלכם?<time>16:42 ✓✓</time></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Structured Order + Smart Priority System -->
+    <div class="addon reveal">
+      <div class="order">
+        <div class="prio-box">
+          <div class="prio-title"><span>⚡ תור תעדוף חכם לנציגים (ראשון 09:00)</span><span>ממוין לפי פוטנציאל</span></div>
+          <div class="prio-list">
+            <div class="prio-item hot">
+              <div><b>#1 איטליה דולומיטים · 5 גולשים</b><small>תאריך סגור (ינואר) · סקי-פס + ציוד + הדרכה</small></div>
+              <span class="tag g">עדיפות #1 🔥</span>
+            </div>
+            <div class="prio-item">
+              <div><b>#2 צרפת ואל טורנס · 2 מבוגרים</b><small>פברואר · תקציב מאושר</small></div>
+              <span class="tag a">עדיפות #2</span>
+            </div>
+            <div class="prio-item">
+              <div><b>#3 שאלה כללית על מחירים</b><small>עדיין ללא תאריך או הרכב</small></div>
+              <span class="tag b">עדיפות #3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="order-h"><b>כרטיס פנייה מוכן לנציג</b><span class="tag g">פוטנציאל גבוה ★</span></div>
+          <div class="order-grid">
+            <div class="of"><small>יעד</small><b>איטליה · דולומיטים</b></div>
+            <div class="of"><small>תאריכים</small><b>סוף ינואר · 7 לילות</b></div>
+            <div class="of"><small>הרכב</small><b>2 מבוגרים + 3 ילדים</b></div>
+            <div class="of"><small>רמת גלישה</small><b>בינוני + ילדים מתחילים</b></div>
+            <div class="of"><small>תוספות</small><b>סקי-פס + ציוד + הדרכה</b></div>
+            <div class="of"><small>מקור</small><b>מודעה: דולומיטים וידאו 3</b></div>
+          </div>
+        </div>
+
+        <div class="compare">
+          <div class="bad"><b class="tab">~12 דק׳</b><small>בירור ידני לכל פנייה</small></div>
+          <div class="good"><b class="tab">~3 דק׳</b><small>מתחילים ישר מהצעת מחיר</small></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="kicker">שדרוג 02 · מערכת תעדוף חכמה + הזמנה מסודרת</div>
+        <h3>הנציג יודע <span class="win">למי לחזור קודם</span> — כדי לסגור את העסקאות הכי שוות.</h3>
+        <p>בזכות המידע שה-AI אוסף מראש, אפשר לבנות עבור הצוות <strong>מערכת תעדוף אוטומטית</strong>: במקום לענות לפי סדר ההודעות, הנציגים רואים בראש התור את הפניות עם הפוטנציאל הגבוה ביותר לסגירה ואת העסקאות הגדולות והרווחיות יותר.</p>
+        <ul class="checks">
+          <li>תגובה ראשונה ומהירה דווקא ללקוחות עם הכי הרבה פוטנציאל לעסקה</li>
+          <li>כל פנייה מגיעה מסודרת — יעד, תאריכים, הרכב, רמת גלישה וציוד</li>
+          <li>מעלה גם את אחוז הסגירה וגם את מספר ההזמנות שכל נציג מטפל בהן ביום</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Ski Remarketing -->
+    <div class="addon reveal">
+      <div>
+        <div class="kicker">שדרוג 03 · רימרקטינג ב-WhatsApp</div>
+        <h3>הכנסות נוספות מהמאגר הקיים — <span class="win">בלי לשלם שוב על פרסום.</span></h3>
+        <p>במהלך העונה נצברות מאות פניות של גולשים שהתעניינו באיטליה, צרפת, אוסטריה או גאורגיה ולא סגרו. המערכת שומרת אותם לפי יעד והרכב, ומאפשרת לשלוח להם הצעות מדויקות (מקומות אחרונים, מבצעי Early Bird או פתיחת עונה) ישירות ב-WhatsApp.</p>
+        <ul class="checks">
+          <li>חיסכון ישיר בתקציב הפרסום — פונים לקהל חם שכבר דיבר אתכם</li>
+          <li>הלקוח עונה — וה-AI ממשיך את השיחה ומעביר לנציג</li>
+          <li>מדידה מלאה כמה הזמנות נסגרו מכל דיוור</li>
+        </ul>
+        <div class="insight" style="margin-top:18px">אם מהמאגר הזה נסגרת <strong>אפילו הזמנת סקי אחת בחודש</strong> — זה כבר שווה את זה ומחזיר את ההשקעה מעל ומעבר.</div>
+      </div>
+      <div class="phone" id="phone2">
+        <div class="phone-top"><div class="avatar">🎿</div><div><b data-agency></b><small>הצעה אישית ב-WhatsApp</small></div></div>
+        <div class="chat">
+          <div class="msg out">היי איתי! ⛷️ לפני חודש התעניינת בסקי באיטליה. נפתחו 4 מקומות אחרונים לדולומיטים בפברואר (כולל טיסה ישירה וסקי-פס) במחיר מיוחד ללקוחות שפנו אלינו.<time>10:15 ✓✓</time></div>
+          <div class="msg in">וואו בדיוק בדקתי! זה כולל העברות וציוד?<time>10:18</time></div>
+          <div class="msg out">כולל העברות, ואפשר לצרף ציוד בהזמנה מראש. לשריין לך שיחה קצרה עם נציג סקי היום?<time>10:18 ✓✓</time></div>
+          <div class="msg in">כן מעולה, אחרי 16:00 🙏<time>10:19</time></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CALCULATOR -->
+<section id="calc">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">05 · שורה תחתונה לבעל העסק</span>
+      <h2>כמה רווח נוסף יש בלהציל <span class="win">רק אחוז קטן</span> מפניות הסקי?</h2>
+      <p class="lead">הזיזו את המספרים לפי מה שאתם מכירים — חישוב שמרני על פניות שכבר שילמתם עליהן.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="card">
+        <div class="field"><label>פניות סקי בחודש <b class="tab" id="vLeads"></b></label><input type="range" id="leads" min="100" max="2000" step="50" value="500" /></div>
+        <div class="field"><label>אחוז הפניות שמתקררות (שישי–שבת / עומס) <b class="tab" id="vLost"></b></label><input type="range" id="lost" min="5" max="50" step="1" value="25" /></div>
+        <div class="field"><label>אחוז שנסגרות בזכות מענה 24/7 + תעדוף + רימרקטינג <b class="tab" id="vSave"></b></label><input type="range" id="save" min="1" max="15" step="1" value="4" /></div>
+        <div class="field" style="margin-bottom:0"><label>רווח ממוצע לסוכנות מהזמנת סקי (₪) <b class="tab" id="vProfit"></b></label><input type="range" id="profit" min="500" max="6000" step="100" value="2000" /></div>
+      </div>
+      <div class="card result">
+        <div><small>הזמנות סקי נוספות בחודש</small><div class="big tab win" id="rDeals">0</div></div>
+        <div><small>תוספת רווח משוערת בחודש</small><div class="big tab" id="rProfit">₪0</div></div>
+        <small>בלי להגדיל תקציב פרסום ובלי להוסיף עובדים</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CRM INTEGRATION -->
+<section id="integration">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">06 · אפס הפרעה לעבודה השוטפת</span>
+      <h2>יש לכם כבר CRM? <span class="win">מצוין. נשארים איתו.</span></h2>
+      <p class="lead">אין צורך להחליף מערכת או להרגיל את הצוות לכלי חדש. שתי דרכים פשוטות להתחיל:</p>
+    </div>
+    <div class="opts">
+      <div class="card up opt reveal">
+        <span class="badge">מומלץ</span>
+        <h3>אפשרות א׳ — שכבה חכמה לפני ה-CRM שלכם</h3>
+        <p>המערכת שלי יושבת בכניסה: קולטת את הפנייה מהפרסום, משייכת למודעה, מפעילה את ה-AI ומדרגת עדיפות — ומעבירה הכול אוטומטית ישירות ל-CRM הקיים שלכם.</p>
+        <div class="pipe"><span>Meta</span><em>←</em><span class="pm">AI-CRM · שיוך + AI + תעדוף</span><em>←</em><span>ה-CRM שלכם</span></div>
+      </div>
+      <div class="card opt reveal">
+        <h3>אפשרות ב׳ — ניסיון במקביל בלי התחייבות</h3>
+        <p>מפעילים במקביל לעבודה הרגילה, בלי מעבר ובלי התחייבות, על קמפיין סקי אחד או צוות אחד. אחרי 30 יום מסתכלים יחד על התוצאות ומחליטים.</p>
+        <div class="pipe"><span>קמפיין סקי אחד</span><em>←</em><span class="pm">AI-CRM</span><em>←</em><span>החלטה אחרי 30 יום</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PARTNERSHIP CONCEPT & EXPANSION VISION -->
+<section id="concept">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">07 · התפיסה והשלב הבא</span>
+      <h2>שתמכרו <span class="win">יותר</span>, ותעבדו <span class="win">קל וחכם יותר</span>.</h2>
+      <p class="lead">המטרה שלי היא להפוך את שיתוף הפעולה בינינו לשותפות שממוקדת בשורה התחתונה של העסק — יותר הזמנות רווחיות, פחות עומס על הצוות, ושקיפות מלאה על כל שקל בפרסום.</p>
+    </div>
+
+    <div class="concept-grid">
+      <div class="card up concept-card reveal">
+        <div class="ic">📈</div>
+        <h3>יותר רווח מאותו תקציב</h3>
+        <p>במקום להימדד לפי כמות שיחות — שנינו מסתכלים על אותו מדד: כמה הזמנות סקי נסגרו ובאיזו עלות אמיתית.</p>
+      </div>
+      <div class="card up concept-card reveal">
+        <div class="ic">⚡</div>
+        <h3>צוות יעיל יותר בשיא העונה</h3>
+        <p>ה-AI מטפל בשאלות החוזרות ומדרג עדיפויות, כדי שהנציגים יתמקדו בסגירת העסקאות הכי משתלמות.</p>
+      </div>
+      <div class="card up concept-card reveal">
+        <div class="ic">🤝</div>
+        <h3>מודל שמבוסס על הצלחה</h3>
+        <p>את התנאים נסכם יחד בשיחה בצורה הוגנת — כך שתהיה לי מוטיבציה ישירה להגדיל לכם את המכירות, לא רק את כמות הלידים.</p>
+      </div>
+    </div>
+
+    <div class="vision-box reveal">
+      <div>
+        <span class="eyebrow" style="margin-bottom:12px;">מפת הדרכים</span>
+        <h3>מתחילים בסקי — ויכולים להתרחב לכל שאר הפעילות</h3>
+        <p>כשהמערכת עובדת ומוכיחה את עצמה בקמפייני הסקי (איטליה, צרפת, אוסטריה וגאורגיה), יש עוד הרבה דברים שנוכל לשפר יחד ולהרחיב בקלות גם לקמפיינים, יעדים ועונות נוספות.</p>
+      </div>
+      <div class="stages">
+        <div class="stage now"><small>שלב 1 · עכשיו</small><b>קמפייני הסקי</b><span>מעקב הזמנות לפי מודעה + WhatsApp AI 24/7 + תעדוף חכם + רימרקטינג.</span></div>
+        <div class="stage"><small>שלב 2 · אחרי שרואים תוצאות</small><b>הרחבה לקמפיינים נוספים</b><span>שכפול אותה תשתית ליעדים ועונות נוספות ושיפור שוטף של כל משפך המכירה.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. 30-DAY PILOT -->
+<section id="pilot">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">08 · איך יוצאים לדרך</span>
+      <h2>30 יום עד <span class="win">תמונה מלאה</span>.</h2>
+    </div>
+    <div class="tl">
+      <div class="card reveal"><small>שבוע 1</small><h3>חיבור ושיוך</h3><p>חיבור WhatsApp ו-Meta והעברה ל-CRM שלכם. מרגע זה כל פניית סקי משויכת למודעה.</p></div>
+      <div class="card reveal"><small>שבוע 2</small><h3>הפעלת ה-AI</h3><p>התאמת תסריט לשאלות הסקי שלכם (איטליה, צרפת, אוסטריה, גאורגיה) ומענה מיידי בערבים ובשישי–שבת.</p></div>
+      <div class="card reveal"><small>שבוע 3</small><h3>תעדוף + רימרקטינג</h3><p>הפעלת מערכת התעדוף לנציגים, ודיוור ממוקד ראשון למאגר הפניות שלא נסגרו.</p></div>
+      <div class="card reveal"><small>שבוע 4</small><h3>סיכום והחלטה יחד</h3><p>בוחנים יחד עלות להזמנה, עומס על הצוות ומכירות בפועל — ומחליטים איך מתקדמים.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow blue">שאלות נפוצות</span>
+      <h2>מה שבטח יעלה אצלכם</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>הצוות יצטרך ללמוד מערכת חדשה?</summary><p>לא. באפשרות השכבה המקדימה הפניות ממשיכות להגיע ל-CRM שלכם עם כל הפרטים ועם ציון עדיפות. כל מה שצריך הוא סימון סטטוס קצר כדי שנדע מה נסגר.</p></details>
+      <details><summary>לקוחות של חופשות סקי רוצים לדבר עם נציג אנושי.</summary><p>נכון לגמרי, ולכן ה-AI לא מחליף את הנציג — הוא מחליף את זמן ההמתנה (במיוחד בשישי–שבת ובשעות עומס). הוא עונה מיד, אוסף פרטים ומעביר לנציג שסוגר את העסקה.</p></details>
+      <details><summary>מה קורה כשהלקוח שואל שאלה מורכבת על מלון או זמינות?</summary><p>הסוכן לא ממציא מחירים ולא מבטיח זמינות. הוא מסביר שנציג בודק ויחזור אליו, ומסמן את הפנייה בראש התור לטיפול מהיר.</p></details>
+      <details><summary>למי שייך המידע של הלקוחות?</summary><p>המידע שייך לכם בלבד, עובר ל-CRM שלכם, והרימרקטינג נשלח רק ללקוחות שפנו אליכם בעצמם.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11. CLOSING -->
+<section class="closing">
+  <canvas id="closingCanvas" aria-hidden="true"></canvas>
+  <div class="container reveal">
+    <h2>אתם כבר משקיעים כדי להביא מאות פניות סקי בחודש.<br/><span class="win">בואו נהפוך את זה למנוע הזמנות רווחי ומדויק.</span></h2>
+    <p class="lead">נעבור על זה ביחד בשיחה קצרה, נתאים את הפיילוט בדיוק לצוות שלכם — ונתחיל לראות נתוני אמת כבר מהשבוע הראשון.</p>
+  </div>
+</section>
+
+<footer>
+  <img src="https://profitmedia.co.il/ai-crm_4/logo-white.svg" alt="Profit Media" /><br/>
+  הוכן במיוחד עבור <span data-agency></span>
+</footer>
+
+<script>
+  /* ===== עריכה מהירה ===== */
+  const CONFIG = {
+    agency: 'SKI VIP'
+  };
+  document.querySelectorAll('[data-agency]').forEach(e => e.textContent = CONFIG.agency);
+  document.title = 'אופטימיזציה על עסקאות — הצעה עבור ' + CONFIG.agency;
+
+  /* Scroll progress */
+  const scrollFill = document.getElementById('scrollFill');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0) scrollFill.style.width = (window.scrollY / h * 100) + '%';
+  }, { passive: true });
+
+  /* Reveal on scroll + progress bars */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.aud-bar-fill').forEach(b => b.style.width = b.dataset.w);
+    io.unobserve(e.target);
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* Chat animation */
+  const chatIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.msg').forEach((m, i) => setTimeout(() => m.classList.add('show'), 320 + i * 850));
+    chatIO.unobserve(e.target);
+  }), { threshold: .3 });
+  document.querySelectorAll('.phone').forEach(p => chatIO.observe(p));
+
+  /* Calculator */
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('he-IL');
+  function calc() {
+    const leads = +$('leads').value, lost = +$('lost').value, save = +$('save').value, profit = +$('profit').value;
+    $('vLeads').textContent = fmt(leads);
+    $('vLost').textContent = lost + '%';
+    $('vSave').textContent = save + '%';
+    $('vProfit').textContent = '₪' + fmt(profit);
+    const deals = Math.round(leads * lost / 100 * save / 100 * 10) / 10;
+    $('rDeals').textContent = '+' + deals.toLocaleString('he-IL', { maximumFractionDigits: 1 });
+    $('rProfit').textContent = '₪' + fmt(Math.round(deals * profit));
+  }
+  ['leads','lost','save','profit'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+
+  /* ===== Dot Constellation Animation ===== */
+  const hCanvas = document.getElementById('heroCanvas');
+  const hCtx = hCanvas.getContext('2d');
+  const cursorHalo = document.getElementById('cursorHalo');
+  let cw, ch, nodes = [];
+  const mouse = { x: -999, y: -999, nx: 0, ny: 0 };
+
+  function resizeHero() {
+    cw = hCanvas.width = hCanvas.offsetWidth;
+    ch = hCanvas.height = hCanvas.offsetHeight;
+    const count = Math.min(82, Math.floor((cw * ch) / 16000));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * cw, y: Math.random() * ch,
+      vx: (Math.random() - .5) * .44, vy: (Math.random() - .5) * .44,
+      r: Math.random() * 2.4 + 1, depth: Math.random() * .8 + .4,
+      color: Math.random() > .5 ? '#34d399' : (Math.random() > .45 ? '#e70092' : '#3b82f6')
+    }));
+  }
+  window.addEventListener('resize', resizeHero);
+  window.addEventListener('mousemove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    mouse.nx = (e.clientX / window.innerWidth) - .5;
+    mouse.ny = (e.clientY / window.innerHeight) - .5;
+    if (cursorHalo && window.innerWidth > 980) {
+      const invX = e.clientX - mouse.nx * 140;
+      const invY = e.clientY - mouse.ny * 140;
+      cursorHalo.style.opacity = '1';
+      cursorHalo.style.transform = `translate3d(${invX}px, ${invY}px, 0) translate(-50%, -50%)`;
+    }
+  }, { passive: true });
+  resizeHero();
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    (function drawHero() {
+      hCtx.clearRect(0, 0, cw, ch);
+      const shiftX = -mouse.nx * 46, shiftY = -mouse.ny * 46;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > cw) a.vx *= -1;
+        if (a.y < 0 || a.y > ch) a.vy *= -1;
+        const ax = a.x + shiftX * a.depth, ay = a.y + shiftY * a.depth;
+        const dx = ax - mouse.x, dy = ay - mouse.y, dm = Math.hypot(dx, dy);
+        if (dm < 200 && dm > 1) { a.x += (dx / dm) * 1.35; a.y += (dy / dm) * 1.35; }
+        hCtx.beginPath(); hCtx.arc(ax, ay, a.r, 0, Math.PI * 2); hCtx.fillStyle = a.color; hCtx.fill();
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const bx = b.x + shiftX * b.depth, by = b.y + shiftY * b.depth;
+          const dist = Math.hypot(ax - bx, ay - by);
+          if (dist < 155) {
+            hCtx.beginPath(); hCtx.moveTo(ax, ay); hCtx.lineTo(bx, by);
+            hCtx.strokeStyle = `rgba(255,255,255,${(1 - dist / 155) * .14})`; hCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawHero);
+    })();
+
+    const cCanvas = document.getElementById('closingCanvas');
+    if (cCanvas) {
+      const cCtx = cCanvas.getContext('2d');
+      let ccw, cch, cNodes = [];
+      function resizeC() {
+        ccw = cCanvas.width = cCanvas.offsetWidth; cch = cCanvas.height = cCanvas.offsetHeight;
+        cNodes = Array.from({ length: 34 }, () => ({
+          x: Math.random() * ccw, y: Math.random() * cch,
+          vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+          r: Math.random() * 1.8 + .8, color: Math.random() > .45 ? '#34d399' : '#3b82f6'
+        }));
+      }
+      window.addEventListener('resize', resizeC);
+      resizeC();
+      (function drawC() {
+        cCtx.clearRect(0, 0, ccw, cch);
+        for (let i = 0; i < cNodes.length; i++) {
+          const a = cNodes[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > ccw) a.vx *= -1;
+          if (a.y < 0 || a.y > cch) a.vy *= -1;
+          cCtx.beginPath(); cCtx.arc(a.x, a.y, a.r, 0, Math.PI * 2); cCtx.fillStyle = a.color; cCtx.fill();
+          for (let j = i + 1; j < cNodes.length; j++) {
+            const b = cNodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 130) {
+              cCtx.beginPath(); cCtx.moveTo(a.x, a.y); cCtx.lineTo(b.x, b.y);
+              cCtx.strokeStyle = `rgba(255,255,255,${(1 - d / 130) * .08})`; cCtx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(drawC);
+      })();
+    }
+  }
+</script>
+</body>
+</html>
