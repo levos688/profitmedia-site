@@ -411,10 +411,25 @@ export type AbAllocation = {
 const MIN_LEADER_LEADS = 2;
 /** Crush / retire candidate (≥×3.0 → 90/10; solo needs retire rules). */
 const LIFT_CRUSH = 3.0;
-const SOFT_RETIRE_LAG_IMP = 40;
-/** Zero-CVR challenger with enough impressions → early clear/crush tiers (solo still needs ≥40). */
-const ZERO_CVR_CLEAR_IMP = 8;
-const ZERO_CVR_CRUSH_IMP = 15;
+/** Soft tiers for a zero-CVR challenger (impressions only; real retire needs the expected-lead floor below). */
+const LIFT_HINT = 1.1;
+const LIFT_SOFT = 1.35;
+const LIFT_CLEAR = 1.6;
+const ZERO_CVR_HINT_IMP = 8;
+const ZERO_CVR_SOFT_IMP = 15;
+/** Dead arm (0 leads) or ≥3× crush: retire once lag had enough impressions to expect this many leads at leader CVR. */
+const MIN_EXPECTED_LEADS_TO_RETIRE = 4;
+const MIN_DEAD_ARM_IMP = 80;
+/**
+ * Statistical auto-retire (weight → 0): one-sided two-proportion z-test.
+ * 90% confidence (z ≥ 1.28): the test runs on little traffic, so waiting for 95% kept clear losers
+ * alive for weeks (lifetime 3.27% vs 1.87% = z 1.59 never retired). Cost of a wrong retire is low:
+ * the weaker arm only loses a page-design coin flip, and a new variant can be added any time.
+ */
+const RETIRE_Z = 1.28;
+const RETIRE_MIN_LEADER_LEADS = 5;
+const RETIRE_MIN_LAG_IMP = 100;
+const RETIRE_MIN_LIFT = 1.35;
 /** Brand-new arm (0 impressions): explore at most this share so winners keep delivering leads. */
 const NEWCOMER_EXPLORE_SHARE = 0.3;
 /** Material relative CVR gap (e.g. 24% worse) + enough leads → leader ≥75%. */
@@ -473,17 +488,68 @@ function pickLeaderAmong(experiment: string, rows: AbRow[]): AbRow {
   return rows.reduce((best, row) => betterRow(experiment, best, row));
 }
 
+/** Impressions a zero-lead lag needs before it counts as dead (≥4 expected leads at the leader's CVR). */
+function retireImpressionFloor(leader: AbVariantStats): number {
+  const leaderCvr = cvrOf(leader);
+  if (leaderCvr <= 0) return MIN_DEAD_ARM_IMP;
+  return Math.max(MIN_DEAD_ARM_IMP, Math.ceil(MIN_EXPECTED_LEADS_TO_RETIRE / leaderCvr));
+}
+
+/** One-sided two-proportion z-score: positive when leader CVR > lag CVR. */
+export function cvrZScore(leader: AbVariantStats, lag: AbVariantStats): number {
+  const n1 = leader.impression;
+  const n2 = lag.impression;
+  if (n1 <= 0 || n2 <= 0) return 0;
+  const p1 = leader.conversion / n1;
+  const p2 = lag.conversion / n2;
+  if (p1 <= p2) return 0;
+  const pooled = (leader.conversion + lag.conversion) / (n1 + n2);
+  if (pooled <= 0 || pooled >= 1) return 0;
+  const se = Math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2));
+  return se > 0 ? (p1 - p2) / se : 0;
+}
+
+/** Standard normal CDF (Abramowitz-Stegun 7.1.26 erf approximation, error < 1.5e-7). */
+function normalCdf(z: number): number {
+  const t = 1 / (1 + 0.3275911 * (Math.abs(z) / Math.SQRT2));
+  const poly = ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
+  const erf = 1 - poly * Math.exp(-(z * z) / 2);
+  return z >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
+}
+
+/**
+ * Automatic retirement (weight → 0) of a clearly weak arm, no manual step:
+ * 1. Dead arm (0 leads) or ≥3× worse, once the lag had enough impressions to expect ≥4 leads.
+ * 2. Proven CVR loser: leader ≥5 leads, lag ≥100 imp, CVR ≥1.35× better, z ≥ 1.28 (90% one-sided).
+ */
+export function shouldAutoRetire(leader: AbVariantStats, lag: AbVariantStats): boolean {
+  if (leader.conversion < MIN_LEADER_LEADS) return false;
+  const leaderCvr = cvrOf(leader);
+  const lagCvr = cvrOf(lag);
+  if (leaderCvr <= lagCvr) return false;
+
+  const lift = lagCvr > 0 ? leaderCvr / lagCvr : Number.POSITIVE_INFINITY;
+  if (lift >= LIFT_CRUSH && lag.impression >= retireImpressionFloor(leader)) return true;
+
+  if (leader.conversion < RETIRE_MIN_LEADER_LEADS) return false;
+  if (lag.impression < RETIRE_MIN_LAG_IMP) return false;
+  if (lift < RETIRE_MIN_LIFT) return false;
+  return cvrZScore(leader, lag) >= RETIRE_Z;
+}
+
 /**
  * CVR(leader)/CVR(lag). Null if not enough signal.
- * Zero-CVR lag: early clear/crush by impressions; Infinity (solo-eligible) at ≥40.
+ * Zero-CVR lag: gradual pressure by impressions; Infinity (retire-eligible) only past the expected-lead floor.
  */
 function cvrLift(leader: AbVariantStats, lag: AbVariantStats): number | null {
   if (leader.conversion < MIN_LEADER_LEADS) return null;
   const lagCvr = cvrOf(lag);
   if (lagCvr <= 0) {
-    if (lag.impression >= SOFT_RETIRE_LAG_IMP) return Number.POSITIVE_INFINITY;
-    if (lag.impression >= ZERO_CVR_CRUSH_IMP) return LIFT_CRUSH;
-    if (lag.impression >= ZERO_CVR_CLEAR_IMP) return 2.0; // clear pressure; CVR² clamps ≤85% until crush
+    const floor = retireImpressionFloor(leader);
+    if (lag.impression >= floor) return Number.POSITIVE_INFINITY;
+    if (lag.impression >= Math.max(40, Math.floor(floor * 0.5))) return LIFT_CLEAR;
+    if (lag.impression >= ZERO_CVR_SOFT_IMP) return LIFT_SOFT;
+    if (lag.impression >= ZERO_CVR_HINT_IMP) return LIFT_HINT;
     return null;
   }
   return cvrOf(leader) / lagCvr;
@@ -533,6 +599,14 @@ function cvrSquaredLeaderShare(
     if (relGap >= REL_GAP_MATERIAL) {
       share = Math.max(share, 0.75);
       label = 'CVR²+gap≥20%';
+    }
+    // Confidence ramp: the surer the lead (weakest z among challengers), the faster traffic moves.
+    // Φ(z) is the chance the leader is truly better; z ≥ 1.28 retires the arm instead (weight 0).
+    const zMin = Math.min(...aliveOthers.map((r) => cvrZScore(leader, r.values)));
+    const confidence = normalCdf(zMin);
+    if (confidence > share) {
+      share = confidence;
+      label = `${label} · уверенность ${Math.round(confidence * 100)}%`;
     }
     share = Math.min(NORM_SHARE_MAX, Math.max(NORM_SHARE_MIN, share));
   }
@@ -584,10 +658,7 @@ function allocateExperiment(experiment: string, variants: readonly string[], row
   const others = rows.filter((r) => r.variant !== leader.variant);
   const lifts = others.map((row) => ({ row, lift: cvrLift(leader.values, row.values) }));
   const retiredIds = lifts
-    .filter(
-      ({ row, lift }) =>
-        lift != null && lift >= LIFT_CRUSH && row.values.impression >= SOFT_RETIRE_LAG_IMP,
-    )
+    .filter(({ row }) => shouldAutoRetire(leader.values, row.values))
     .map(({ row }) => row.variant);
   const aliveOthers = others.filter((r) => !retiredIds.includes(r.variant));
   const note = impNote(rows);
@@ -714,6 +785,29 @@ function allocateExperiment(experiment: string, variants: readonly string[], row
       weights,
       leader: establishedLeader.variant,
       reason: `Новый вариант (${newIds}): разведка ≤${Math.round(exploreTotal * 100)}%, проверенные ≥${Math.round(keepTotal * 100)}% (показов ${note})`,
+    };
+  }
+
+  // A retired arm must stay at 0% even when the remaining arms are too close to tilt.
+  if (retiredIds.length > 0) {
+    const aliveIds = [leader.variant, ...aliveOthers.map((r) => r.variant)];
+    const weights: Record<string, number> = {};
+    for (const id of variants) weights[id] = 0;
+    let assigned = 0;
+    const each = Number((1 / aliveIds.length).toFixed(4));
+    aliveIds.forEach((id, index) => {
+      if (index === aliveIds.length - 1) {
+        weights[id] = Number((1 - assigned).toFixed(4));
+      } else {
+        weights[id] = each;
+        assigned += each;
+      }
+    });
+    return {
+      mode: 'hybrid',
+      weights,
+      leader: leader.variant,
+      reason: `Отключены ${retiredIds.join(', ')} → 0%; среди остальных равный трафик (показов ${note})`,
     };
   }
 
