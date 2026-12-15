@@ -57,8 +57,8 @@
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
     .reveal.in { opacity: 1; transform: none; }
 
-    /* Minimal top brand strip (NO navigation menu) */
-    .topbar { position: absolute; top: 0; inset-inline: 0; z-index: 20; padding: 24px 0; }
+    /* Minimal top brand strip (in flow so it never overlaps hero on mobile) */
+    .topbar { position: relative; z-index: 20; padding: 22px 0 0; }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; }
     .brand img { height: 40px; display: block; }
@@ -75,7 +75,13 @@
     .client-badge .c-vip { color: #0076bc; }
 
     /* 1. HERO (Matching profitmedia.co.il growth chart card — NO buttons) */
-    .hero { min-height: 96vh; display: flex; align-items: center; padding: 112px 0 76px; overflow: hidden; }
+    .hero { min-height: calc(100vh - 80px); display: flex; align-items: center; padding: 52px 0 76px; overflow: hidden; }
+    @media (max-width: 720px) {
+      .topbar { padding: 16px 0 0; }
+      .brand img { height: 34px; }
+      .brand-tag { font-size: .94rem; }
+      .hero { min-height: auto; padding: 28px 0 56px; }
+    }
     #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .92; }
     .hero-vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, transparent 14%, rgba(5,7,12,.84) 78%, #05070c 100%); z-index: 1; pointer-events: none; }
     .hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); gap: 52px; align-items: center; position: relative; z-index: 2; }
