@@ -4,7 +4,8 @@ import {
   ACTIVE_AB_VARIANTS,
   DAILY_TRACKING_SINCE,
   buildWidgetSummary,
-  computeHybridAllocation,
+  computeLiveAllocation,
+  DECAY_HALF_LIFE_DAYS,
   jerusalemDateKey,
   previousPeriod,
   readAbStats,
@@ -76,9 +77,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   const compareToParam = parseDateParam(url.searchParams.get('compareTo'));
 
   const lifetime = await readAbStats(env.DONHIN_AB_STATS, env.AB_DB, channel);
-  const allocationStats =
-    channel === 'fb_ads' ? lifetime : await readAbStats(env.DONHIN_AB_STATS, env.AB_DB, 'fb_ads');
-  const allocation = computeHybridAllocation(allocationStats);
+  const allocation = await computeLiveAllocation(env.DONHIN_AB_STATS, env.AB_DB, 'fb_ads');
   await maybeNotifySoloWins(env, allocation, 'fb_ads');
 
   const useLifetime = preset === 'all_time' && !fromParam && !toParam;
@@ -138,6 +137,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       : { from, to, label: `${from} — ${to}` },
     compareRange,
     allocation,
+    allocationHalfLifeDays: DECAY_HALF_LIFE_DAYS,
     activeVariants: ACTIVE_AB_VARIANTS,
     primary,
     compare: comparePayload,

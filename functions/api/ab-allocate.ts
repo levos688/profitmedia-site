@@ -1,4 +1,4 @@
-import { computeHybridAllocation, readAbStats } from './ab-stats-core';
+import { computeLiveAllocation } from './ab-stats-core';
 import { maybeNotifySoloWins } from './ab-solo-notify';
 
 interface Env {
@@ -26,8 +26,7 @@ export async function onRequestGet(context: { env: Env }) {
   }
 
   try {
-    const stats = await readAbStats(env.DONHIN_AB_STATS, env.AB_DB, 'fb_ads');
-    const allocation = computeHybridAllocation(stats);
+    const allocation = await computeLiveAllocation(env.DONHIN_AB_STATS, env.AB_DB, 'fb_ads');
     // Fire-and-forget notify; do not block allocate on email latency beyond await (dedup is fast).
     await maybeNotifySoloWins(env, allocation, 'fb_ads');
     return json({

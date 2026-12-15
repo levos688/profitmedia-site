@@ -1,5 +1,6 @@
 import {
   aggregateAbEvents,
+  aggregateAbEventsByDay,
   applyAggRowsToStore,
   D1_EVENTS_SINCE,
   insertAbEvents,
@@ -406,25 +407,40 @@ export type AbAllocation = {
   weights: Record<string, number>;
   leader: string | null;
   reason: string;
+  /** Arms at 0% traffic (sticky retirements + retired now). */
+  retired?: string[];
 };
 
+/**
+ * Allocation input.
+ * - decayed: counts weighted by age (half-life DECAY_HALF_LIFE_DAYS) — fresh data decides, old data fades.
+ * - recent: raw last RECENT_GUARD_DAYS — never retire an arm that is ahead right now.
+ * - sticky: arms already retired for the current roster; stay at 0% until the roster changes.
+ */
+export type AllocationInputs = {
+  decayed: AbStatsStore;
+  recent?: AbStatsStore;
+  sticky?: Record<string, readonly string[]>;
+};
+
+/** Each day of data counts half as much every 21 days (3 weeks old = ½, 6 weeks = ¼). */
+export const DECAY_HALF_LIFE_DAYS = 21;
+/** Older than 6 half-lives (<2% weight) is ignored. */
+const DECAY_WINDOW_DAYS = DECAY_HALF_LIFE_DAYS * 6;
+/** Flip guard window (raw counts). */
+export const RECENT_GUARD_DAYS = 30;
+const RECENT_GUARD_MIN_IMP = 30;
+
 const MIN_LEADER_LEADS = 2;
-/** Crush / retire candidate (≥×3.0 → 90/10; solo needs retire rules). */
+/** Zero-lead challenger counts as a signal after this many impressions. */
+const ZERO_CVR_SIGNAL_IMP = 8;
+/** Dead arm (0 leads) or ≥3× worse: retire once lag had enough impressions to expect ≥4 leads at leader CVR. */
 const LIFT_CRUSH = 3.0;
-/** Soft tiers for a zero-CVR challenger (impressions only; real retire needs the expected-lead floor below). */
-const LIFT_HINT = 1.1;
-const LIFT_SOFT = 1.35;
-const LIFT_CLEAR = 1.6;
-const ZERO_CVR_HINT_IMP = 8;
-const ZERO_CVR_SOFT_IMP = 15;
-/** Dead arm (0 leads) or ≥3× crush: retire once lag had enough impressions to expect this many leads at leader CVR. */
 const MIN_EXPECTED_LEADS_TO_RETIRE = 4;
 const MIN_DEAD_ARM_IMP = 80;
 /**
- * Statistical auto-retire (weight → 0): one-sided two-proportion z-test.
- * 90% confidence (z ≥ 1.28): the test runs on little traffic, so waiting for 95% kept clear losers
- * alive for weeks (lifetime 3.27% vs 1.87% = z 1.59 never retired). Cost of a wrong retire is low:
- * the weaker arm only loses a page-design coin flip, and a new variant can be added any time.
+ * Statistical auto-retire (weight → 0): one-sided two-proportion z-test on decayed counts.
+ * 90% confidence (z ≥ 1.28): little traffic, a wrong retire only costs one variant of a design coin flip.
  */
 const RETIRE_Z = 1.28;
 const RETIRE_MIN_LEADER_LEADS = 5;
@@ -432,15 +448,12 @@ const RETIRE_MIN_LAG_IMP = 100;
 const RETIRE_MIN_LIFT = 1.35;
 /** Brand-new arm (0 impressions): explore at most this share so winners keep delivering leads. */
 const NEWCOMER_EXPLORE_SHARE = 0.3;
-/** Material relative CVR gap (e.g. 24% worse) + enough leads → leader ≥75%. */
-const REL_GAP_MATERIAL = 0.2;
+/** Leader share = confidence Φ(z). Capped so challengers keep exploring until retired. */
 const MIN_LEADS_MATERIAL = 5;
-/** Alive challengers keep at least this combined share while test is alive (not crush/solo). */
-const EXPLORE_FLOOR = 0.15;
-const THIN_SHARE_MIN = 0.55;
 const THIN_SHARE_MAX = 0.65;
-const NORM_SHARE_MIN = 0.6;
-const NORM_SHARE_MAX = 0.85;
+const SHARE_MAX = 0.85;
+/** Below this confidence it is a coin flip → equal traffic (no more 60/40 on a −2% gap). */
+const MIN_TILT_CONFIDENCE = 0.55;
 
 function variantScore(experiment: string, values: AbVariantStats): number {
   const cvr = values.impression > 0 ? (values.conversion / values.impression) * 100 : 0;
@@ -455,16 +468,26 @@ function cvrOf(values: AbVariantStats): number {
   return values.impression > 0 ? values.conversion / values.impression : 0;
 }
 
-function equalWeights(variants: readonly string[], reason?: string): AbAllocation {
+/** Equal split among `aliveIds`; everything else in `variants` gets 0. */
+function equalWeights(
+  variants: readonly string[],
+  reason?: string,
+  aliveIds: readonly string[] = variants,
+): AbAllocation {
   const weights: Record<string, number> = {};
-  const weight = Number((1 / Math.max(variants.length, 1)).toFixed(4));
-  for (const variant of variants) weights[variant] = weight;
-  if (variants.length === 2) {
-    weights[variants[0]] = 0.5;
-    weights[variants[1]] = 0.5;
-  }
+  for (const id of variants) weights[id] = 0;
+  const each = Number((1 / Math.max(aliveIds.length, 1)).toFixed(4));
+  let assigned = 0;
+  aliveIds.forEach((id, index) => {
+    if (index === aliveIds.length - 1) {
+      weights[id] = Number((1 - assigned).toFixed(4));
+    } else {
+      weights[id] = each;
+      assigned += each;
+    }
+  });
   return {
-    mode: 'equal',
+    mode: aliveIds.length < variants.length ? 'hybrid' : 'equal',
     weights,
     leader: null,
     reason: reason || 'Недостаточно данных — равный трафик',
@@ -510,7 +533,7 @@ export function cvrZScore(leader: AbVariantStats, lag: AbVariantStats): number {
 }
 
 /** Standard normal CDF (Abramowitz-Stegun 7.1.26 erf approximation, error < 1.5e-7). */
-function normalCdf(z: number): number {
+export function normalCdf(z: number): number {
   const t = 1 / (1 + 0.3275911 * (Math.abs(z) / Math.SQRT2));
   const poly = ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
   const erf = 1 - poly * Math.exp(-(z * z) / 2);
@@ -521,120 +544,85 @@ function normalCdf(z: number): number {
  * Automatic retirement (weight → 0) of a clearly weak arm, no manual step:
  * 1. Dead arm (0 leads) or ≥3× worse, once the lag had enough impressions to expect ≥4 leads.
  * 2. Proven CVR loser: leader ≥5 leads, lag ≥100 imp, CVR ≥1.35× better, z ≥ 1.28 (90% one-sided).
+ * Flip guard: never retire an arm that is at least as good as the leader over the recent window.
  */
-export function shouldAutoRetire(leader: AbVariantStats, lag: AbVariantStats): boolean {
+export function shouldAutoRetire(
+  leader: AbVariantStats,
+  lag: AbVariantStats,
+  recentLeader?: AbVariantStats,
+  recentLag?: AbVariantStats,
+): boolean {
   if (leader.conversion < MIN_LEADER_LEADS) return false;
   const leaderCvr = cvrOf(leader);
   const lagCvr = cvrOf(lag);
   if (leaderCvr <= lagCvr) return false;
 
   const lift = lagCvr > 0 ? leaderCvr / lagCvr : Number.POSITIVE_INFINITY;
-  if (lift >= LIFT_CRUSH && lag.impression >= retireImpressionFloor(leader)) return true;
+  const dead = lift >= LIFT_CRUSH && lag.impression >= retireImpressionFloor(leader);
+  const proven =
+    leader.conversion >= RETIRE_MIN_LEADER_LEADS &&
+    lag.impression >= RETIRE_MIN_LAG_IMP &&
+    lift >= RETIRE_MIN_LIFT &&
+    cvrZScore(leader, lag) >= RETIRE_Z;
+  if (!dead && !proven) return false;
 
-  if (leader.conversion < RETIRE_MIN_LEADER_LEADS) return false;
-  if (lag.impression < RETIRE_MIN_LAG_IMP) return false;
-  if (lift < RETIRE_MIN_LIFT) return false;
-  return cvrZScore(leader, lag) >= RETIRE_Z;
-}
-
-/**
- * CVR(leader)/CVR(lag). Null if not enough signal.
- * Zero-CVR lag: gradual pressure by impressions; Infinity (retire-eligible) only past the expected-lead floor.
- */
-function cvrLift(leader: AbVariantStats, lag: AbVariantStats): number | null {
-  if (leader.conversion < MIN_LEADER_LEADS) return null;
-  const lagCvr = cvrOf(lag);
-  if (lagCvr <= 0) {
-    const floor = retireImpressionFloor(leader);
-    if (lag.impression >= floor) return Number.POSITIVE_INFINITY;
-    if (lag.impression >= Math.max(40, Math.floor(floor * 0.5))) return LIFT_CLEAR;
-    if (lag.impression >= ZERO_CVR_SOFT_IMP) return LIFT_SOFT;
-    if (lag.impression >= ZERO_CVR_HINT_IMP) return LIFT_HINT;
-    return null;
+  if (recentLeader && recentLag && recentLag.impression >= RECENT_GUARD_MIN_IMP) {
+    if (cvrOf(recentLag) >= cvrOf(recentLeader)) return false;
   }
-  return cvrOf(leader) / lagCvr;
+  return true;
 }
 
-function formatLift(lift: number): string {
-  if (!Number.isFinite(lift)) return '∞';
-  return lift.toFixed(1);
+/** Enough data to compare leader vs this challenger at all. */
+function hasSignal(leader: AbVariantStats, lag: AbVariantStats): boolean {
+  if (leader.conversion < MIN_LEADER_LEADS) return false;
+  return lag.conversion > 0 || lag.impression >= ZERO_CVR_SIGNAL_IMP;
 }
 
-function formatRelGap(relGap: number): string {
-  const pct = Math.round(relGap * 100);
-  return pct === 0 ? '0%' : `−${pct}%`;
+function pct(rate: number): string {
+  return (rate * 100).toFixed(2);
 }
 
 function impNote(rows: AbRow[]): string {
-  return rows.map((r) => r.values.impression).join('/');
+  return rows.map((r) => Math.round(r.values.impression)).join('/');
 }
 
 /**
- * CVR² exploit-first share for the leader among alive arms.
- * Returns null when there is no meaningful CVR lead (stay equal / other paths).
+ * Leader share = Φ(z) against the closest challenger: the probability the leader is really better.
+ * 53% → equal; 75% → 75/25; ≥90% → the challenger is retired instead (see shouldAutoRetire).
  */
-function cvrSquaredLeaderShare(
+export function confidenceLeaderShare(
   leader: AbVariantStats,
-  aliveOthers: AbRow[],
-): { share: number; label: string; relGap: number } | null {
+  aliveOthers: readonly { values: AbVariantStats }[],
+): { share: number; confidence: number; relGap: number; thin: boolean } | null {
   const leaderCvr = cvrOf(leader);
   if (leaderCvr <= 0 || aliveOthers.length === 0) return null;
-
-  const lagCvrs = aliveOthers.map((r) => cvrOf(r.values));
-  const worstLag = Math.min(...lagCvrs);
-  if (leaderCvr <= worstLag) return null;
-
-  const relGap = (leaderCvr - worstLag) / leaderCvr;
-  if (relGap < 0.01) return null;
-
-  const rawLeader = leaderCvr * leaderCvr;
-  const rawSum = rawLeader + lagCvrs.reduce((s, c) => s + c * c, 0);
-  let share = rawSum > 0 ? rawLeader / rawSum : 0.5;
-
-  let label = 'CVR²';
-  if (leader.conversion < MIN_LEADS_MATERIAL) {
-    share = Math.min(THIN_SHARE_MAX, Math.max(THIN_SHARE_MIN, share));
-    label = 'CVR² (мало лидов)';
-  } else {
-    if (relGap >= REL_GAP_MATERIAL) {
-      share = Math.max(share, 0.75);
-      label = 'CVR²+gap≥20%';
-    }
-    // Confidence ramp: the surer the lead (weakest z among challengers), the faster traffic moves.
-    // Φ(z) is the chance the leader is truly better; z ≥ 1.28 retires the arm instead (weight 0).
-    const zMin = Math.min(...aliveOthers.map((r) => cvrZScore(leader, r.values)));
-    const confidence = normalCdf(zMin);
-    if (confidence > share) {
-      share = confidence;
-      label = `${label} · уверенность ${Math.round(confidence * 100)}%`;
-    }
-    share = Math.min(NORM_SHARE_MAX, Math.max(NORM_SHARE_MIN, share));
-  }
-
-  share = Math.min(share, 1 - EXPLORE_FLOOR);
-  return { share: Number(share.toFixed(2)), label, relGap };
+  const zMin = Math.min(...aliveOthers.map((r) => cvrZScore(leader, r.values)));
+  const confidence = normalCdf(zMin);
+  if (confidence < MIN_TILT_CONFIDENCE) return null;
+  const thin = leader.conversion < MIN_LEADS_MATERIAL;
+  const share = Math.min(thin ? THIN_SHARE_MAX : SHARE_MAX, confidence);
+  const bestLagCvr = Math.max(...aliveOthers.map((r) => cvrOf(r.values)));
+  const relGap = (leaderCvr - bestLagCvr) / leaderCvr;
+  return { share: Number(share.toFixed(2)), confidence, relGap, thin };
 }
 
-/** Leader keeps `leaderShare`; remainder split equally among alive challengers; retired = 0. */
+/** Leader keeps `leaderShare`; remainder split equally among alive challengers; everything else 0. */
 function weightsWithLeader(
   allVariants: readonly string[],
   leaderId: string,
   aliveOtherIds: string[],
-  retiredIds: string[],
   leaderShare: number,
-  mode: AbAllocation['mode'],
   reason: string,
 ): AbAllocation {
   const weights: Record<string, number> = {};
   for (const id of allVariants) weights[id] = 0;
-  for (const id of retiredIds) weights[id] = 0;
 
   if (aliveOtherIds.length === 0) {
     weights[leaderId] = 1;
     return { mode: 'solo', weights, leader: leaderId, reason };
   }
 
-  const lead = Number(Math.min(0.9, leaderShare).toFixed(2));
+  const lead = Number(Math.max(1 / (aliveOtherIds.length + 1), Math.min(0.9, leaderShare)).toFixed(2));
   const rest = Number((1 - lead).toFixed(4));
   weights[leaderId] = lead;
   let assigned = 0;
@@ -648,102 +636,87 @@ function weightsWithLeader(
     }
   });
 
-  return { mode, weights, leader: leaderId, reason };
+  return { mode: 'hybrid', weights, leader: leaderId, reason };
 }
 
-function allocateExperiment(experiment: string, variants: readonly string[], rows: AbRow[]): AbAllocation {
-  if (rows.length < 2) return equalWeights(variants);
+function allocateExperiment(
+  experiment: string,
+  variants: readonly string[],
+  allRows: AbRow[],
+  recent: Record<string, AbVariantStats> | undefined,
+  sticky: readonly string[],
+): AbAllocation {
+  const note = impNote(allRows);
+  const stickyIds = variants.filter((v) => sticky.includes(v));
+  const rows = allRows.filter((r) => !stickyIds.includes(r.variant));
+  if (variants.length < 2) return equalWeights(variants, 'Один вариант — без теста, контроля нет');
+  if (rows.length === 0) return equalWeights(variants);
+
+  if (rows.length === 1) {
+    return weightsWithLeader(
+      variants,
+      rows[0].variant,
+      [],
+      1,
+      `Победа ${rows[0].variant}: solo 100% (отключены: ${stickyIds.join(', ')}). Добавь новый вариант для следующего теста.`,
+    );
+  }
 
   const leader = pickLeaderAmong(experiment, rows);
   const others = rows.filter((r) => r.variant !== leader.variant);
-  const lifts = others.map((row) => ({ row, lift: cvrLift(leader.values, row.values) }));
-  const retiredIds = lifts
-    .filter(({ row }) => shouldAutoRetire(leader.values, row.values))
-    .map(({ row }) => row.variant);
-  const aliveOthers = others.filter((r) => !retiredIds.includes(r.variant));
-  const note = impNote(rows);
+  const newlyRetired = others
+    .filter((r) => shouldAutoRetire(leader.values, r.values, recent?.[leader.variant], recent?.[r.variant]))
+    .map((r) => r.variant);
+  const retiredIds = [...stickyIds, ...newlyRetired];
+  const aliveOthers = others.filter((r) => !newlyRetired.includes(r.variant));
+  const aliveIds = [leader.variant, ...aliveOthers.map((r) => r.variant)];
 
   if (aliveOthers.length === 0) {
     return weightsWithLeader(
       variants,
       leader.variant,
       [],
-      retiredIds,
       1,
-      'solo',
-      `Победа ${leader.variant}: solo 100% (показов ${note}). Добавь новый вариант для следующего теста.`,
+      `Победа ${leader.variant}: solo 100% (отключены: ${retiredIds.join(', ')}, показов с затуханием ${note}). Добавь новый вариант для следующего теста.`,
     );
   }
 
-  const signaled = lifts.filter(({ row, lift }) => !retiredIds.includes(row.variant) && lift != null);
-  // Shift only when every alive challenger has a lift signal (avoid over-shifting on partial data).
-  if (signaled.length === aliveOthers.length && signaled.length > 0) {
-    const minLift = Math.min(
-      ...signaled.map(({ lift }) => (lift == null || !Number.isFinite(lift) ? LIFT_CRUSH : lift)),
-    );
-
-    // Crush path (unchanged priority over CVR²).
-    if (minLift >= LIFT_CRUSH) {
-      const share = 0.9;
+  if (aliveOthers.every((r) => hasSignal(leader.values, r.values))) {
+    const tilt = confidenceLeaderShare(leader.values, aliveOthers);
+    if (tilt) {
+      const { share, confidence, relGap, thin } = tilt;
       const split =
         aliveOthers.length === 1
           ? `${Math.round(share * 100)}/${Math.round((1 - share) * 100)}`
           : `${Math.round(share * 100)}% лидеру, остальное поровну`;
-      const leaderCvrPct = (cvrOf(leader.values) * 100).toFixed(2);
-      const lagCvrPct =
-        aliveOthers.length === 1 ? (cvrOf(aliveOthers[0].values) * 100).toFixed(2) : null;
-      const cvrGapNote =
-        lagCvrPct != null
-          ? `, CVR ${leaderCvrPct}% vs ${lagCvrPct}%`
-          : `, CVR лидера ${leaderCvrPct}%`;
-      return weightsWithLeader(
-        variants,
-        leader.variant,
-        aliveOthers.map((r) => r.variant),
-        retiredIds,
-        share,
-        'hybrid',
-        `Разгром ${leader.variant}: ${split} (CVR ×${formatLift(minLift)}${cvrGapNote}, показов ${note})`,
-      );
-    }
-
-    const squared = cvrSquaredLeaderShare(leader.values, aliveOthers);
-    if (squared) {
-      const { share, label, relGap } = squared;
-      const leaderCvrPct = (cvrOf(leader.values) * 100).toFixed(2);
-      const lagCvrPct =
-        aliveOthers.length === 1 ? (cvrOf(aliveOthers[0].values) * 100).toFixed(2) : null;
-      const gapNote =
-        lagCvrPct != null
-          ? `, CVR ${leaderCvrPct}% vs ${lagCvrPct}%, ${formatRelGap(relGap)}`
-          : `, CVR лидера ${leaderCvrPct}%, ${formatRelGap(relGap)}`;
-      const split =
+      const rates =
         aliveOthers.length === 1
-          ? `${Math.round(share * 100)}/${Math.round((1 - share) * 100)}`
-          : `${Math.round(share * 100)}% лидеру, остальное поровну`;
+          ? `CVR ${pct(cvrOf(leader.values))}% vs ${pct(cvrOf(aliveOthers[0].values))}%`
+          : `CVR лидера ${pct(cvrOf(leader.values))}%`;
+      const label = `Уверенность ${Math.round(confidence * 100)}%${thin ? ' (мало лидов)' : ''}`;
       return weightsWithLeader(
         variants,
         leader.variant,
         aliveOthers.map((r) => r.variant),
-        retiredIds,
         share,
-        'hybrid',
-        `${label} ${leader.variant}: ${split} (CVR ×${formatLift(minLift)}${gapNote}, показов ${note})`,
+        `${label} ${leader.variant}: ${split} (${rates}, −${Math.round(relGap * 100)}%, показов с затуханием ${note})`,
       );
     }
   }
 
   // Exploration only for true newcomers (0 impressions), and only when established
   // arms already have lead signal worth protecting. 0 leads everywhere → equal, never fake 70/30.
-  const newcomers = rows.filter((r) => r.values.impression === 0);
-  const established = rows.filter((r) => r.values.impression > 0);
+  const alive = rows.filter((r) => aliveIds.includes(r.variant));
+  const newcomers = alive.filter((r) => r.values.impression === 0);
+  const established = alive.filter((r) => r.values.impression > 0);
   if (newcomers.length > 0 && established.length > 0) {
+    const newIds = newcomers.map((r) => r.variant).join(', ');
     const establishedMaxLeads = Math.max(...established.map((r) => r.values.conversion));
     if (establishedMaxLeads < MIN_LEADER_LEADS) {
-      const newIds = newcomers.map((r) => r.variant).join(', ');
       return equalWeights(
         variants,
         `Новый вариант (${newIds}), у текущих мало лидов — равный трафик (показов ${note})`,
+        aliveIds,
       );
     }
     const weights: Record<string, number> = {};
@@ -761,83 +734,170 @@ function allocateExperiment(experiment: string, variants: readonly string[], row
         exploreAssigned += each;
       }
     });
+    let keepAssigned = 0;
+    established.forEach((row, index) => {
+      if (index === established.length - 1) {
+        weights[row.variant] = Number((keepTotal - keepAssigned).toFixed(4));
+      } else {
+        const each = Number((keepTotal / established.length).toFixed(4));
+        weights[row.variant] = each;
+        keepAssigned += each;
+      }
+    });
 
-    // Majority stays on arms that already have data (protect conversion rate).
-    const establishedLeader = pickLeaderAmong(experiment, established);
-    if (established.length === 1) {
-      weights[established[0].variant] = keepTotal;
-    } else {
-      let keepAssigned = 0;
-      established.forEach((row, index) => {
-        if (index === established.length - 1) {
-          weights[row.variant] = Number((keepTotal - keepAssigned).toFixed(4));
-        } else {
-          const each = Number((keepTotal / established.length).toFixed(4));
-          weights[row.variant] = each;
-          keepAssigned += each;
-        }
-      });
-    }
-
-    const newIds = newcomers.map((r) => r.variant).join(', ');
     return {
       mode: 'catchup',
       weights,
-      leader: establishedLeader.variant,
+      leader: pickLeaderAmong(experiment, established).variant,
       reason: `Новый вариант (${newIds}): разведка ≤${Math.round(exploreTotal * 100)}%, проверенные ≥${Math.round(keepTotal * 100)}% (показов ${note})`,
     };
   }
 
-  // A retired arm must stay at 0% even when the remaining arms are too close to tilt.
-  if (retiredIds.length > 0) {
-    const aliveIds = [leader.variant, ...aliveOthers.map((r) => r.variant)];
-    const weights: Record<string, number> = {};
-    for (const id of variants) weights[id] = 0;
-    let assigned = 0;
-    const each = Number((1 / aliveIds.length).toFixed(4));
-    aliveIds.forEach((id, index) => {
-      if (index === aliveIds.length - 1) {
-        weights[id] = Number((1 - assigned).toFixed(4));
-      } else {
-        weights[id] = each;
-        assigned += each;
-      }
-    });
-    return {
-      mode: 'hybrid',
-      weights,
-      leader: leader.variant,
-      reason: `Отключены ${retiredIds.join(', ')} → 0%; среди остальных равный трафик (показов ${note})`,
-    };
-  }
-
+  const offNote = retiredIds.length > 0 ? `; отключены ${retiredIds.join(', ')}` : '';
   const maxLeads = Math.max(...rows.map((r) => r.values.conversion));
   return equalWeights(
     variants,
     maxLeads < MIN_LEADER_LEADS
-      ? `Близко / мало лидов — равный трафик (показов ${note})`
-      : `Близко по CVR — равный трафик (показов ${note})`,
+      ? `Близко / мало лидов — равный трафик${offNote} (показов с затуханием ${note})`
+      : `Близко по CVR (уверенность < ${Math.round(MIN_TILT_CONFIDENCE * 100)}%) — равный трафик${offNote} (показов с затуханием ${note})`,
+    aliveIds,
   );
 }
 
+function isAllocationInputs(input: AbStatsStore | AllocationInputs): input is AllocationInputs {
+  return typeof (input as AllocationInputs).decayed === 'object';
+}
+
 /**
- * Signal path (2+ arms):
- * equal → newcomer explore ≤30% → CVR² exploit-first (60–85%, explore ≥15%;
- * gap≥20% + ≥5 leads → ≥75%) → crush 90% → solo (≥3×, ≥40 imp).
- * Never boost a weaker under-sampled arm just because it has fewer impressions.
+ * Confidence-matched allocation (2+ arms), on decayed counts:
+ * equal (confidence <55%) → newcomer explore ≤30% → leader share = Φ(z) (≤85%, ≤65% while <5 leads)
+ * → retire at z ≥ 1.28 (or dead arm), unless the recent window shows the lag ahead → sticky 0%.
+ * Passing a plain store keeps the old lifetime behaviour (no decay, no flip guard, no sticky).
  */
-export function computeHybridAllocation(stats: AbStatsStore): Record<string, AbAllocation> {
+export function computeHybridAllocation(input: AbStatsStore | AllocationInputs): Record<string, AbAllocation> {
+  const { decayed, recent, sticky } = isAllocationInputs(input) ? input : { decayed: input, recent: undefined, sticky: undefined };
   const out: Record<string, AbAllocation> = {};
 
   for (const [experiment, variants] of Object.entries(ACTIVE_AB_VARIANTS)) {
     const rows = variants.map((variant) => ({
       variant,
-      values: stats[experiment]?.[variant] || { impression: 0, click: 0, conversion: 0 },
+      values: decayed[experiment]?.[variant] || { impression: 0, click: 0, conversion: 0 },
     }));
-    out[experiment] = allocateExperiment(experiment, variants, rows);
+    const alloc = allocateExperiment(experiment, variants, rows, recent?.[experiment], sticky?.[experiment] || []);
+    alloc.retired = Object.entries(alloc.weights)
+      .filter(([, w]) => w === 0)
+      .map(([id]) => id);
+    out[experiment] = alloc;
   }
 
   return out;
+}
+
+function daysBetween(fromDay: string, toDay: string): number {
+  const a = Date.parse(`${fromDay}T00:00:00Z`);
+  const b = Date.parse(`${toDay}T00:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
+  return Math.round((b - a) / 86_400_000);
+}
+
+/** Fold per-day rows into decayed (weight ½ every DECAY_HALF_LIFE_DAYS) and raw recent stores. */
+export function buildAllocationStores(
+  rows: readonly { day: string; experiment: string; variant: string; metric: string; count: number }[],
+  today: string,
+): { decayed: AbStatsStore; recent: AbStatsStore } {
+  const decayed = emptyStats();
+  const recent = emptyStats();
+  const recentFrom = shiftDate(today, -(RECENT_GUARD_DAYS - 1));
+  for (const row of rows) {
+    const cell = decayed[row.experiment]?.[row.variant];
+    if (!cell) continue;
+    const metric = row.metric as AbMetric;
+    if (metric !== 'impression' && metric !== 'click' && metric !== 'conversion') continue;
+    const count = Number(row.count) || 0;
+    const age = Math.max(0, daysBetween(row.day, today));
+    cell[metric] += count * 0.5 ** (age / DECAY_HALF_LIFE_DAYS);
+    if (row.day >= recentFrom) recent[row.experiment][row.variant][metric] += count;
+  }
+  return { decayed, recent };
+}
+
+const ALLOC_INPUT_CACHE_TTL_SEC = 300;
+const STICKY_KEY_PREFIX = 'ab:retired:v1:';
+
+type StickyStore = Record<string, { roster: string; retired: string[]; at: string }>;
+
+function rosterOf(experiment: string): string {
+  return (ACTIVE_AB_VARIANTS[experiment] || []).join(',');
+}
+
+/** Retirements stick only while the experiment's roster is unchanged (adding a variant resets them). */
+export async function readStickyRetired(kv: KVNamespace, channel: AbChannel): Promise<Record<string, string[]>> {
+  const raw = (await kv.get<StickyStore>(`${STICKY_KEY_PREFIX}${channel}`, 'json').catch(() => null)) || {};
+  const out: Record<string, string[]> = {};
+  for (const [experiment, entry] of Object.entries(raw)) {
+    if (!entry || entry.roster !== rosterOf(experiment)) continue;
+    const active = ACTIVE_AB_VARIANTS[experiment] || [];
+    out[experiment] = (entry.retired || []).filter((id) => active.includes(id));
+  }
+  return out;
+}
+
+/** Remember arms retired by this allocation so decay cannot bring them back. Writes only on change. */
+export async function persistStickyRetired(
+  kv: KVNamespace,
+  channel: AbChannel,
+  allocation: Record<string, AbAllocation>,
+  sticky: Record<string, readonly string[]>,
+): Promise<void> {
+  const changed = Object.entries(allocation).filter(([experiment, alloc]) =>
+    (alloc.retired || []).some((id) => !(sticky[experiment] || []).includes(id)),
+  );
+  if (changed.length === 0) return;
+  const key = `${STICKY_KEY_PREFIX}${channel}`;
+  const raw = (await kv.get<StickyStore>(key, 'json').catch(() => null)) || {};
+  const at = new Date().toISOString();
+  for (const [experiment, alloc] of changed) {
+    const roster = rosterOf(experiment);
+    const prev = raw[experiment]?.roster === roster ? raw[experiment].retired : [];
+    raw[experiment] = { roster, retired: [...new Set([...prev, ...(alloc.retired || [])])], at };
+  }
+  await kv.put(key, JSON.stringify(raw));
+}
+
+/** Decayed + recent stores (cached 5 min in KV) and sticky retirements for the allocator. */
+export async function readAllocationInputs(
+  kv: KVNamespace,
+  db: D1Database,
+  channel: AbChannel = 'fb_ads',
+  today: string = jerusalemDateKey(),
+): Promise<AllocationInputs & { sticky: Record<string, string[]> }> {
+  const cacheKey = `ab:alloc-inputs:v1:${channel}:${today}`;
+  let stores = await kv
+    .get<{ decayed: AbStatsStore; recent: AbStatsStore }>(cacheKey, 'json')
+    .catch(() => null);
+  if (!stores) {
+    const rows = await aggregateAbEventsByDay(db, AB_NAMESPACE, channel, shiftDate(today, -DECAY_WINDOW_DAYS));
+    stores = buildAllocationStores(rows, today);
+    await kv
+      .put(cacheKey, JSON.stringify(stores), { expirationTtl: ALLOC_INPUT_CACHE_TTL_SEC })
+      .catch((err) => console.error('alloc-inputs cache put failed', err));
+  }
+  const sticky = await readStickyRetired(kv, channel);
+  return { decayed: normalizeStats(stores.decayed), recent: normalizeStats(stores.recent), sticky };
+}
+
+/** Full allocator pass: read inputs, allocate, persist new retirements. */
+export async function computeLiveAllocation(
+  kv: KVNamespace,
+  db: D1Database,
+  channel: AbChannel = 'fb_ads',
+): Promise<Record<string, AbAllocation>> {
+  const inputs = await readAllocationInputs(kv, db, channel);
+  const allocation = computeHybridAllocation(inputs);
+  await persistStickyRetired(kv, channel, allocation, inputs.sticky).catch((err) =>
+    console.error('sticky retire persist failed', err),
+  );
+  return allocation;
 }
 
 export function shiftDate(day: string, deltaDays: number): string {

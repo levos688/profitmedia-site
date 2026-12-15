@@ -197,6 +197,31 @@ export async function aggregateAbEvents(
   return results || [];
 }
 
+export type DayAggRow = AggRow & { day: string };
+
+/** Per-day counts from `fromDay` onward (covering index idx_ab_events_agg) — input for decayed allocation. */
+export async function aggregateAbEventsByDay(
+  db: D1Database,
+  namespace: AbD1Namespace,
+  channel: AbD1Channel,
+  fromDay: string,
+): Promise<DayAggRow[]> {
+  const clauses = ['namespace = ?', 'day >= ?'];
+  const params: (string | number)[] = [namespace, fromDay];
+  if (channel !== 'all') {
+    clauses.push('channel = ?');
+    params.push(channel);
+  }
+  const sql = `
+    SELECT day, experiment, variant, metric, COUNT(*) AS count
+    FROM ab_events
+    WHERE ${clauses.join(' AND ')}
+    GROUP BY day, experiment, variant, metric
+  `;
+  const { results } = await db.prepare(sql).bind(...params).all<DayAggRow>();
+  return results || [];
+}
+
 export function applyAggRowsToStore(
   base: AbD1StatsStore,
   rows: AggRow[],

@@ -250,33 +250,50 @@
 
   const RANK_MIN_IMPRESSIONS = 40;
 
+  /** Badges need this confidence (one-sided z-test) that best beats worst in the period shown. */
+  const RANK_MIN_CONFIDENCE = 0.8;
+
+  function normalCdf(z) {
+    const t = 1 / (1 + 0.3275911 * (Math.abs(z) / Math.SQRT2));
+    const poly = ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
+    const erf = 1 - poly * Math.exp(-(z * z) / 2);
+    return z >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
+  }
+
+  function winConfidence(best, worst) {
+    const n1 = best.impression;
+    const n2 = worst.impression;
+    if (!(n1 > 0 && n2 > 0)) return 0.5;
+    const p1 = best.conversion / n1;
+    const p2 = worst.conversion / n2;
+    const pooled = (best.conversion + worst.conversion) / (n1 + n2);
+    if (!(pooled > 0 && pooled < 1) || p1 <= p2) return 0.5;
+    const se = Math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2));
+    return se > 0 ? normalCdf((p1 - p2) / se) : 0.5;
+  }
+
+  /**
+   * «Лучший / Слабый» describe the numbers on screen (selected period), not the traffic split:
+   * traffic follows decayed data, so the two can legitimately differ.
+   */
   function rankMap(experiment, variants) {
     const ranked = new Map();
     if (experiment === 'lead_source') return ranked;
 
-    const alloc = cachedData?.allocation?.[experiment];
-    if (alloc?.leader && (alloc.mode === 'solo' || alloc.mode === 'hybrid')) {
-      ranked.set(alloc.leader, 'win');
-      Object.entries(alloc.weights || {}).forEach(([id, weight]) => {
-        if (id === alloc.leader) return;
-        if (!isVariantActive(experiment, id)) return;
-        if (Number(weight) < 0.5) ranked.set(id, 'lose');
-      });
-      return ranked;
-    }
-
-    const eligible = variants.filter((v) => isVariantActive(experiment, v.variant));
-    if (eligible.length < 2) return ranked;
-    const withVolume = eligible.filter((v) => v.impression >= RANK_MIN_IMPRESSIONS);
-    const pool = withVolume.length >= 2 ? withVolume : eligible.filter((v) => v.impression > 0);
+    const weights = cachedData?.allocation?.[experiment]?.weights || {};
+    const eligible = variants.filter(
+      (v) => isVariantActive(experiment, v.variant) && !(typeof weights[v.variant] === 'number' && weights[v.variant] === 0),
+    );
+    const pool = eligible.filter((v) => v.impression >= RANK_MIN_IMPRESSIONS);
     if (pool.length < 2) return ranked;
-    const scored = pool.map((v) => ({ id: v.variant, score: scoreVariant(experiment, v), cvr: v.cvr }));
+    const scored = pool.map((v) => ({ v, id: v.variant, score: scoreVariant(experiment, v), cvr: v.cvr }));
     scored.sort((a, b) => b.cvr - a.cvr || b.score - a.score);
-    if (scored[0].cvr === scored[scored.length - 1].cvr && scored[0].score === scored[scored.length - 1].score) {
-      return ranked;
-    }
-    ranked.set(scored[0].id, 'win');
-    ranked.set(scored[scored.length - 1].id, 'lose');
+    const best = scored[0];
+    const worst = scored[scored.length - 1];
+    const confidence = winConfidence(best.v, worst.v);
+    if (confidence < RANK_MIN_CONFIDENCE) return ranked;
+    ranked.set(best.id, 'win');
+    ranked.set(worst.id, 'lose');
     return ranked;
   }
 
@@ -758,7 +775,7 @@
           </div>
           ${
             showLegend && cachedData?.allocation?.[experiment.experiment]
-              ? `<p class="ab-stats__alloc-note">${cachedData.allocation[experiment.experiment].reason}. Бейджи «Лучший / Слабый» — по лестнице сигнала (CVR × лиды). При solo слабый получает 0% трафика. Строка «Итого» считает варианты из активного списка.</p>`
+              ? `<p class="ab-stats__alloc-note">Трафик: ${cachedData.allocation[experiment.experiment].reason}. Доли трафика считаются по FB-данным с затуханием: день данных теряет половину веса каждые ${cachedData.allocationHalfLifeDays || 21} дн., поэтому свежий период решает больше. Бейджи «Лучший / Слабый» — по цифрам выбранного периода, только при уверенности ≥80%. Отключённый вариант остаётся на 0%, пока не поменяется состав теста. Строка «Итого» считает варианты из активного списка.</p>`
               : isLeadSource
                 ? '<p class="ab-stats__alloc-note">CVR в строках — конверсия этого источника (заявки / показы источника). Итоговый CTR/CVR здесь не смешивается: у форм разные знаменатели.</p>'
                 : experiment.experiment === 'quiz_copy'
