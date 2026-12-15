@@ -77,10 +77,17 @@
     /* 1. HERO (Matching profitmedia.co.il growth chart card — NO buttons) */
     .hero { min-height: calc(100vh - 80px); display: flex; align-items: center; padding: 52px 0 76px; overflow: hidden; }
     @media (max-width: 720px) {
-      .topbar { padding: 16px 0 0; }
-      .brand img { height: 34px; }
-      .brand-tag { font-size: .94rem; }
-      .hero { min-height: auto; padding: 28px 0 56px; }
+      .topbar { padding: 14px 0 0; }
+      .topbar-inner { flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px; }
+      .brand { flex-direction: column; align-items: flex-start; gap: 4px; flex-shrink: 1; min-width: 0; }
+      .brand img { height: 28px; }
+      .brand-sep { display: none; }
+      .brand-tag { font-size: .8rem; line-height: 1.2; }
+      .personal-pill { padding: 4px 5px 4px 10px; font-size: .78rem; gap: 6px; flex-shrink: 0; white-space: nowrap; }
+      .pill-full { display: none; }
+      .client-badge { padding: 3px 9px 3px 6px; font-size: .86rem; gap: 5px; }
+      .client-badge img { width: 20px; height: 20px; }
+      .hero { min-height: auto; padding: 26px 0 56px; }
     }
     #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .92; }
     .hero-vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, transparent 14%, rgba(5,7,12,.84) 78%, #05070c 100%); z-index: 1; pointer-events: none; }
@@ -348,7 +355,7 @@
       <span class="brand-tag">שדרוג קמפייני הסקי</span>
     </div>
     <div class="personal-pill">
-      <span>הצעה אישית עבור</span>
+      <span><span class="pill-full">הצעה אישית </span>עבור</span>
       <span class="client-badge"><img src="ski-vip-icon.png" alt="SKI VIP" /><span class="client-badge-txt"><span class="c-ski">SKI</span><span class="c-vip">VIP</span></span></span>
     </div>
   </div>
