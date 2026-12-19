@@ -68,6 +68,20 @@
     offer_cta: {
       diagnosis: 'Offer block: אבחון',
       order_system: 'Offer block: הזמנת מערכת',
+      quote: 'לקבלת הצעת מחיר',
+      how_much: 'כמה זה יעלה לעסק שלי?',
+    },
+    quiz_cta: {
+      talk: 'עברו על הסיכום עם לב, חינם',
+      plan: 'קבלו תוכנית לעסק שלכם',
+    },
+    hero_second: {
+      stuck: 'בדקו איפה הפניות נתקעות',
+      four_q: 'ארבע שאלות: למה לידים לא נסגרים?',
+    },
+    auto_popup: {
+      which_ad: 'כמה עסקאות אפשר להוציא מהתקציב שלכם?',
+      price: 'כמה זה יעלה לעסק שלכם? קבלו הצעת מחיר',
     },
     lead_source: {
       simple: 'Форма внизу',
@@ -78,6 +92,10 @@
       sticky: 'Sticky → modal',
       hero_cta: 'Кнопка наверху → поп-ап',
       roi_cta: 'Калькулятор ROI → поп-ап',
+      offer: 'Кнопка цены → форма',
+      quiz: 'Диагностика → форма',
+      auto_scroll: 'Форма сама: после 60% страницы',
+      auto_idle: 'Форма сама: после паузы',
     },
   };
 
@@ -90,7 +108,10 @@
     top_cta: 'Кнопка наверху (открывает поп-ап)',
     roi_cta: 'Кнопка в калькуляторе ROI (3 варианта → поп-ап)',
     mid_cta: 'Mid-page CTA',
-    offer_cta: 'Блок offer / diagnosis',
+    offer_cta: 'Кнопка цены',
+    quiz_cta: 'Кнопка после диагностики',
+    hero_second: 'Вторая кнопка первого экрана',
+    auto_popup: 'Форма, которая открывается сама',
     lead_source: 'Источники заявок',
   };
 
@@ -103,8 +124,11 @@
     top_cta: ['diagnosis', 'free_demo'],
     roi_cta: ['stop_leak', 'get_demo', 'audit_calc'],
     mid_cta: ['diagnosis', 'order_system'],
-    offer_cta: ['diagnosis', 'order_system'],
-    lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta', 'roi_cta'],
+    offer_cta: ['quote', 'how_much'],
+    quiz_cta: ['talk', 'plan'],
+    hero_second: ['stuck', 'four_q'],
+    auto_popup: ['which_ad', 'price'],
+    lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta', 'roi_cta', 'offer', 'quiz', 'auto_scroll', 'auto_idle'],
   };
 
   function getActiveList(experiment) {

@@ -29,8 +29,11 @@ export const AB_EXPERIMENTS = {
   top_cta: ['diagnosis', 'free_demo'],
   roi_cta: ['stop_leak', 'get_demo', 'audit_calc'],
   mid_cta: ['diagnosis', 'order_system'],
-  offer_cta: ['diagnosis', 'order_system'],
-  lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta', 'roi_cta'],
+  offer_cta: ['diagnosis', 'order_system', 'quote', 'how_much'],
+  quiz_cta: ['talk', 'plan'],
+  hero_second: ['stuck', 'four_q'],
+  auto_popup: ['which_ad', 'price'],
+  lead_source: ['simple', 'popup_quiz', 'popup_simple', 'mid_cta', 'offer_cta', 'sticky', 'hero_cta', 'roi_cta', 'offer', 'quiz', 'auto_scroll', 'auto_idle'],
 } as const;
 
 /** Live traffic variants only (retired rows stay in stats but get 0 traffic). */
@@ -43,7 +46,10 @@ export const ACTIVE_AB_VARIANTS: Record<string, readonly string[]> = {
   top_cta: ['diagnosis', 'free_demo'],
   roi_cta: ['stop_leak', 'get_demo', 'audit_calc'],
   mid_cta: ['diagnosis', 'order_system'],
-  offer_cta: ['diagnosis', 'order_system'],
+  offer_cta: ['quote', 'how_much'],
+  quiz_cta: ['talk', 'plan'],
+  hero_second: ['stuck', 'four_q'],
+  auto_popup: ['which_ad', 'price'],
 };
 
 export const AB_TIMEZONE = 'Asia/Jerusalem';

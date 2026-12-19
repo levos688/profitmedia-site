@@ -596,7 +596,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     locale: body.locale === 'ru' || body.locale === 'he' ? body.locale : '',
     language: body.language?.trim().slice(0, 64) || '',
     client: body.client?.trim().slice(0, 64) || '',
-    quizAnswer: body.quizAnswer?.trim().slice(0, 64) || '',
+    quizAnswer: body.quizAnswer?.trim().slice(0, 500) || '',
     formType: body.formType?.trim().slice(0, 64) || '',
     vertical: body.vertical?.trim().slice(0, 200) || '',
     source: body.source?.trim().slice(0, 64) || '',

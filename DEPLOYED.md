@@ -1,5 +1,15 @@
 # Profit Media site – last production deploy
 
+## 2026-12-19: new home page (v2), `pm-release` = `2026-12-19-home-v2`
+
+- The home pages are now static files: `public/index.html` and `public/ru/index.html`, with `public/assets/`. `src/pages/index.astro` and `src/pages/ru/index.astro` were removed on purpose; do not restore them, they would collide with the static files.
+- Keep the new A/B names in `functions/api/home-ab-stats-core.ts` (`quiz_cta`, `hero_second`, `auto_popup`, `offer_cta: quote/how_much`).
+- Meta Lead and the Google Ads conversion are fired only by `/thank-you` and `/ru/thank-you`, once per lead.
+- Previous home page: git commit `c67d6e7`.
+- Deploy from a clean checkout: untracked drafts in `src/pages/v2..v10` would otherwise be published.
+
+## Earlier notes
+
 **Do not deploy an older local tree or `profitmedia-site-ru` over this.** Always:
 
 1. Work from `/Users/lev/Desktop/work/profitmedia-site` on `main` (not `profitmedia-site-ru`)

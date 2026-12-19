@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="pm-release" content="2026-12-19-home-v2-ru">
+  <meta name="pm-turnstile-site-key" content="">
+  <title>Реклама, которая приносит сделки, а не дешёвые лиды | Profit Media</title>
+  <meta name="description" content="Реклама в Meta и Google, которую мы считаем в сделках, ответы в WhatsApp в любое время и система, которая показывает, какое объявление привело клиента. Пилот на 30 дней.">
+  <link rel="canonical" href="https://profitmedia.co.il/ru/">
+  <link rel="alternate" hreflang="he" href="https://profitmedia.co.il/">
+  <link rel="alternate" hreflang="ru" href="https://profitmedia.co.il/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://profitmedia.co.il/">
+  <link rel="alternate" type="text/plain" href="https://profitmedia.co.il/llms.txt" title="LLM site context">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:site_name" content="Profit Media">
+  <meta property="og:title" content="Реклама, которая приносит сделки, а не дешёвые лиды | Profit Media">
+  <meta property="og:description" content="Реклама в Meta и Google, которую мы считаем в сделках, ответы в WhatsApp в любое время и система, которая показывает, какое объявление привело клиента. Пилот на 30 дней.">
+  <meta property="og:url" content="https://profitmedia.co.il/ru/">
+  <meta property="og:image" content="https://profitmedia.co.il/assets/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:title" content="Реклама, которая приносит сделки, а не дешёвые лиды | Profit Media">
+  <meta name="twitter:description" content="Реклама в Meta и Google, которую мы считаем в сделках, ответы в WhatsApp в любое время и система, которая показывает, какое объявление привело клиента. Пилот на 30 дней.">
+  <meta name="twitter:image" content="https://profitmedia.co.il/assets/img/share.png">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/site-icon.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <meta name="theme-color" content="#070E1D">
+
+  <!-- Apply saved theme BEFORE first paint (Dark is default) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('pm-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+          if (saved === 'light') {
+            var mt = document.querySelector('meta[name="theme-color"]');
+            if (mt) mt.setAttribute('content', '#FFFFFF');
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Assistant + JetBrains Mono + Frank Ruhl Libre -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Source+Sans+3:wght@400;500;600;700;800&family=Assistant:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/redesign.css?v=20261219">
+  <link rel="stylesheet" href="/assets/v2.css?v=20261219">
+  <script defer src="/assets/js/pm-contact-guard.js?v=20261219"></script>
+
+  <!-- Google Analytics 4 + Google Ads -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('set', 'user_properties', { site_theme: document.documentElement.getAttribute('data-theme') });
+    window.gtag('config', 'G-V1VC7NHQRZ', { page_language: 'ru' });
+    window.gtag('config', 'AW-706095450');
+  </script>
+
+  <!-- Meta Pixel + Server-Side CAPI (production only) + Contact Click Tracking -->
+  <script>
+    (function (pixelId, gadsLabel) {
+      var isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(location.hostname);
+      function readCookie(name) {
+        var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : '';
+      }
+      if (!isLocal) {
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-V1VC7NHQRZ';
+        document.head.appendChild(ga);
+        !function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+          t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', pixelId);
+        var eid = '';
+        try { eid = crypto.randomUUID(); } catch (e) { eid = String(Date.now()); }
+        fbq('track', 'PageView', {}, { eventID: eid });
+        fetch('/api/meta-event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: 'PageView', eventId: eid, pageUrl: location.href, tracking: { fbp: readCookie('_fbp'), fbc: readCookie('_fbc') } })
+        }).catch(function () {});
+      }
+      document.addEventListener('click', function (ev) {
+        var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]') : null;
+        if (!link) return;
+        if (window.fbq) fbq('track', 'Lead');
+        if (window.gtag && gadsLabel) window.gtag('event', 'conversion', { send_to: gadsLabel });
+      });
+    })('176544999928090', 'AW-706095450/ILkZCISTo9sCENrS2NAC');
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://profitmedia.co.il/#organization","name":"Profit Media","alternateName":"ProfitMedia AI-CRM","url":"https://profitmedia.co.il/","logo":"https://profitmedia.co.il/images/logo-white.svg","telephone":"+972-52-593-8688","email":"info@profitmedia.co.il","areaServed":{"@type":"Country","name":"Israel"},"founder":{"@id":"https://profitmedia.co.il/#founder"}},{"@type":"Person","@id":"https://profitmedia.co.il/#founder","name":"Лев Осиновский","alternateName":"Lev Usinovsky","jobTitle":"Основатель Profit Media, специалист по AI-CRM и рекламе, нацеленной на сделки","image":"https://profitmedia.co.il/images/about/lev-usinovsky.webp","url":"https://profitmedia.co.il/ru/about","worksFor":{"@id":"https://profitmedia.co.il/#organization"}},{"@type":"WebSite","@id":"https://profitmedia.co.il/#website","url":"https://profitmedia.co.il/","name":"Profit Media: реклама, которая приносит сделки","inLanguage":"ru","publisher":{"@id":"https://profitmedia.co.il/#organization"}},{"@type":"SoftwareApplication","@id":"https://profitmedia.co.il/#software","name":"ProfitMedia AI-CRM","applicationCategory":"BusinessApplication","operatingSystem":"Web, WhatsApp","inLanguage":["he","ru"],"provider":{"@id":"https://profitmedia.co.il/#organization"}},{"@type":"FAQPage","@id":"https://profitmedia.co.il/ru/#faq","mainEntity":[{"@type":"Question","name":"У нас уже есть CRM. Её придётся менять?","acceptedAnswer":{"@type":"Answer","text":"Нет. Система добавляется к тому, что есть: отвечает на обращения, назначает встречи и передаёт вашей команде уже заинтересованных клиентов."}},{"@type":"Question","name":"WhatsApp отвечает как робот?","acceptedAnswer":{"@type":"Answer","text":"Нет. Он ведёт обычный разговор, отвечает на вопросы, отправляет каталог и назначает встречу. Ваш сотрудник может войти в разговор в любой момент."}},{"@type":"Question","name":"Сколько времени занимает запуск?","acceptedAnswer":{"@type":"Answer","text":"Настройка занимает от 7 до 14 рабочих дней. После неё начинается пилот на 30 дней."}},{"@type":"Question","name":"Как мы поймём, что это работает?","acceptedAnswer":{"@type":"Answer","text":"В конце пилота вместе смотрим на цифры: как быстро отвечали на обращения, сколько встреч назначено, сколько сделок закрыто и сколько стоила каждая. Годового договора нет."}},{"@type":"Question","name":"Мы уже работали с агентством без результата. Чем это отличается?","acceptedAnswer":{"@type":"Answer","text":"Каждая сделка связана с объявлением, которое её привело, поэтому видно, на что ушли деньги и что вернулось. Работаете напрямую со Львом, без годового договора."}},{"@type":"Question","name":"У нас сделка закрывается через несколько месяцев. Что видно за 30 дней?","acceptedAnswer":{"@type":"Answer","text":"Как быстро отвечают на обращения, сколько встреч назначено и сколько стоила каждая. Сделки продолжают записываться в систему и потом, с привязкой к объявлению."}},{"@type":"Question","name":"Сколько это стоит?","acceptedAnswer":{"@type":"Answer","text":"Пилот платный. Цена зависит от числа обращений и объёма работы: только система или вместе с ведением рекламы. Вы узнаете её в первом разговоре, до начала работы. Рекламный бюджет вы платите напрямую Meta и Google со своего аккаунта."}},{"@type":"Question","name":"Что будет, если мы решим остановиться?","acceptedAnswer":{"@type":"Answer","text":"Рекламные аккаунты и данные остаются у вас. Годового договора нет."}},{"@type":"Question","name":"Вы гарантируете продажи?","acceptedAnswer":{"@type":"Answer","text":"Нет. Мы обязуемся вести прозрачный учёт: вы увидите, сколько стоила каждая сделка и с какого объявления она пришла."}}]}]}</script>
+</head>
+<body>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=176544999928090&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+  <!-- ================= UNIFIED LUCIDE-STYLE STUDIO ICON SPRITE ================= -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></symbol>
+    <symbol id="i-trending-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline><polyline points="16 17 22 17 22 11"></polyline></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path><path d="M4 6h.01"></path><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"></path><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"></path><circle cx="12" cy="12" r="2"></circle><path d="m13.41 10.59 5.66-5.66"></path></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></symbol>
+    <symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+    <symbol id="i-bar-chart" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></symbol>
+    <symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></symbol>
+  </svg>
+
+  <!-- ================= 01. STICKY HEADER + THEME SWITCHER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <img src="/assets/img/logo-dark.svg" alt="Profit Media" class="logo-for-light">
+        <img src="/assets/img/logo-white.svg" alt="Profit Media" class="logo-for-dark">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-tag en">AI-CRM</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Главное меню">
+        <a href="#deal-opt">Результаты</a>
+        <a href="#how">Как это работает</a>
+        <a href="#ai-audit">Быстрая проверка</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#faq">Частые вопросы</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/" class="lang-link">עברית</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Сменить тему (светлая / тёмная)" title="Сменить тему">
+          <svg class="ic theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="ic theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <button type="button" id="v9TopNavCta" class="btn btn-primary nav-cta" data-ab-variant="free_demo">Живое демо бесплатно</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+          <svg class="ic" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Мобильное меню">
+      <div class="mobile-drawer-inner">
+        <a href="#deal-opt">Результаты</a>
+        <a href="#how">Как это работает</a>
+        <a href="#ai-audit">Быстрая проверка</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#faq">Частые вопросы</a>
+        <a href="/">עברית</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ================= 02. HERO (FULL-WIDTH LIVING DAYLIGHT MESH + INTERACTIVE TELEMETRY) ================= -->
+    <section class="hero" id="heroSection">
+      <div class="ambient-layer" id="heroAmbient" aria-hidden="true">
+        <div class="mesh-blob mesh-blob--1"></div>
+        <div class="mesh-blob mesh-blob--2"></div>
+        <div class="mesh-blob mesh-blob--3"></div>
+        <canvas class="sketch-net sketch-net--left sketch-net--hero" data-seed="90001" data-nodes="36"></canvas>
+        <canvas class="sketch-net sketch-net--right sketch-net--hero" data-seed="90017" data-nodes="36"></canvas>
+      </div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="status-dot status-dot--live" aria-hidden="true"></span>
+              <span>Реклама, <span class="en">WhatsApp</span> и учёт клиентов в одной системе</span>
+            </div>
+
+            <h1 class="hero-h1">Реклама, которая приносит сделки. <span class="hero-h1-sub">А не дешёвые лиды.</span></h1>
+
+            <p class="hero-sub">Ведём вашу рекламу в <span class="en">Meta</span> и <span class="en">Google</span> и отвечаем на каждое обращение в <span class="en">WhatsApp</span> даже ночью. В системе видно, сколько вам стоил каждый клиент, который заплатил.</p>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-open-demo="первый экран"><span>Живое демо бесплатно</span></button>
+              <a id="heroSecond" href="#ai-audit" class="btn btn-secondary"><span>Где теряются обращения?</span></a>
+            </div>
+            <p class="hero-next">В разговоре: сколько вам сегодня стоит сделка, показ системы и цена.</p>
+
+            <div class="hero-metrics-strip">
+              <div class="hero-metric">
+                <span class="ic-tile ic-tile--sm ic-brand" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-users"></use></svg></span>
+                <div>
+                  <div class="hero-metric-val"><span class="num count-up" data-target="223" data-suffix="+">223+</span></div>
+                  <div class="hero-metric-lbl">клиентов и брендов в Израиле</div>
+                </div>
+              </div>
+              <div class="hero-metric">
+                <span class="ic-tile ic-tile--sm ic-indigo" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-bar-chart"></use></svg></span>
+                <div>
+                  <div class="hero-metric-val"><span class="num count-up" data-target="18" data-suffix="+">18+</span></div>
+                  <div class="hero-metric-lbl">лет в цифровой рекламе</div>
+                </div>
+              </div>
+              <div class="hero-metric">
+                <span class="ic-tile ic-tile--sm ic-profit" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-trending-up"></use></svg></span>
+                <div>
+                  <div class="hero-metric-val"><span class="num count-up" data-target="450" data-prefix="₪" data-suffix="K">₪450K</span></div>
+                  <div class="hero-metric-lbl">продаж у <span class="en">Aran Cucine</span> в лучший месяц</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="crm" role="img" aria-label="Экран системы с данными для примера: клиент, объявление, которое его привело, и статус">
+            <div class="crm-bar"><strong>Ваша система</strong><span class="crm-tag">Данные для примера</span></div>
+            <div class="crm-tabs"><span class="is-on">Лиды</span><span><span class="en">WhatsApp</span></span><span>Календарь</span><span>Статистика</span></div>
+            <div class="crm-stats">
+              <div><span>Новый</span><b id="crmNew">7</b><i class="c-new"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-users"></use></svg></i></div>
+              <div><span>Встреча</span><b id="crmMeet">24</b><i class="c-meet"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-calendar"></use></svg></i></div>
+              <div><span>Сделка</span><b id="crmDeal">11</b><i class="c-deal"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></i></div>
+            </div>
+            <div class="crm-table">
+              <div class="crm-row crm-row--head"><span>Статус</span><span>Имя</span><span>Откуда</span><span class="crm-note">Что сейчас</span></div>
+              <div class="crm-row" id=crmLiveRow><span class="crm-badge crm-badge--new">Новый</span><span class="crm-name">Даниэль К.</span><span class="crm-src">Видеореклама</span><span class="crm-note">Спросил цену, получил каталог</span></div><div class="crm-row"><span class="crm-badge crm-badge--meet">Встреча</span><span class="crm-name">Михаль Р.</span><span class="crm-src">Поиск Google</span><span class="crm-note">Завтра в 11:00, напомнили</span></div><div class="crm-row"><span class="crm-badge crm-badge--work">В работе</span><span class="crm-name">Йоси Л.</span><span class="crm-src">Реклама с фото</span><span class="crm-note">Запросил расчёт</span></div><div class="crm-row"><span class="crm-badge crm-badge--deal">Сделка</span><span class="crm-name">Ноа Ш.</span><span class="crm-src">Видеореклама</span><span class="crm-note">Закрыта на ₪18,500</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03. FULL-BLEED CLIENT LOGOS MARQUEE (SEAMLESS INFINITE TRANSPARENT) ================= -->
+    <section class="logos-band" aria-label="Клиенты, которые нам доверяют">
+      <div class="logos-label">Среди компаний и брендов, которые работали с нами</div>
+      <div class="logos-marquee-wrap">
+        <div class="logos-marquee">
+          <div class="logos-track">
+            <!-- Half A (24 transparent marks -> >3600px wide for seamless ultrawide looping) -->
+            <div class="logos-group">
+              <div class="logo-item"><img src="/assets/img/logos-clean/02.png" alt="Маккаби"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/03.png" alt="Бехадрей харедим"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/contact.png" alt="Contact"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/05.png" alt="Prog"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/06.png" alt="Xtra Mile"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/07.png" alt="Trilogy"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/08.png" alt="Sano"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/09.png" alt="Linkshake"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/sears2.png" alt="Sears"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/activitec.png" alt="Activitec"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/13.png" alt="Клиент ProfitMedia"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/14.png" alt="Клиент ProfitMedia"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/02.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/03.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/contact.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/05.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/06.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/07.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/08.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/09.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/sears2.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/activitec.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/13.png" alt="" aria-hidden="true"></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/14.png" alt="" aria-hidden="true"></div>
+            </div>
+            <!-- Half B (exact mirror for mathematically seamless -50% wrap) -->
+            <div class="logos-group" aria-hidden="true">
+              <div class="logo-item"><img src="/assets/img/logos-clean/02.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/03.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/contact.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/05.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/06.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/07.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/08.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/09.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/sears2.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/activitec.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/13.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/14.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/02.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/03.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/contact.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/05.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/06.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/07.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/08.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/09.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/sears2.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/activitec.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/13.png" alt=""></div>
+              <div class="logo-item"><img src="/assets/img/logos-clean/14.png" alt=""></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04. FIELD PROOF LEDGER + 8/4 CASE STUDIES ================= -->
+    <section class="sec" id="deal-opt">
+      <div class="container">
+        <div class="sec-header  reveal"><h2 class="h2-title">Один и тот же бюджет. <span class="h2-muted"><span class="num">2</span> сделки против <span class="num">6</span>.</span></h2><p class="h2-sub">Две аудитории сети кухонь <span class="en">Aran Cucine</span>, июль–август <span class="num">2026</span>, данные из <span class="en">CRM</span>. Во второй лид стоил в <span class="num">2,5</span> раза дороже, а сделка вышла в <span class="num">3</span> раза дешевле.</p></div>
+
+        <div class="card-shell ledger-frame reveal" id="abCaseBox">
+          <!-- Column A -->
+          <div class="ledger-col">
+            <div>
+              <div class="ledger-col-head">
+                <div class="ledger-col-title-wrap">
+                  <span class="ic-tile ic-loss" aria-hidden="true"><svg class="ic"><use href="#i-trending-down"></use></svg></span>
+                  <div class="ledger-col-title">Широкая аудитория, дешёвый лид</div>
+                </div>
+                <span class="ledger-pill ledger-pill--loss">Красиво в отчёте</span>
+              </div>
+
+              <div class="ledger-row">
+                <span class="ledger-lbl">Цена лида</span>
+                <span class="ledger-val"><span class="num">₪30</span></span>
+              </div>
+              <div class="ledger-row ledger-row--hero">
+                <span class="ledger-lbl">Цена сделки</span>
+                <span class="ledger-val val-loss"><span class="num count-up" data-target="3130" data-prefix="₪">₪3,130</span></span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-lbl">Рекламный бюджет</span>
+                <span class="ledger-val"><span class="num">₪6,260</span></span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-lbl">Лиды</span>
+                <span class="ledger-val"><span class="num">210</span></span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-lbl">Закрытых сделок</span>
+                <span class="ledger-val val-loss"><span class="num">2</span></span>
+              </div>
+
+              <div class="ledger-bar-row">
+                <div class="ledger-bar-head">
+                  <span class="ledger-lbl">Лиды, дошедшие до встречи</span>
+                  <span class="val-loss"><span class="num">25.2%</span></span>
+                </div>
+                <div class="ledger-bar-track">
+                  <div class="ledger-bar-fill ledger-bar-fill--loss" data-scale="0.252"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger-verdict">
+              <span class="li-ic li-ic--loss" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-x"></use></svg></span>
+              <span>Много дешёвых лидов, но <strong>каждая сделка обошлась в <span class="num">3</span> раза дороже</strong>.</span>
+            </div>
+          </div>
+
+          <!-- Column B -->
+          <div class="ledger-col ledger-col--winner">
+            <div>
+              <div class="ledger-col-head">
+                <div class="ledger-col-title-wrap">
+                  <span class="ic-tile ic-profit" aria-hidden="true"><svg class="ic"><use href="#i-trending-up"></use></svg></span>
+                  <div class="ledger-col-title">Точная аудитория, дорогой лид</div>
+                </div>
+                <span class="ledger-pill ledger-pill--profit">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>
+                  <span>Сделка в <span class="num">3</span> раза дешевле</span>
+                </span>
+              </div>
+
+              <div class="ledger-row">
+                <span class="ledger-lbl">Цена лида</span>
+                <span class="ledger-val"><span class="num">₪74</span></span>
+              </div>
+              <div class="ledger-row ledger-row--hero">
+                <span class="ledger-lbl">Цена сделки</span>
+                <span class="ledger-hero-right">
+                  <span class="ledger-delta-chip"><span class="num">×3</span></span>
+                  <span class="ledger-val val-profit"><span class="num count-up" data-target="1042" data-prefix="₪">₪1,042</span></span>
+                </span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-lbl">Рекламный бюджет</span>
+                <span class="ledger-val"><span class="num">₪6,250</span></span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-lbl">Лиды</span>
+                <span class="ledger-val"><span class="num">85</span></span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-lbl">Закрытых сделок</span>
+                <span class="ledger-val val-profit"><span class="num">6</span></span>
+              </div>
+
+              <div class="ledger-bar-row">
+                <div class="ledger-bar-head">
+                  <span class="ledger-lbl">Лиды, дошедшие до встречи</span>
+                  <span class="val-profit"><span class="num">31.8%</span></span>
+                </div>
+                <div class="ledger-bar-track">
+                  <div class="ledger-bar-fill ledger-bar-fill--profit" data-scale="0.318"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger-verdict">
+              <span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-check"></use></svg></span>
+              <span>Меньше лидов и <strong>больше сделок с того же бюджета</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Symmetrical 50/50 Case Studies aligned with Ledger Centerline -->
+        <div class="card-shell cases-frame reveal" style="--d:80ms;">
+          <div class="aran-pane">
+            <div class="aran-top-split">
+              <div>
+                <div class="case-kicker">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#i-award"></use></svg>
+                  <span>Результат за всё время</span>
+                </div>
+                <h3 class="aran-h3" style="margin-block-start:10px;"><span class="en">Aran Cucine</span>: с <span class="num">2</span> сделок в месяц до <span class="num">9</span> в среднем</h3>
+                <p class="aran-p" style="margin-block-start:12px;">В сильные месяцы закрывали по <span class="num">11–13</span> сделок. Мы увеличили число обращений и вместе с клиентом построили систему, которая показывает, какая аудитория действительно покупает.</p>
+              </div>
+
+              <div class="aran-chart-zone" id="aranChartZone">
+                <div class="aran-chart-lbl">Сделок в месяц, в среднем</div>
+                <svg viewBox="0 0 240 162" width="100%" direction="ltr" role="img" aria-label="Рост в среднем с 2 сделок в месяц до 9">
+                  <defs>
+                    <linearGradient id="aranProfitGrad" x1="174" y1="26" x2="174" y2="122" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#059669"></stop>
+                      <stop offset="100%" stop-color="#2563EB"></stop>
+                    </linearGradient>
+                    <clipPath id="aranBarClip">
+                      <rect x="144" y="0" width="60" height="122"></rect>
+                    </clipPath>
+                  </defs>
+                  <g class="svg-grid" stroke-width="1">
+                    <line x1="30" y1="26" x2="226" y2="26"></line>
+                    <line x1="30" y1="74" x2="226" y2="74"></line>
+                    <line x1="30" y1="122" x2="226" y2="122"></line>
+                  </g>
+                  <g class="svg-muted" font-family="Assistant, sans-serif" font-size="14" font-weight="600">
+                    <text x="23" y="30" text-anchor="end">10</text>
+                    <text x="23" y="78" text-anchor="end">5</text>
+                    <text x="23" y="126" text-anchor="end">0</text>
+                  </g>
+                  <rect x="48" y="102" width="52" height="20" rx="6" class="svg-bar-muted aran-bar-before"></rect>
+                  <text x="74" y="94" text-anchor="middle" class="svg-muted" font-family="Assistant, sans-serif" font-size="16" font-weight="700">2</text>
+                  <text x="74" y="144" text-anchor="middle" class="svg-muted" font-family="Assistant, sans-serif" font-size="15">до марта</text>
+
+                  <path class="aran-arrow-path svg-brand-stroke" id="aranArrowPath" d="M 105 84 Q 118 52 141 37" fill="none" stroke-width="2" stroke-linecap="round"></path>
+                  <path class="aran-arrow-head svg-brand-stroke" id="aranArrowHead" d="M -6 -4.2 L 0 0 L -6 4.2" transform="translate(141, 37) rotate(-33)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <text x="109" y="48" text-anchor="middle" class="svg-profit aran-mult-label" id="aranMultLabel" font-family="Assistant, sans-serif" font-size="15" font-weight="700">×4</text>
+
+                  <g clip-path="url(#aranBarClip)">
+                    <rect x="148" y="32" width="52" height="90" rx="6" fill="url(#aranProfitGrad)" id="aranBarRect"></rect>
+                  </g>
+                  <text x="174" y="23" text-anchor="middle" class="svg-profit" id="aranBarNum" font-family="Assistant, sans-serif" font-size="15" font-weight="700">9</text>
+                  <text x="174" y="144" text-anchor="middle" class="svg-ink" font-family="Assistant, sans-serif" font-size="15" font-weight="600">апр–авг</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="aran-meta-row">
+              <span class="aran-peak">Лучший месяц: <strong>продажи больше <span class="num">₪450K</span></strong></span>
+              <span class="aran-ref">Хотите услышать от владельца сети? Соединим вас.</span>
+            </div>
+            <p class="aran-src">Данные <span class="en">CRM</span>: январь <span class="num">2025</span> – март <span class="num">2026</span> против апреля – августа <span class="num">2026</span>.</p>
+          </div>
+
+          <div class="ski-pane">
+            <div>
+              <div class="case-kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-award"></use></svg><span class="en">SKI VIP Travel</span></div>
+              <h3 class="ski-h3">Пять лет вместе: рекламный бюджет вырос в <span class="num">15</span> раз</h3>
+              <div class="ski-growth"><div><span>В начале</span><strong><span class="num">₪1,000</span></strong></div><span class="arrow-rtl" aria-hidden="true"><svg class="ic"><use href="#i-arrow-left"></use></svg></span><div class="is-now"><span>Сегодня</span><strong><span class="num">₪15,000</span></strong></div></div>
+              <p class="aran-p">Рекламный бюджет в месяц. Амит начинал один и увеличивал рекламу по мере роста бизнеса. Сегодня <span class="en">SKI VIP</span> работает вместе с группой «Дизенхауз».</p>
+            </div>
+            <a href="#testimonials" class="editorial-link"><span>Амит рассказывает в видео</span><span class="arrow-rtl" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-arrow-left"></use></svg></span></a>
+          </div>
+        </div>
+        <div class="mid-cta reveal">
+          <p>Хотите больше сделок за тот же бюджет?</p>
+          <button type="button" class="btn btn-primary" data-open-demo="после результатов"><span>Живое демо бесплатно</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05. 60s INTERACTIVE AI DIAGNOSTIC WORKBENCH ================= -->
+    <!-- ================= 13. VIDEO TESTIMONIALS (FULL NATURAL COLOR CINEMA GRID) ================= -->
+    <section class="has-sketch sec testimonials" id="testimonials">
+      <div class="sketch" aria-hidden="true">
+        <canvas class="sketch-net sketch-net--left" data-seed="39595"></canvas>
+        <canvas class="sketch-net sketch-net--right" data-seed="47514"></canvas>
+      </div>
+      <div class="container">
+        <div class="sec-header testimonials-header reveal">
+          <div class="eyebrow">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-users"></use></svg>
+            <span>Короткие видео на иврите</span>
+          </div>
+          <h2 class="h2-title">Клиенты <span class="h2-muted">рассказывают</span></h2>
+          
+        </div>
+
+        <div class="video-grid reveal">
+          <div class="video-card card-shell card-spot">
+            <div class="video-frame" data-yt="0eBz98WLrEE">
+              <button type="button" class="video-trigger" aria-label="Смотреть отзыв: адвокат Бен Тов">
+                <img src="/assets/img/testimonial-1.jpg" alt="Отзыв: адвокат Бен Тов" loading="lazy">
+                <span class="video-play-btn" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="video-person">
+              <span class="ic-tile ic-tile--sm ic-brand" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-users"></use></svg></span>
+              <div>
+                <div class="video-caption">Адвокат Бен Тов</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card card-shell card-spot">
+            <div class="video-frame" data-yt="fY8xdzM2big">
+              <button type="button" class="video-trigger" aria-label="Смотреть отзыв: Амит Шнайдер, SKI VIP">
+                <img src="/assets/img/testimonial-2.jpg" alt="Отзыв: Амит Шнайдер, SKI VIP" loading="lazy">
+                <span class="video-play-btn" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="video-person">
+              <span class="ic-tile ic-tile--sm ic-brand" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-users"></use></svg></span>
+              <div>
+                <div class="video-caption">Амит Шнайдер, SKI VIP</div>
+                <div class="video-caption-sub">вместе с «Дизенхауз»</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="how"><span id="stages" class="old-anchor" aria-hidden="true"></span><span id="how-it-works" class="old-anchor" aria-hidden="true"></span>
+      <div class="container">
+        <div class="sec-header  reveal"><h2 class="h2-title">Как это работает</h2></div>
+        <ol class="how-grid reveal"><li class="how-step"><span class="ic-tile ic-brand" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-zap"></use></svg></span><h3>Клиент пишет с рекламы</h3><p>Система запоминает, с какого объявления он пришёл.</p></li><li class="how-step"><span class="ic-tile ic-brand" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"></use></svg></span><h3><span class="en">WhatsApp</span> отвечает сразу</h3><p>Отвечает на вопросы, отправляет каталог и назначает встречу, даже вечером и в шаббат.</p></li><li class="how-step"><span class="ic-tile ic-brand" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-users"></use></svg></span><h3>Всё записано в одном месте</h3><p>Виден каждый клиент: обращение, встреча, расчёт цены и сделка.</p></li><li class="how-step"><span class="ic-tile ic-brand" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-trending-up"></use></svg></span><h3>Реклама становится точнее</h3><p><span class="en">Meta</span> и <span class="en">Google</span> узнают, кто купил, и ищут похожих людей.</p></li></ol>
+        <div class="card-shell diff-card reveal">
+          <div class="diff-head-row"><div class="diff-head-cell"><div class="diff-head-title">Как это у большинства</div></div><div class="diff-head-cell"><div class="diff-head-title">Как это с нами</div></div></div>
+          <div class="diff-row">
+            <div class="diff-cell diff-cell--old"><span class="li-ic li-ic--loss" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-x"></use></svg></span><span><span class="diff-when">Сейчас</span><strong>Считают цену лида</strong> и не знают, какое объявление принесло деньги.</span></div>
+            <div class="diff-cell diff-cell--new"><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span><span class="diff-when">С нами</span><strong>Считаем цену сделки</strong> и переводим бюджет на объявления, которые приводят платящих клиентов.</span></div>
+          </div>
+          <div class="diff-row">
+            <div class="diff-cell diff-cell--old"><span class="li-ic li-ic--loss" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-x"></use></svg></span><span><span class="diff-when">Сейчас</span><strong>Отвечают только на следующий день,</strong> а клиент уже говорит с конкурентом.</span></div>
+            <div class="diff-cell diff-cell--new"><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span><span class="diff-when">С нами</span><strong>Отвечаем в <span class="en">WhatsApp</span> за секунды</strong> в любое время, с каталогом и записью на встречу.</span></div>
+          </div>
+          <div class="diff-row">
+            <div class="diff-cell diff-cell--old"><span class="li-ic li-ic--loss" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-x"></use></svg></span><span><span class="diff-when">Сейчас</span><strong>Реклама и продажи не связаны,</strong> поэтому приходят всё те же лиды.</span></div>
+            <div class="diff-cell diff-cell--new"><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span><span class="diff-when">С нами</span><strong>Каждая сделка связана со своим объявлением,</strong> и <span class="en">Meta</span> с <span class="en">Google</span> учатся, кого приводить.</span></div>
+          </div>
+          <div class="diff-row">
+            <div class="diff-cell diff-cell--old"><span class="li-ic li-ic--loss" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-x"></use></svg></span><span><span class="diff-when">Сейчас</span><strong>Длинный договор и сменяющиеся менеджеры,</strong> месяцы оплаты без понимания, что работает.</span></div>
+            <div class="diff-cell diff-cell--new"><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span><span class="diff-when">С нами</span><strong>Пилот на <span class="num">30</span> дней напрямую со Львом</strong> без годового договора. Аккаунты и данные остаются у вас.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="tracks"><span id="offer" class="old-anchor" aria-hidden="true"></span><span id="for-whom" class="old-anchor" aria-hidden="true"></span>
+      <div class="container">
+        <div class="sec-header  reveal"><h2 class="h2-title">Начинаем с пилота на <span class="num">30</span> дней</h2><p class="h2-sub">Настраиваем всё за <span class="num">7–14</span> рабочих дней. Через месяц вместе смотрим на обращения, встречи и сделки и решаем, продолжать ли.</p></div>
+        <div class="card-shell tracks-frame reveal">
+          <div class="track-pane"><div>
+            <h3 class="track-h3">Реклама уже есть?</h3>
+            <p class="track-p">Добавляем систему к тому, что работает. Менять агентство или <span class="en">CRM</span> не нужно.</p>
+            <ul class="icon-list"><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Ответы в <span class="en">WhatsApp</span> в любое время</span></li><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Автоматическая запись и напоминания</span></li><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Видно, какое объявление привело каждую сделку</span></li></ul>
+          </div></div>
+          <div class="track-pane track-pane--featured"><div>
+            <h3 class="track-h3">Хотите, чтобы мы вели всё?</h3>
+            <p class="track-p">Вся система вместе с ведением рекламы в <span class="en">Meta</span> и <span class="en">Google</span>.</p>
+            <ul class="icon-list"><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Всё из первого варианта</span></li><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Объявления, аудитории и ежедневное ведение кампаний</span></li><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Бюджет идёт на объявления, которые приносят сделки</span></li></ul>
+          </div></div>
+        </div>
+        <p class="offer-note reveal">Пилот платный, без годового договора. Цена зависит от числа обращений и объёма работы, вы узнаете её в первом разговоре, до начала работы. Подходит прежде всего бизнесу с рекламным бюджетом от <span class="num">₪8,000</span> в месяц.</p>
+        <div class="mid-cta mid-cta--offer reveal"><button type="button" class="btn btn-primary" id="offerBtn"><span>Получить расчёт цены</span></button></div>
+      </div>
+    </section>
+
+    <section class="has-sketch sec sec--alt" id="ai-audit">
+      <div class="sketch" aria-hidden="true">
+        <canvas class="sketch-net sketch-net--left" data-seed="7919"></canvas>
+        <canvas class="sketch-net sketch-net--right" data-seed="15838"></canvas>
+      </div>
+      <div class="container">
+        <div class="sec-header  reveal"><h2 class="h2-title">Где вы <span class="h2-muted">теряете обращения?</span></h2><p class="h2-sub">Четыре коротких вопроса. В конце вы получите объяснение и три шага, контакты оставлять не нужно.</p></div>
+
+        <div class="card-shell diag-workbench reveal">
+          <div class="diag-terminal">
+            <div class="diag-head">
+              <div class="diag-head-left">
+                <span class="ic-tile ic-brand" aria-hidden="true"><svg class="ic"><use href="#i-radar"></use></svg></span>
+                <div>
+                  <div class="diag-title">Быстрая проверка</div>
+                  <div class="diag-step-lbl" id="aiStepLabel">01 / 04 • выберите ответ ниже</div>
+                </div>
+              </div>
+              <button type="button" id="aiResetBtn" class="btn btn-secondary btn-sm">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                <span>Начать заново</span>
+              </button>
+            </div>
+
+            <div class="diag-progress-track">
+              <div class="diag-progress-bar" id="aiProgressBar"></div>
+            </div>
+
+            <div class="diag-feed" id="aiChatFeed">
+              <div class="ai-bubble bot">Здравствуйте! Чем занимается ваш бизнес?</div>
+            </div>
+
+            <div class="diag-options-zone">
+              <div class="diag-options-label" id="aiOptionsLabel">Выберите подходящий ответ, чтобы начать</div>
+              <div class="ai-options-grid" id="aiOptionsGrid"></div>
+            </div>
+          </div>
+
+          <div class="diag-report" id="aiReportCard">
+            <div id="aiReportContent">
+              <div class="diag-report-head">
+                <span class="live-pill">
+                  <span class="status-dot status-dot--live" aria-hidden="true"></span>
+                  <span>Ваш итог</span>
+                </span>
+                
+              </div>
+
+              <div class="diag-params-grid">
+                <div class="diag-param">
+                  <div class="diag-param-k">01 • Сфера</div>
+                  <div class="diag-param-v" id="aiParamVertical">Ждём ответа…</div>
+                </div>
+                <div class="diag-param">
+                  <div class="diag-param-k">02 • Обращения</div>
+                  <div class="diag-param-v" id="aiParamLeads">Ждём ответа…</div>
+                </div>
+                <div class="diag-param">
+                  <div class="diag-param-k">03 • Что мешает</div>
+                  <div class="diag-param-v" id="aiParamLeak">Ждём ответа…</div>
+                </div>
+                <div class="diag-param">
+                  <div class="diag-param-k">04 • Скорость ответа</div>
+                  <div class="diag-param-v" id="aiParamSpeed">Ждём ответа…</div>
+                </div>
+              </div>
+
+              <h3 class="diag-report-title">В конце вы получите</h3><ul class="icon-list"><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Что сильнее всего тормозит продажи</span></li><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Три шага, чтобы это исправить</span></li><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Возможность обсудить итог со Львом</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="has-sketch sec band-dark" id="calculator">
+      <div class="sketch" aria-hidden="true">
+        <canvas class="sketch-net sketch-net--left" data-seed="23757"></canvas>
+        <canvas class="sketch-net sketch-net--right" data-seed="31676"></canvas>
+      </div>
+      <div class="container">
+        <div class="sec-header  reveal"><h2 class="h2-title">Сколько вам стоит <span class="h2-muted">каждая сделка?</span></h2><p class="h2-sub">Введите четыре числа вашего бизнеса. Расчёт строится только на них.</p></div>
+        <div class="card-shell roi-instrument reveal">
+          <div class="roi-inputs-pane"><div>
+            <div class="sl-group"><div class="sl-head"><label for="budgetRange" class="sl-label">Рекламный бюджет в месяц</label><span class="sl-val num" id="budgetVal">₪10,000</span></div><input type="range" class="pm-range" id="budgetRange" min="2000" max="100000" step="1000" value="10000"></div>
+            <div class="sl-group"><div class="sl-head"><label for="leadsRange" class="sl-label">Обращений в месяц</label><span class="sl-val num" id="leadsVal">200</span></div><input type="range" class="pm-range" id="leadsRange" min="20" max="2000" step="10" value="200"></div>
+            <div class="sl-group"><div class="sl-head"><label for="dealsRange" class="sl-label">Закрытых сделок в месяц</label><span class="sl-val num" id="dealsVal">8</span></div><input type="range" class="pm-range" id="dealsRange" min="1" max="100" step="1" value="8"></div>
+            <div class="sl-group"><div class="sl-head"><label for="dealRange" class="sl-label">Средняя сумма сделки</label><span class="sl-val num" id="dealVal">₪10,000</span></div><input type="range" class="pm-range" id="dealRange" min="500" max="100000" step="500" value="10000"></div>
+          </div></div>
+          <div class="roi-output-pane">
+            <div>
+              <div class="roi-output-head"><strong>Как сейчас</strong></div>
+              <div class="roi-stat-row"><span class="roi-stat-lbl">Цена обращения</span><span class="roi-stat-val "><span class="num" id="cLead">₪50</span></span></div>
+              <div class="roi-stat-row"><span class="roi-stat-lbl">Цена сделки</span><span class="roi-stat-val "><span class="num" id="cDeal">₪1,250</span></span></div>
+              <div class="roi-stat-row"><span class="roi-stat-lbl">Сделок из 100 обращений</span><span class="roi-stat-val "><span class="num" id="cRate">4</span></span></div>
+            </div>
+            <div class="roi-hero-chamber">
+              <div>
+                <div class="roi-hero-lbl">Если закрывать на одну сделку больше из каждых <span class="num">100</span> обращений</div>
+                <div class="roi-hero-num"><span class="roi-hero-plus" aria-hidden="true">+</span><span class="num" id="revRecovered">₪20,000</span></div>
+                <p class="roi-explain">Дополнительные продажи в месяц при том же бюджете. Ещё сделок: <span class="num" id="cExtra">2</span>. Цена сделки снизится до <span class="num" id="cNew">₪1,000</span>.</p>
+                <p class="roi-hero-note">Пример расчёта по вашим числам. Это не обещание результата.</p>
+              </div>
+              <button type="button" id="calcWaBtn" class="btn btn-primary btn-full" data-ab-variant="audit_calc"><span id="calcWaText">Живое демо бесплатно</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ================= 06. EDITORIAL DIFF TABLE (RED OCEAN VS PROFITMEDIA) ================= -->
+
+    <!-- ================= 07. INTERACTIVE CLOSED-LOOP ROI (DAYLIGHT NAVY LIVE SIMULATOR) ================= -->
+
+    <!-- ================= 08. 4 SYSTEM COMPONENTS (INTERACTIVE CLICKABLE BENTO) ================= -->
+
+    <!-- ================= 09. ROI CALCULATOR 2.0 ================= -->
+
+    <!-- ================= 10. 5-STEP ROADMAP (SCROLL PROGRESS RAIL) + 2 TRACKS + DELIVERABLES ================= -->
+
+    <!-- ================= 11. VERTICALS SHOWCASE (SINGLE FLAGSHIP WHATSAPP AI SIMULATOR) ================= -->
+
+    <!-- ================= 12. FOUNDER BIO (FULL NATURAL COLOR) ================= -->
+    <section class="sec" id="founder">
+      <div class="container">
+        <div class="card-shell founder-card reveal">
+          <div class="founder-portrait-wrap">
+            <div class="founder-portrait-frame">
+              <img src="/assets/img/lev-usinovsky.webp" alt="Лев Осиновский, основатель Profit Media" class="founder-photo" loading="lazy">
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-award"></use></svg>
+              <span>Работаете напрямую с основателем</span>
+            </div>
+            <h2 class="h2-title">Лев Осиновский, <span class="h2-muted">основатель <span class="en">ProfitMedia</span></span></h2>
+            <p class="founder-bio">Больше <span class="num">18</span> лет в цифровой рекламе и системах продаж в Израиле. Вёл кампании для ведущих брендов страны, среди них <strong>Осем, Сано, Партнер, Маккаби, банк Апоалим и Селком</strong>. Сочетает маркетинг с технической подготовкой и программированием (<span class="en">John Bryce</span>). Вас не передадут младшему менеджеру.</p>
+
+            <a href="https://profitmedia.co.il/ru/about" class="editorial-link">
+              <span>Подробнее о нас</span>
+              <span class="arrow-rtl" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-arrow-left"></use></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 14. FAQ (ASYMMETRIC 4/8 STICKY ACCORDION) ================= -->
+    <section class="sec sec--alt" id="faq">
+      <div class="container">
+        <div class="faq-split">
+          <div class="faq-sticky reveal">
+            <h2 class="h2-title">Частые вопросы</h2>
+            <div class="faq-sticky-cta">
+              <a href="#contact" class="editorial-link">
+                <span>Есть ещё вопрос? Спросите Льва напрямую</span>
+                <span class="arrow-rtl" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-arrow-left"></use></svg></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="faq-list reveal">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true"><span>У нас уже есть CRM. Её придётся менять?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">Нет. Система добавляется к тому, что есть: отвечает на обращения, назначает встречи и передаёт вашей команде уже заинтересованных клиентов.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false"><span>WhatsApp отвечает как робот?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">Нет. Он ведёт обычный разговор, отвечает на вопросы, отправляет каталог и назначает встречу. Ваш сотрудник может войти в разговор в любой момент.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false"><span>Сколько времени занимает запуск?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">Настройка занимает от 7 до 14 рабочих дней. После неё начинается пилот на 30 дней.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false"><span>Как мы поймём, что это работает?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">В конце пилота вместе смотрим на цифры: как быстро отвечали на обращения, сколько встреч назначено, сколько сделок закрыто и сколько стоила каждая. Годового договора нет.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false"><span>Мы уже работали с агентством без результата. Чем это отличается?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">Каждая сделка связана с объявлением, которое её привело, поэтому видно, на что ушли деньги и что вернулось. Работаете напрямую со Львом, без годового договора.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false"><span>У нас сделка закрывается через несколько месяцев. Что видно за 30 дней?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">Как быстро отвечают на обращения, сколько встреч назначено и сколько стоила каждая. Сделки продолжают записываться в систему и потом, с привязкой к объявлению.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false"><span>Сколько это стоит?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">Пилот платный. Цена зависит от числа обращений и объёма работы: только система или вместе с ведением рекламы. Вы узнаете её в первом разговоре, до начала работы. Рекламный бюджет вы платите напрямую Meta и Google со своего аккаунта.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false"><span>Что будет, если мы решим остановиться?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">Рекламные аккаунты и данные остаются у вас. Годового договора нет.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false"><span>Вы гарантируете продажи?</span><span class="faq-plus" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus"></use></svg></span></button>
+              <div class="faq-panel"><div class="faq-panel-inner"><div class="faq-body">Нет. Мы обязуемся вести прозрачный учёт: вы увидите, сколько стоила каждая сделка и с какого объявления она пришла.</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 15. BLOG (3 EDITORIAL CARDS + THEME-AWARE BRAND VECTOR DASHBOARDS) ================= -->
+
+    <!-- ================= 16. FINAL CAPTURE BLOCK & FORM ================= -->
+    <section class="has-sketch sec sec--alt band-dark" id="contact">
+      <div class="sketch" aria-hidden="true">
+        <canvas class="sketch-net sketch-net--left" data-seed="55433"></canvas>
+        <canvas class="sketch-net sketch-net--right" data-seed="63352"></canvas>
+      </div>
+      <div class="container">
+        <div class="capture-top reveal">
+          <img src="/assets/img/logo-dark.svg" alt="Profit Media" class="capture-logo logo-for-light">
+          <img src="/assets/img/logo-white.svg" alt="Profit Media" class="capture-logo logo-for-dark">
+          <h2 class="h2-title">Давайте посчитаем, сколько вам стоит сделка, <span class="h2-muted" style="display:block;">и что можно улучшить.</span></h2>
+          <p class="h2-sub">Оставьте контакты или напишите Льву в <span class="en">WhatsApp</span>.</p>
+        </div>
+
+        <div class="card-shell capture-frame reveal">
+          <div class="pilot-pane">
+            <div>
+              <h3 class="pilot-h3">Что будет в разговоре</h3>
+              <ul class="icon-list"><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Посчитаем, сколько вам сегодня стоит сделка</span></li><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Покажем систему в работе</span></li><li><span class="li-ic li-ic--profit" aria-hidden="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Назовём цену и план пилота</span></li></ul>
+            </div>
+
+            <div class="channels-grid">
+              <a href="https://wa.me/972525938688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9B%D0%B5%D0%B2%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20ProfitMedia%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BC%D0%BE%20AI-CRM." target="_blank" rel="noopener" class="channel-btn channel-btn--wa">
+                <span>Написать в <span class="en">WhatsApp</span></span>
+              </a>
+              <a href="tel:0525938688" class="channel-btn">
+                <span><span class="num">052-593-8688</span></span>
+              </a>
+              <a href="mailto:info@profitmedia.co.il" class="channel-btn">
+                <span class="en mono" style="font-size:0.9375rem;">info@profitmedia.co.il</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="form-pane">
+            <div class="eyebrow">
+              <span>Ответим за <span class="num">1–2</span> часа</span>
+            </div>
+            <h3 id="v9BottomFormTitle" class="form-h3">Получить живое демо бесплатно</h3>
+            <p class="form-sub">Лев перезвонит вам лично в рабочее время, без обязательств</p>
+
+            <form id="v6ContactForm" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="v6-name">Имя и фамилия</label>
+                <input class="form-input" id="v6-name" name="name" type="text" placeholder="Как вас зовут" required autocomplete="name">
+                <div class="form-err" id="v6-name-err">Укажите имя</div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="v6-phone">Мобильный телефон</label>
+                <input class="form-input" id="v6-phone" name="phone" type="tel" placeholder="050-000-0000" required autocomplete="tel">
+                <div class="form-err" id="v6-phone-err">Проверьте номер телефона</div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="v6-vertical">Сфера бизнеса</label>
+                <input class="form-input" id="v6-vertical" name="vertical" type="text" placeholder="Например: стоматология" required>
+                <div class="form-err" id="v6-vertical-err">Укажите сферу бизнеса</div>
+              </div>
+
+              <label class="privacy-row">
+                <input type="checkbox" id="v6-privacy" required>
+                <span>Я принимаю <a href="https://profitmedia.co.il/ru/prat" target="_blank" rel="noopener">политику конфиденциальности</a> и согласен(на) на хранение данных для обработки заявки (обязательно).</span>
+              </label>
+              <div class="form-err" id="v6-privacy-err" style="margin-block-start:-12px; margin-block-end:14px;">Нужно принять политику конфиденциальности</div>
+
+              <button type="submit" id="v6SubmitBtn" class="btn btn-primary btn-full">
+                <span>Получить живое демо бесплатно</span>
+              </button>
+
+              <div class="form-status" id="v6FormStatus" role="alert"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SIGNATURE DARK FOOTER ================= -->
+  <footer class="site-footer band-dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <img src="/assets/img/logo-white.svg" alt="Profit Media">
+          </a>
+          <p class="footer-brand-p">Системы <span class="en">AI-CRM</span>, ответы в <span class="en">WhatsApp</span> и реклама в <span class="en">Meta</span> и <span class="en">Google</span>, которая приносит сделки.</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Разделы</div>
+          <ul class="footer-links">
+            <li><a href="#deal-opt">Результаты</a></li>
+            <li><a href="#how">Как это работает</a></li>
+            <li><a href="#ai-audit">Быстрая проверка</a></li>
+            <li><a href="#calculator">Калькулятор</a></li>
+            <li><a href="#faq">Частые вопросы</a></li>
+            
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Информация и язык</div>
+          <ul class="footer-links">
+            <li><a href="https://profitmedia.co.il/ru/about">О нас</a></li>
+            <li><a href="https://profitmedia.co.il/ru/blog">Блог</a></li>
+            <li><a href="/">עברית</a></li>
+            <li><a href="https://profitmedia.co.il/ru/hatzara">Доступность</a></li>
+            <li><a href="https://profitmedia.co.il/ru/prat">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Связаться напрямую</div>
+          <ul class="footer-links">
+            <li><a href="tel:0525938688"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"></use></svg><span class="num">052-593-8688</span></a></li>
+            <li><a href="mailto:info@profitmedia.co.il"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-mail"></use></svg><span class="en mono" style="font-size:0.9375rem;">info@profitmedia.co.il</span></a></li>
+            <li><a href="https://wa.me/972525938688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9B%D0%B5%D0%B2%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20ProfitMedia%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BC%D0%BE%20AI-CRM." target="_blank" rel="noopener"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-message"></use></svg><span>Написать Льву в <span class="en">WhatsApp</span></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span class="en">ProfitMedia</span>. <span class="en">AI-CRM</span>, автоматизация и реклама, нацеленная на сделки</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MOBILE STICKY ACTION BAR ================= -->
+  <div class="mobile-sticky-cta" aria-label="Быстрые действия">
+    <a href="https://wa.me/972525938688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9B%D0%B5%D0%B2%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20ProfitMedia%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BC%D0%BE%20AI-CRM." target="_blank" rel="noopener" class="mobile-sticky-wa">Написать в <span class="en">WhatsApp</span></a>
+    <a href="#ai-audit" class="mobile-sticky-diag">Быстрая проверка</a>
+  </div>
+
+  <!-- ================= V9 LEAD CAPTURE MODAL ================= -->
+  <div id="v9LeadModal" class="v9-modal" role="dialog" aria-modal="true" aria-labelledby="v9ModalTitle" hidden>
+    <div class="v9-modal-backdrop" data-close-v9-modal></div>
+    <div class="v9-modal-card">
+      <div class="v9-modal-scroll">
+        <button type="button" class="v9-modal-close" id="v9ModalClose" aria-label="Закрыть окно">
+          <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+
+        <div class="eyebrow" style="margin-block-end:12px;">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <span>Ответим за <span class="num">1–2</span> часа</span>
+        </div>
+        <h3 id="v9ModalTitle" class="form-h3">Получить живое демо бесплатно</h3>
+        <p class="form-sub">Лев перезвонит вам лично в рабочее время, без обязательств</p>
+
+        <form id="v9ModalForm" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="v9m-name">Имя и фамилия</label>
+            <input class="form-input" id="v9m-name" name="name" type="text" placeholder="Как вас зовут" required autocomplete="name">
+            <div class="form-err" id="v9m-name-err">Укажите имя</div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="v9m-phone">Мобильный телефон</label>
+            <input class="form-input" id="v9m-phone" name="phone" type="tel" placeholder="050-000-0000" required autocomplete="tel">
+            <div class="form-err" id="v9m-phone-err">Проверьте номер телефона</div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="v9m-vertical">Сфера бизнеса</label>
+            <input class="form-input" id="v9m-vertical" name="vertical" type="text" placeholder="Например: стоматология" required>
+            <div class="form-err" id="v9m-vertical-err">Укажите сферу бизнеса</div>
+          </div>
+
+          <label class="privacy-row">
+            <input type="checkbox" id="v9m-privacy" required>
+            <span>Я принимаю <a href="https://profitmedia.co.il/ru/prat" target="_blank" rel="noopener">политику конфиденциальности</a> и согласен(на) на хранение данных для обработки заявки (обязательно).</span>
+          </label>
+          <div class="form-err" id="v9m-privacy-err" style="margin-block-start:-12px; margin-block-end:14px;">Нужно принять политику конфиденциальности</div>
+
+          <button type="submit" id="v9mSubmitBtn" class="btn btn-primary btn-full">
+            <span>Получить живое демо бесплатно</span>
+            <span class="arrow-rtl" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-arrow-left"></use></svg></span>
+          </button>
+
+          <div class="form-status" id="v9mFormStatus" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Motion & FinTech Engine -->
+  <script src="/assets/redesign.js?v=20261219"></script>
+
+  <!-- Israeli Accessibility Widget (Local SI 5568 Compliance, Brand Cobalt Edge Dock) -->
+  <script>
+    (function () {
+      var loaded = false;
+      function loadA11y() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.src = '/assets/js/a11y-widget.js?v=20261219';
+        s.defer = true;
+        document.body.appendChild(s);
+      }
+      if (document.readyState === 'complete') {
+        window.setTimeout(loadA11y, 600);
+      } else {
+        window.addEventListener('load', function () { window.setTimeout(loadA11y, 600); }, { once: true });
+      }
+      var STYLE_ID = 'pm-a11y-edge-fab';
+      function syncA11yTheme(shadow) {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var panel = shadow.querySelector('.pm-panel');
+        var fab = shadow.querySelector('.pm-fab');
+        if (panel) panel.classList.toggle('pm-dark-theme', isDark);
+        if (fab) fab.classList.toggle('pm-dark-fab', isDark);
+      }
+      function styleA11y() {
+        var root = document.getElementById('pm-a11y-widget-root');
+        if (!root || !root.shadowRoot) return;
+        var shadow = root.shadowRoot;
+        if (!shadow.getElementById(STYLE_ID)) {
+          var st = document.createElement('style');
+          st.id = STYLE_ID;
+          st.textContent =
+            ':host{font-family:"Assistant",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;}' +
+            '.pm-fab{top:68%!important;bottom:auto!important;left:0!important;right:auto!important;' +
+            'transform:translateY(-50%)!important;margin:0!important;width:38px!important;height:38px!important;' +
+            'border-radius:0 10px 10px 0!important;background:#1E293B!important;border:none!important;' +
+            'box-shadow:0 4px 14px rgba(15,23,42,0.20)!important;transition:background-color 180ms ease!important;}' +
+            '.pm-fab:focus{background:#1E293B!important;transform:translateY(-50%)!important;box-shadow:0 4px 14px rgba(15,23,42,0.20)!important;outline:none!important;}' +
+            '.pm-fab:hover{background:#2563EB!important;transform:translateY(-50%)!important;box-shadow:0 6px 18px rgba(37,99,235,0.32)!important;}' +
+            '.pm-fab:focus-visible{outline:2px solid #2563EB!important;outline-offset:2px!important;}' +
+            '.pm-fab-icon svg{width:19px!important;height:19px!important;fill:#FFFFFF!important;}' +
+            '@media(max-width:768px){.pm-fab{top:auto!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;transform:none!important;width:32px!important;height:34px!important;opacity:0.88!important;}.pm-fab:hover,.pm-fab:focus{transform:none!important;opacity:1!important;}.pm-fab-icon svg{width:16px!important;height:16px!important;}}' +
+            '.pm-panel{top:0!important;bottom:0!important;left:0!important;right:auto!important;margin:0!important;' +
+            'display:flex!important;transform:translate3d(-105%,0,0)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;' +
+            'transition:transform 340ms cubic-bezier(0.22,1,0.36,1),opacity 240ms ease,visibility 340ms!important;will-change:transform,opacity!important;' +
+            'height:100dvh!important;max-height:100dvh!important;width:min(368px,100vw)!important;border-radius:0!important;' +
+            'background:#FFFFFF!important;color:#0F172A!important;box-shadow:8px 0 40px rgba(15,23,42,0.16)!important;border:none!important;' +
+            'font-family:"Assistant",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;}' +
+            '.pm-panel.open{display:flex!important;transform:translate3d(0,0,0)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}' +
+            '.pm-head{background:#F8FAFC!important;color:#0F172A!important;border-bottom:1px solid rgba(15,23,42,0.08)!important;padding:18px 20px!important;}' +
+            '.pm-head h2{color:#0F172A!important;font-size:18px!important;font-weight:700!important;}' +
+            '.pm-head .pm-kb{color:#64748B!important;opacity:1!important;font-size:11.5px!important;margin-top:4px!important;}' +
+            '.pm-close,.pm-lang-btn{background:#EEF2F7!important;color:#334155!important;border:none!important;border-radius:9px!important;transition:background-color 160ms ease,color 160ms ease!important;}' +
+            '.pm-close:hover,.pm-lang-btn:hover{background:#EFF6FF!important;color:#2563EB!important;}' +
+            '.pm-body{padding:14px 16px!important;scrollbar-width:thin!important;scrollbar-color:rgba(100,116,139,0.28) transparent!important;}' +
+            '.pm-body::-webkit-scrollbar{width:7px!important;background:transparent!important;}' +
+            '.pm-body::-webkit-scrollbar-track{background:transparent!important;}' +
+            '.pm-body::-webkit-scrollbar-thumb{background:rgba(100,116,139,0.28)!important;border-radius:99px!important;}' +
+            '.pm-cat,.pm-sec-title{color:#64748B!important;font-weight:700!important;font-size:12px!important;}' +
+            '.pm-tile{border:none!important;background:#F1F5F9!important;color:#0F172A!important;border-radius:12px!important;box-shadow:none!important;transition:background-color 160ms ease,color 160ms ease!important;}' +
+            '.pm-tile:hover{background:#EFF6FF!important;color:#2563EB!important;box-shadow:none!important;border:none!important;}' +
+            '.pm-tile:focus{outline:none!important;box-shadow:none!important;}' +
+            '.pm-tile.active{background:#2563EB!important;color:#FFFFFF!important;border:none!important;box-shadow:none!important;}' +
+            '.pm-tile .pm-badge{background:#059669!important;color:#FFFFFF!important;border-radius:99px!important;}' +
+            '.pm-footer,.pm-brand{background:#F8FAFC!important;color:#64748B!important;border-top:1px solid rgba(15,23,42,0.08)!important;}' +
+            '.pm-footer a,.pm-brand a{color:#2563EB!important;}' +
+            '.pm-fab.pm-dark-fab{background:#152544!important;box-shadow:inset 0 1px 0 rgba(191,219,254,0.14),0 4px 16px rgba(2,6,18,0.55)!important;}' +
+            '.pm-fab.pm-dark-fab:focus{background:#152544!important;box-shadow:inset 0 1px 0 rgba(191,219,254,0.14),0 4px 16px rgba(2,6,18,0.55)!important;}' +
+            '.pm-fab.pm-dark-fab:hover{background:#2563EB!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 6px 18px rgba(37,99,235,0.42)!important;}' +
+            '.pm-panel.pm-dark-theme{background:#0F1D38!important;color:#F8FAFC!important;box-shadow:8px 0 48px rgba(2,6,18,0.72)!important;}' +
+            '.pm-panel.pm-dark-theme .pm-head{background:#0B152A!important;color:#F8FAFC!important;border-bottom:1px solid rgba(147,197,253,0.12)!important;}' +
+            '.pm-panel.pm-dark-theme .pm-head h2{color:#F8FAFC!important;}' +
+            '.pm-panel.pm-dark-theme .pm-head .pm-kb,.pm-panel.pm-dark-theme .pm-sec-title,.pm-panel.pm-dark-theme .pm-lang-title{color:#879EC0!important;}' +
+            '.pm-panel.pm-dark-theme .pm-close,.pm-panel.pm-dark-theme .pm-lang-btn{background:#1A2F56!important;color:#CBDDF5!important;}' +
+            '.pm-panel.pm-dark-theme .pm-close:hover,.pm-panel.pm-dark-theme .pm-lang-btn:hover{background:rgba(59,130,246,0.22)!important;color:#93C5FD!important;}' +
+            '.pm-panel.pm-dark-theme .pm-body{scrollbar-color:rgba(147,197,253,0.22) transparent!important;}' +
+            '.pm-panel.pm-dark-theme .pm-body::-webkit-scrollbar-thumb{background:rgba(147,197,253,0.22)!important;}' +
+            '.pm-panel.pm-dark-theme .pm-lang-wrap{background:#0B152A!important;border-bottom:1px solid rgba(147,197,253,0.12)!important;}' +
+            '.pm-panel.pm-dark-theme .pm-lang-chip{border:none!important;background:#152544!important;color:#CBDDF5!important;}' +
+            '.pm-panel.pm-dark-theme .pm-lang-chip:hover{background:rgba(59,130,246,0.22)!important;color:#93C5FD!important;}' +
+            '.pm-panel.pm-dark-theme .pm-lang-chip.active{background:#3B82F6!important;color:#FFFFFF!important;}' +
+            '.pm-panel.pm-dark-theme .pm-cat{border:none!important;background:#0B152A!important;color:#B8C9E2!important;}' +
+            '.pm-panel.pm-dark-theme .pm-cat-h{background:#132342!important;color:#E2EEFF!important;}' +
+            '.pm-panel.pm-dark-theme .pm-cat-h:hover{background:#1A2F56!important;color:#FFFFFF!important;}' +
+            '.pm-panel.pm-dark-theme .pm-cat-h[aria-expanded=true]{background:rgba(59,130,246,0.18)!important;color:#93C5FD!important;}' +
+            '.pm-panel.pm-dark-theme .pm-tile{border:none!important;background:#132342!important;color:#E2EEFF!important;}' +
+            '.pm-panel.pm-dark-theme .pm-tile:hover{background:rgba(59,130,246,0.22)!important;color:#93C5FD!important;}' +
+            '.pm-panel.pm-dark-theme .pm-tile.active{background:#3B82F6!important;color:#FFFFFF!important;}' +
+            '.pm-panel.pm-dark-theme .pm-stepper{background:#0F1D38!important;border-top:1px solid rgba(147,197,253,0.12)!important;}' +
+            '.pm-panel.pm-dark-theme .pm-stepper button{border:none!important;background:#1A2F56!important;color:#93C5FD!important;}' +
+            '.pm-panel.pm-dark-theme .pm-stepper button:hover{background:rgba(59,130,246,0.24)!important;color:#FFFFFF!important;}' +
+            '.pm-panel.pm-dark-theme .pm-stepper span{color:#CBDDF5!important;}' +
+            '.pm-panel.pm-dark-theme .pm-headings button{background:#132342!important;color:#E2EEFF!important;}' +
+            '.pm-panel.pm-dark-theme .pm-headings button:hover{background:rgba(59,130,246,0.22)!important;color:#93C5FD!important;}' +
+            '.pm-panel.pm-dark-theme .pm-reset{background:#152544!important;color:#E2EEFF!important;}' +
+            '.pm-panel.pm-dark-theme .pm-reset:hover{background:rgba(59,130,246,0.22)!important;color:#93C5FD!important;}' +
+            '.pm-panel.pm-dark-theme .pm-foot,.pm-panel.pm-dark-theme .pm-footer,.pm-panel.pm-dark-theme .pm-brand{background:#0B152A!important;color:#879EC0!important;border-top:1px solid rgba(147,197,253,0.12)!important;}' +
+            '.pm-panel.pm-dark-theme .pm-foot a,.pm-panel.pm-dark-theme .pm-footer a,.pm-panel.pm-dark-theme .pm-brand a{color:#60A5FA!important;}';
+          shadow.appendChild(st);
+          syncA11yTheme(shadow);
+          var ARROW_LEFT_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>';
+          function syncCloseIcon() {
+            var closeBtnEl = shadow.querySelector('.pm-close');
+            if (closeBtnEl && !closeBtnEl.querySelector('svg')) {
+              closeBtnEl.innerHTML = ARROW_LEFT_SVG;
+            }
+          }
+          syncCloseIcon();
+          // Blur FAB on panel close so it never remains stuck focused/blue
+          var panelEl = shadow.querySelector('.pm-panel');
+          var fabEl = shadow.querySelector('.pm-fab');
+          if (panelEl && fabEl && typeof MutationObserver !== 'undefined') {
+            new MutationObserver(function () {
+              if (!panelEl.classList.contains('open')) {
+                try { fabEl.blur(); } catch (_) {}
+              }
+            }).observe(panelEl, { attributes: true, attributeFilter: ['class'] });
+            new MutationObserver(function () {
+              syncCloseIcon();
+            }).observe(panelEl, { childList: true, subtree: true });
+            new MutationObserver(function () {
+              syncA11yTheme(shadow);
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          }
+        }
+      }
+      var ticks = 0;
+      var t = window.setInterval(function () {
+        styleA11y();
+        if (++ticks > 60) window.clearInterval(t);
+      }, 250);
+    })();
+  </script>
+</body>
+</html>
