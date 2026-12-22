@@ -12,6 +12,7 @@
 
 - Static files in `public/lp/*/index.html`, noindex, each with its own quiz. They use `/assets/redesign.css` and `/assets/v2.css`, so changes there affect them too.
 - They are generated: edit the sources in `profit media/2026 12 Meta Ads/landing/src/`, run `python3 build.py`, copy `publish/*` here.
+- A WhatsApp or phone tap on these pages does not send a Meta `Lead` (removed in `build.py`); only the thank-you page does.
 
 ## Earlier notes
 

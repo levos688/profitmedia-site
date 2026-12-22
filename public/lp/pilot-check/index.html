@@ -60,7 +60,6 @@
       document.addEventListener('click', function (ev) {
         var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]') : null;
         if (!link) return;
-        if (window.fbq) fbq('track', 'Lead');
         if (window.gtag && gadsLabel) window.gtag('event', 'conversion', { send_to: gadsLabel });
       });
     })('176544999928090', 'AW-706095450/ILkZCISTo9sCENrS2NAC');
