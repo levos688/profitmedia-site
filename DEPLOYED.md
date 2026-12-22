@@ -8,6 +8,11 @@
 - Previous home page: git commit `c67d6e7`.
 - Deploy from a clean checkout: untracked drafts in `src/pages/v2..v10` would otherwise be published.
 
+## 2026-12-22: ad landing pages `/lp/deal-check/`, `/lp/leads-check/`, `/lp/pilot-check/`
+
+- Static files in `public/lp/*/index.html`, noindex, each with its own quiz. They use `/assets/redesign.css` and `/assets/v2.css`, so changes there affect them too.
+- They are generated: edit the sources in `profit media/2026 12 Meta Ads/landing/src/`, run `python3 build.py`, copy `publish/*` here.
+
 ## Earlier notes
 
 **Do not deploy an older local tree or `profitmedia-site-ru` over this.** Always:
