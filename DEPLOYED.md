@@ -68,3 +68,7 @@ The contact WhatsApp button on home, ru and ai-crm_4 invites to try the bot; ai-
 ## 2026-12-23 no pilot
 
 Pilot wording removed from home, ru and ai-crm_4; setup time there is 3-7 working days.
+
+## 2026-12-23 budget line
+
+Home and ru now say the service suits budgets from 3,000 a month (was 8,000).
