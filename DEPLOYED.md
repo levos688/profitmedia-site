@@ -60,3 +60,7 @@ Popups and A/B tests on the four numbered landings (/api/land-ab, /api/land-ab-s
 ## 2026-12-23 WhatsApp wording
 
 The contact block and related phrases say the WhatsApp is answered by the automatic assistant.
+
+## 2026-12-23 bot button everywhere
+
+The contact WhatsApp button on home, ru and ai-crm_4 invites to try the bot; ai-crm_4 now tags chats with the source code.
