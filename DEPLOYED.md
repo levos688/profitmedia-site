@@ -14,6 +14,10 @@
 - They are generated: edit the sources in `profit media/2026 12 Meta Ads/landing/src/`, run `python3 build.py`, copy `publish/*` here.
 - A WhatsApp or phone tap on these pages does not send a Meta `Lead` (removed in `build.py`); only the thank-you page does.
 
+## 2026-12-23: phone and WhatsApp moved to the bot number 055-254-6445
+
+- Home (he, ru), `/ai-crm_4/` and the three `/lp/` pages: tel and wa.me links point to the WhatsApp bot number, with a 24/7 instant-reply label on WhatsApp buttons.
+
 ## Earlier notes
 
 **Do not deploy an older local tree or `profitmedia-site-ru` over this.** Always:

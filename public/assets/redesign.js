@@ -1558,7 +1558,7 @@
       `היי לב, עשיתי את הבדיקה באתר:\n• תחום: ${v.label}\n• פניות בחודש: ${l.label}\n• מה מפריע: ${lk.label}\n• זמן מענה בערב: ${sp.label}\nאשמח להדגמה.`,
       `Здравствуйте, Лев! Прошёл проверку на сайте:\n• Сфера: ${v.label}\n• Обращений: ${l.label}\n• Что мешает: ${lk.label}\n• Ответ вечером: ${sp.label}\nХочу посмотреть демо.`
     );
-    const waReportLink = `https://wa.me/972525938688?text=${encodeURIComponent(waSummary)}`;
+    const waReportLink = `https://wa.me/972552546445?text=${encodeURIComponent(waSummary)}`;
 
     if (aiReportCard) aiReportCard.classList.add('ready');
     if (aiReportContent) {
