@@ -48,3 +48,7 @@ If production looks old, check live HTML for `<meta name="pm-release" content="2
 ## 2026-12-23 phone number, budgets, pilot
 
 Visible phone number removed from all pages (WhatsApp stays); budget ranges are up to 3,000 / 3-5 / 5-10 / above 10,000; no pilot text on landings 1 and 2.
+
+## 2026-12-23 WhatsApp source code
+
+WhatsApp buttons add a short code to the first message and send it to crm.profitmedia.co.il/api/public/wa-click, so the CRM knows the page and ad.

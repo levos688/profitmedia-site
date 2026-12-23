@@ -659,6 +659,19 @@ function result(){
 step(false);
 })();
 
+/* WhatsApp source: a short code in the first message ties the chat to this page and ad. */
+(function(){
+  var pages={'deal-check':1,'leads-check':2,'pilot-check':3,'4-every-deal':4},m=location.pathname.match(/^\/lp\/([a-z0-9-]+)/),code='',sent=false;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me/972552546445"]');
+    if(!a)return;
+    if(!code)code=((m&&pages[m[1]])||0)+'-'+(Math.random().toString(36).slice(2,6)+'0000').slice(0,4).toUpperCase();
+    var u=new URL(a.href),text=(u.searchParams.get('text')||'היי, אשמח לפרטים').replace(/ \(קוד: [^)]*\)$/,'');
+    a.href='https://wa.me/972552546445?text='+encodeURIComponent(text+' (קוד: '+code+')');
+    if(!sent&&navigator.sendBeacon)sent=navigator.sendBeacon('https://crm.profitmedia.co.il/api/public/wa-click',JSON.stringify({code:code,url:location.href}));
+  },true);
+})();
+
 </script>
 <script defer src="/assets/js/a11y-widget.js?v=20261219"></script>
 </body>
