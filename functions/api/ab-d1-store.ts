@@ -4,7 +4,7 @@
  * day-range dashboard queries still aggregate ab_events.
  */
 
-export type AbD1Namespace = 'donhin' | 'home' | 'ads' | 'lp';
+export type AbD1Namespace = 'donhin' | 'home' | 'ads' | 'lp' | 'land';
 
 export type AbD1Channel = 'all' | 'fb_ads' | 'google_ads';
 

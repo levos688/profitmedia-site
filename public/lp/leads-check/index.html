@@ -166,6 +166,15 @@ html[data-theme=light] .band-dark .quiz{--surface:#0F1D38}
 @media(max-width:400px){.q-opts.two{gap:8px}.q-opt{padding:10px 14px;font-size:1.0625rem}}
 @media(prefers-reduced-motion:reduce){.q-in{animation:none}.q-bar i{transition:none}}
 
+/* popups */
+.pm-modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px;background:rgba(6,11,22,.72)}
+.pm-modal .pm-modal-panel{position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:var(--surface);min-height:0}
+.pm-modal-body{padding-block-start:34px}
+.pm-modal-x{position:absolute;inset-block-start:10px;inset-inline-end:10px;width:44px;height:44px;border:none;border-radius:12px;background:var(--bg-alt-2);color:var(--text-1);font-size:1.6rem;line-height:1;cursor:pointer}
+.pm-modal-wa{display:block;text-align:center;margin-block-start:14px;padding:10px;color:var(--text-2);font-size:.98rem}
+.pm-modal-wa b{color:var(--profit)}
+@media(max-width:600px){.pm-modal{place-items:end stretch;padding:0}.pm-modal .pm-modal-panel{width:100%;max-height:92dvh;border-radius:22px 22px 0 0;padding-block-end:76px}}
+
 </style>
 </head>
 <body data-variant="leads_check">
@@ -507,8 +516,8 @@ function mountForm(box,o){
   box.innerHTML='<h3 class="form-h3" tabindex="-1">'+o.title+'</h3><p class="form-sub">'+o.sub+'</p><form novalidate>'
     +field('name','שם מלא','<input class="form-input" id="'+p+'name" type="text" autocomplete="name">','נא להזין שם מלא')
     +field('phone','טלפון נייד','<input class="form-input" id="'+p+'phone" type="tel" autocomplete="tel" placeholder="050-000-0000">','נא להזין מספר טלפון תקין')
-    +(o.vertical?'':field('vertical','תחום העסק','<input class="form-input" id="'+p+'vertical" type="text" placeholder="לדוגמה: אולם תצוגה לרהיטים">','נא להזין את תחום העסק'))
-    +(o.budget?'':field('budget','תקציב פרסום בחודש','<select class="form-input" id="'+p+'budget"><option value="">בחרו</option>'+BUDGETS.map(b=>'<option>'+b+'</option>').join('')+'</select>','נא לבחור תקציב'))
+    +(o.vertical||o.short?'':field('vertical','תחום העסק','<input class="form-input" id="'+p+'vertical" type="text" placeholder="לדוגמה: אולם תצוגה לרהיטים">','נא להזין את תחום העסק'))
+    +(o.budget||o.short?'':field('budget','תקציב פרסום בחודש','<select class="form-input" id="'+p+'budget"><option value="">בחרו</option>'+BUDGETS.map(b=>'<option>'+b+'</option>').join('')+'</select>','נא לבחור תקציב'))
     +'<label class="privacy-row"><input type="checkbox" id="'+p+'privacy"><span>קראתי ואני מאשר/ת את <a href="/prat" target="_blank" rel="noopener">מדיניות הפרטיות</a> ומסכים/ה לשמירת המידע לצורך טיפול בפנייתי (חובה).</span></label><div class="form-err" style="margin-block:-10px 14px">יש לאשר את מדיניות הפרטיות</div>'
     +'<button type="submit" class="btn btn-primary btn-full"><span>'+CTA+'</span></button><div class="form-status" role="alert"></div></form>';
   const form=$('form',box);
@@ -527,13 +536,14 @@ function mountForm(box,o){
     try{
       const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
         name:val('name'),phone:val('phone'),email:'',vertical:o.vertical||val('vertical'),
-        quizAnswer:['תקציב פרסום: '+budget].concat(o.summary||[]).join(' | '),
+        quizAnswer:(budget?['תקציב פרסום: '+budget]:[]).concat(o.summary||[],abNote(o.from)).join(' | ').slice(0,500),
         pageUrl:location.href,landingUrl:location.href,referrer:document.referrer,utm:utm,tracking:tracking,
         source:'lp_'+VARIANT,formType:'lp_'+VARIANT+(o.summary?'_quiz':'_direct'),ctaLabel:CTA,
         locale:'he',language:navigator.language,device:innerWidth<768?'Mob':'Desk'})});
       const data=await res.json();
       if(!res.ok||!data.ok)throw new Error('submit failed');
       try{localStorage.setItem('pm_lead_sent','1')}catch(e){}
+      converted(o.from);
       // The thank-you page sends the Meta Lead and the Google Ads conversion.
       location.href='/thank-you';
     }catch(err){
@@ -542,7 +552,7 @@ function mountForm(box,o){
     }
   });
 }
-const direct=o=>mountForm($('#directForm'),Object.assign({prefix:'d-',title:'תיאום שיחה',sub:'שיחה בחינם, בלי התחייבות'},o));
+const direct=o=>mountForm($('#directForm'),Object.assign({prefix:'d-',from:'bottom',title:'תיאום שיחה',sub:'שיחה בחינם, בלי התחייבות'},o));
 direct();
 
 /* ---------- Quizzes ---------- */
@@ -607,10 +617,12 @@ p4_every_deal:{
   }}
 };
 
-const box=$('#quiz'),quiz=QUIZ[VARIANT],ans={};let i=0,started=false,locked=false;
+/** The quiz at the top of the page (from='quiz') and the same quiz inside a popup. */
+function mountQuiz(box,from,px){
+const main=from==='quiz',quiz=QUIZ[VARIANT],ans={};let i=0,started=false,locked=false;
 function shell(top,pct,body,focus){
   box.innerHTML='<div class="q-top">'+top+'</div><div class="q-bar"><i style="width:'+pct+'%"></i></div><div class="q-body q-in">'+body+'</div>';
-  if(focus){const h=$('.q-title,.form-h3',box);if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  if(focus&&main){const h=$('.q-title,.form-h3',box);if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
     const y=box.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)scrollTo({top:scrollY+y-84,behavior:reduceMotion?'auto':'smooth'});}
 }
 const back=(label)=>'<span>'+label+'</span>'+(i>0?'<button type="button" class="q-back">חזרה</button>':'');
@@ -633,31 +645,174 @@ function step(focus){
     const vals=s.key==='deals'?s.vals.filter(v=>v<=ans.leads):s.vals;
     const start=ans[s.key]!=null?ans[s.key]:s.def;let at=vals.findIndex(v=>v>=start);if(at<0)at=vals.length-1;
     const fmt=v=>(s.money?plain(v):v.toLocaleString('en-US'))+(v===s.vals[s.vals.length-1]?'+':'');
-    shell(top,pct,head+'<div class="q-val">'+fmt(vals[at])+'</div><input type="range" class="pm-range" min="0" max="'+(vals.length-1)+'" step="1" value="'+at+'" aria-label="'+s.q+'"><div class="q-ends"><span class="num">'+fmt(vals[0])+'</span><span class="num">'+fmt(vals[vals.length-1])+'</span></div><div class="q-actions"><button type="button" class="btn btn-primary btn-full" id="qNext"><span>'+(i===n-1?'הציגו את התוצאה':'המשך')+'</span></button>'+(s.skip?'<button type="button" class="btn btn-secondary btn-full" id="qSkip"><span>'+s.skip+'</span></button>':'')+'</div>',focus);
+    shell(top,pct,head+'<div class="q-val">'+fmt(vals[at])+'</div><input type="range" class="pm-range" min="0" max="'+(vals.length-1)+'" step="1" value="'+at+'" aria-label="'+s.q+'"><div class="q-ends"><span class="num">'+fmt(vals[0])+'</span><span class="num">'+fmt(vals[vals.length-1])+'</span></div><div class="q-actions"><button type="button" class="q-next btn btn-primary btn-full"><span>'+(i===n-1?'הציגו את התוצאה':'המשך')+'</span></button>'+(s.skip?'<button type="button" class="q-skip btn btn-secondary btn-full"><span>'+s.skip+'</span></button>':'')+'</div>',focus);
     const rg=$('.pm-range',box),out=$('.q-val',box);
     const paint=()=>{out.textContent=fmt(vals[rg.value]);rg.setAttribute('aria-valuetext',fmt(vals[rg.value]));rg.style.setProperty('--pct',rg.value/(vals.length-1)*100+'%')};
     rg.oninput=paint;paint();
-    $('#qNext',box).onclick=()=>next(vals[rg.value]);
-    if(s.skip)$('#qSkip',box).onclick=()=>next(null);
+    $('.q-next',box).onclick=()=>next(vals[rg.value]);
+    if(s.skip)$('.q-skip',box).onclick=()=>next(null);
   }
   wireBack(()=>{i--;step(true)});
 }
 function result(){
   const res=quiz.result(ans,quiz.steps);ev('quiz_complete');
   // the bottom form keeps the quiz answers too
-  if(!$('#d-name').value)direct({vertical:res.vertical,budget:res.budget,summary:res.summary});
-  document.querySelectorAll('.to-quiz span').forEach(x=>x.textContent='לתוצאה שלכם');
-  shell(back('סיימתם'),100,'<h2 class="q-title">'+res.title+'</h2>'+res.html+'<div class="q-actions"><button type="button" class="btn btn-primary btn-full" id="qForm"><span>לעבור על זה בשיחה</span></button><p class="r-sub">בחינם ובלי התחייבות, ישירות עם מייסד החברה</p></div>',true);
+  if(main){
+    quizDone=true;
+    if(!$('#d-name').value)direct({vertical:res.vertical,budget:res.budget,summary:res.summary,short:variant('form')==='two'});
+    document.querySelectorAll('.to-quiz span').forEach(x=>x.textContent='לתוצאה שלכם');
+  }
+  shell(back('סיימתם'),100,'<h2 class="q-title">'+res.title+'</h2>'+res.html+'<div class="q-actions"><button type="button" class="btn btn-primary btn-full q-toform"><span>לעבור על זה בשיחה</span></button><p class="r-sub">בחינם ובלי התחייבות, ישירות עם מייסד החברה</p></div>',true);
   wireBack(()=>{i=quiz.steps.length-1;step(true)});
-  $('#qForm',box).onclick=()=>{
+  $('.q-toform',box).onclick=()=>{
     ev('quiz_form_open');
-    shell(back('פרטים לשיחה'),100,'<div id="qf"></div>');
-    mountForm($('#qf',box),{prefix:'q-',title:'לאן לחזור אליכם?',sub:'נגיע לשיחה עם התשובות שלכם',vertical:res.vertical,budget:res.budget,summary:res.summary});
+    shell(back('פרטים לשיחה'),100,'<div class="q-formbox"></div>');
+    mountForm($('.q-formbox',box),{prefix:px+'q-',from:from,title:'לאן לחזור אליכם?',sub:'נגיע לשיחה עם התשובות שלכם',vertical:res.vertical,budget:res.budget,summary:res.summary});
     wireBack(result);$('.form-h3',box).focus({preventScroll:true});
-    const y=box.getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y-84});
+    const y=box.getBoundingClientRect().top;if(main&&y<0)scrollTo({top:scrollY+y-84});
   };
 }
 step(false);
+}
+mountQuiz($('#quiz'),'quiz','');
+
+/* ---------- A/B tests and popups ---------- */
+const PAGE={'deal-check':'1','leads-check':'2','pilot-check':'3','4-every-deal':'4'}[(location.pathname.match(/^\/lp\/([a-z0-9-]+)/)||[])[1]]||{deal_check:'1',leads_check:'2',pilot_check:'3',p4_every_deal:'4'}[VARIANT];
+const AB={cta:['meet','cost'],btn:['short','quiz','slot'],trigger:['exit','scroll50','scroll70','time25','time30'],popup:['quiz','callback'],form:['two','four']};
+const CTA_TEXT={meet:'לתיאום שיחה',cost:'בדקו כמה עולה לכם עסקה'};
+const store=(k,v,s)=>{try{const st=s?sessionStorage:localStorage;if(v===undefined)return st.getItem(k);st.setItem(k,v)}catch(e){return null}};
+const query=new URL(location.href).searchParams;
+if(query.get('ab_skip'))store('pm_ab_skip',query.get('ab_skip'),true);
+// ?ab_btn=slot&ab_popup=quiz&ab_trigger=time25 shows a variant for review and records nothing
+const preview=Object.keys(AB).some(k=>query.get('ab_'+k));
+const skip=preview||store('pm_ab_skip',undefined,true)==='1';
+const channel=/^(facebook|fb|instagram|ig)$/i.test(query.get('utm_source')||'')||query.get('fbclid')?'fb_ads':'all';
+const picked={};
+let weights={};
+function variant(slot){
+  if(picked[slot])return picked[slot];
+  const list=AB[slot],forced=query.get('ab_'+slot),key='pm_land_'+PAGE+'_'+slot;
+  let v=list.includes(forced)?forced:store(key);
+  if(!list.includes(v)){
+    const w=weights['p'+PAGE+'_'+slot]||{};
+    let r=Math.random()*list.reduce((a,x)=>a+(w[x]||1/list.length),0);
+    v=list.find(x=>(r-=w[x]||1/list.length)<=0)||list[list.length-1];
+    if(!preview)store(key,v);
+  }
+  return picked[slot]=v;
+}
+const seen={};
+function track(metric,slots){
+  if(skip)return;
+  const events=[];
+  slots.forEach(slot=>{
+    const id=slot+':'+metric;
+    if(seen[id]||store('pm_ev_'+PAGE+id,undefined,true))return;
+    seen[id]=1;store('pm_ev_'+PAGE+id,'1',true);
+    events.push({experiment:'p'+PAGE+'_'+slot,variant:slot==='page'?'all':variant(slot),metric:metric});
+  });
+  if(events.length)fetch('/api/land-ab',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:channel,events:events}),keepalive:true}).catch(()=>{});
+}
+/** Called after a lead was saved; `from` says which form produced it. */
+function converted(from){
+  const slots=['page','cta'];
+  if(from==='auto')slots.push('trigger','popup');
+  if(from==='button')slots.push('btn');
+  if(from==='bottom')slots.push('form');
+  track('conversion',slots);
+}
+const abNote=from=>'טופס: '+({auto:'פופאפ אוטומטי ('+picked.trigger+', '+picked.popup+')',button:'פופאפ מכפתור ('+picked.btn+')',bottom:'תחתית הדף ('+picked.form+' שדות)',quiz:'שאלון בראש הדף'}[from]||from);
+
+let modal=null,lastFocus=null;
+function closeModal(){
+  if(!modal)return;modal.remove();modal=null;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+function openModal(source){
+  closeModal();lastFocus=document.activeElement;
+  modal=document.createElement('div');modal.className='pm-modal';
+  modal.innerHTML='<div class="pm-modal-panel card-shell quiz" role="dialog" aria-modal="true" aria-label="תיאום שיחה"><button type="button" class="pm-modal-x" aria-label="סגירה">×</button><div class="pm-modal-body"></div>'
+    +'<a class="pm-modal-wa" href="https://wa.me/972552546445" target="_blank" rel="noopener">מעדיפים לכתוב? <b>WhatsApp</b> · מענה 24/7</a></div>';
+  document.body.appendChild(modal);document.body.style.overflow='hidden';
+  modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.pm-modal-x'))closeModal()});
+  const body=$('.pm-modal-body',modal),slot=source==='auto'?'popup':'btn';
+  body.addEventListener('pointerdown',()=>track('click',[slot]));
+  body.addEventListener('keydown',()=>track('click',[slot]));
+  $('.pm-modal-x',modal).focus({preventScroll:true});
+  return body;
+}
+addEventListener('keydown',e=>{
+  if(!modal)return;
+  if(e.key==='Escape')return closeModal();
+  if(e.key!=='Tab')return;
+  const f=[...modal.querySelectorAll('button,input,select,a[href]')].filter(x=>x.offsetParent),a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+const popupForm=(body,from,o)=>mountForm(body,Object.assign({prefix:'m-',from:from},o));
+const shortForm=(body,from,title,sub)=>popupForm(body,from,{title:title,sub:sub,short:true});
+function slotPicker(body,from){
+  const days=[],names=['ראשון','שני','שלישי','רביעי','חמישי'];
+  for(let d=1;days.length<4;d++){const x=new Date(Date.now()+d*864e5);if(x.getDay()<5)days.push('יום '+names[x.getDay()]+' '+x.getDate()+'.'+(x.getMonth()+1))}
+  let day='';
+  const step=(title,opts,next)=>{
+    body.innerHTML='<h3 class="form-h3">'+title+'</h3><p class="form-sub">שיחה בחינם, בלי התחייבות</p><div class="q-opts two">'+opts.map(o=>'<button type="button" class="q-opt">'+o+'</button>').join('')+'</div>';
+    body.querySelectorAll('.q-opt').forEach(b=>b.onclick=()=>next(b.textContent));
+  };
+  step('באיזה יום נוח לכם?',days,d=>{day=d;step('באיזו שעה?',['10:00','12:00','14:00','16:00'],t=>popupForm(body,from,{title:'לאן לחזור אליכם?',sub:day+' בשעה '+t+'. נחזור אליכם לאשר את המועד',short:true,summary:['מועד מבוקש: '+day+' '+t]}))});
+}
+function fill(body,source){
+  if(source==='button'){
+    const v=variant('btn');
+    if(v==='quiz')mountQuiz(body,'button','m-');
+    else if(v==='slot')slotPicker(body,'button');
+    else shortForm(body,'button','לאן לחזור אליכם?','שיחה בחינם, בלי התחייבות');
+  }else if(variant('popup')==='quiz')mountQuiz(body,'auto','m-');
+  else shortForm(body,'auto','שנחזור אליכם?','השאירו טלפון ולב אוסינובסקי, המייסד, יחזור אליכם');
+}
+let quizDone=false,engaged=false;
+function startTests(){
+  const cta=variant('cta'),buttons=[...document.querySelectorAll('a[href="#contact"],a.to-quiz')];
+  if(!quizDone)buttons.forEach(a=>{(a.querySelector('span')||a).textContent=CTA_TEXT[cta]});
+  track('impression',['page','cta','trigger']);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a[href="#contact"],a.to-quiz');
+    if(!a||(a.classList.contains('to-quiz')&&quizDone))return;
+    e.preventDefault();engaged=true;track('click',['page','cta']);
+    const v=variant('btn');
+    fill(openModal('button'),'button');track('impression',['btn']);ev('popup_open',{source:'button',variant:v});
+  });
+  const bottom=$('#directForm');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){track('impression',['form']);io.disconnect()}},{threshold:.3});io.observe(bottom)}
+  bottom.addEventListener('focusin',()=>{engaged=true;track('click',['form'])});
+  $('#quiz').addEventListener('click',()=>{engaged=true});
+  autoPopup();
+}
+function autoPopup(){
+  const t=variant('trigger');let done=false;
+  const show=()=>{
+    if(done||modal||engaged||store('pm_lead_sent')||(!preview&&store('pm_auto_shown',undefined,true)))return;
+    if(document.activeElement&&/INPUT|SELECT|IFRAME/.test(document.activeElement.tagName))return;
+    done=true;store('pm_auto_shown','1',true);variant('popup');
+    fill(openModal('auto'),'auto');track('impression',['popup']);track('click',['trigger']);ev('popup_open',{source:'auto',trigger:t,variant:picked.popup});
+  };
+  const depth=()=>(scrollY+innerHeight)/document.documentElement.scrollHeight;
+  if(t==='time25'||t==='time30')setTimeout(show,t==='time25'?25000:30000);
+  else if(t==='scroll50'||t==='scroll70')addEventListener('scroll',()=>{if(depth()>=(t==='scroll50'?.5:.7))show()},{passive:true});
+  else{
+    // Leaving: the mouse heads for the tab bar; on phones a fast scroll back up.
+    const from=Date.now();let top=0,at=0,deep=false;
+    document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0&&Date.now()-from>5000)show()});
+    addEventListener('scroll',()=>{
+      if(!matchMedia('(pointer:coarse)').matches)return;
+      if(depth()>.35)deep=true;
+      const now=Date.now();if(now-at>600){at=now;top=scrollY}else if(deep&&top-scrollY>500&&now-from>8000)show();
+    },{passive:true});
+  }
+}
+const ready=fetch('/api/land-ab?page='+PAGE).then(r=>r.json()).then(d=>{if(d&&d.ok)weights=d.weights}).catch(()=>{});
+Promise.race([ready,new Promise(r=>setTimeout(r,1200))]).then(()=>{
+  if(variant('form')==='two')direct({short:true});
+  startTests();
+});
 })();
 
 /* WhatsApp source: a short code in the first message ties the chat to this page and ad. */

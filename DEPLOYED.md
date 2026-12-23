@@ -52,3 +52,7 @@ Visible phone number removed from all pages (WhatsApp stays); budget ranges are 
 ## 2026-12-23 WhatsApp source code
 
 WhatsApp buttons add a short code to the first message and send it to crm.profitmedia.co.il/api/public/wa-click, so the CRM knows the page and ad.
+
+## 2026-12-23 landing A/B tests
+
+Popups and A/B tests on the four numbered landings (/api/land-ab, /api/land-ab-stats); results are shown in the CRM on /ab-home.
