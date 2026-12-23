@@ -64,3 +64,7 @@ The contact block and related phrases say the WhatsApp is answered by the automa
 ## 2026-12-23 bot button everywhere
 
 The contact WhatsApp button on home, ru and ai-crm_4 invites to try the bot; ai-crm_4 now tags chats with the source code.
+
+## 2026-12-23 no pilot
+
+Pilot wording removed from home, ru and ai-crm_4; setup time there is 3-7 working days.
