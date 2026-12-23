@@ -23,6 +23,10 @@
 - The consent checkbox in every Profit Media form now covers a reply by phone and WhatsApp. The pm-crm bot sends the first WhatsApp message after a form on that basis: do not shorten this text.
 - The kitchen chain result is worded as "3–4x more deals from advertising" on home (he, ru) and the `/lp/` pages. The charts keep the exact monthly figures.
 
+## 2026-12-23: landing page `/lp/5-every-deal/`
+
+- Same content as `/lp/4-every-deal/`, numbered 5 for ad 5 (the 3-4x video): own leads label and A/B numbers (`functions/lib/land-ab.ts` accepts pages 1-5).
+
 ## Earlier notes
 
 **Do not deploy an older local tree or `profitmedia-site-ru` over this.** Always:

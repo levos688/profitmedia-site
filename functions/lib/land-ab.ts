@@ -1,7 +1,7 @@
-// A/B tests of the four numbered landing pages: variants, counts and traffic shares.
+// A/B tests of the numbered landing pages: variants, counts and traffic shares.
 import { aggregateAbEvents } from '../api/ab-d1-store';
 
-export const LAND_PAGES = ['1', '2', '3', '4'] as const;
+export const LAND_PAGES = ['1', '2', '3', '4', '5'] as const;
 export const LAND_SLOTS: Record<string, string[]> = {
   page: ['all'],
   cta: ['meet', 'cost'],
@@ -16,7 +16,7 @@ export type Counts = { impression: number; click: number; conversion: number };
 export type Store = Record<string, Record<string, Counts>>;
 
 export function isLandEvent(experiment: string, variant: string, metric: string): boolean {
-  const m = experiment.match(/^p([1-4])_([a-z]+)$/);
+  const m = experiment.match(/^p([1-5])_([a-z]+)$/);
   return Boolean(m && LAND_SLOTS[m[2]]?.includes(variant) && LAND_METRICS.includes(metric));
 }
 

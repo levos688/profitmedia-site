@@ -676,7 +676,7 @@ step(false);
 mountQuiz($('#quiz'),'quiz','');
 
 /* ---------- A/B tests and popups ---------- */
-const PAGE={'deal-check':'1','leads-check':'2','pilot-check':'3','4-every-deal':'4'}[(location.pathname.match(/^\/lp\/([a-z0-9-]+)/)||[])[1]]||{deal_check:'1',leads_check:'2',pilot_check:'3',p4_every_deal:'4'}[VARIANT];
+const PAGE={'deal-check':'1','leads-check':'2','pilot-check':'3','4-every-deal':'4','5-every-deal':'5'}[(location.pathname.match(/^\/lp\/([a-z0-9-]+)/)||[])[1]]||{deal_check:'1',leads_check:'2',pilot_check:'3',p4_every_deal:'4',p5_every_deal:'5'}[VARIANT];
 const AB={cta:['meet','cost'],btn:['short','quiz','slot'],trigger:['exit','scroll50','scroll70','time25','time30'],popup:['quiz','callback'],form:['two','four']};
 const CTA_TEXT={meet:'לתיאום שיחה',cost:'בדקו כמה עולה לכם עסקה'};
 const store=(k,v,s)=>{try{const st=s?sessionStorage:localStorage;if(v===undefined)return st.getItem(k);st.setItem(k,v)}catch(e){return null}};
@@ -816,7 +816,7 @@ Promise.race([ready,new Promise(r=>setTimeout(r,1200))]).then(()=>{
 
 /* WhatsApp source: a short code in the first message ties the chat to this page and ad. */
 (function(){
-  var pages={'deal-check':1,'leads-check':2,'pilot-check':3,'4-every-deal':4},m=location.pathname.match(/^\/lp\/([a-z0-9-]+)/),code='',sent=false;
+  var pages={'deal-check':1,'leads-check':2,'pilot-check':3,'4-every-deal':4,'5-every-deal':5},m=location.pathname.match(/^\/lp\/([a-z0-9-]+)/),code='',sent=false;
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href*="wa.me/972552546445"]');
     if(!a)return;
