@@ -21,7 +21,7 @@
 ## 2026-12-23: WhatsApp consent in all forms, "3–4x more deals" wording
 
 - The consent checkbox in every Profit Media form now covers a reply by phone and WhatsApp. The pm-crm bot sends the first WhatsApp message after a form on that basis: do not shorten this text.
-- The kitchen chain result is worded as "3–4x more deals from advertising" on home (he, ru) and the `/lp/` pages. The charts keep the exact monthly figures.
+- The kitchen chain result is worded as "3–4x more deals from advertising" on home (he, ru) and the `/lp/` pages. The 2-to-9 charts were removed from home (he, ru) and the `/lp/` pages: do not bring them back.
 
 ## 2026-12-23: landing page `/lp/5-every-deal/`
 
