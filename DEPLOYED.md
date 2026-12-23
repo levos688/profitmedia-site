@@ -40,3 +40,7 @@
 | Live check | https://profitmedia.co.il/adv_lp3/ and https://profitmedia.co.il/donhin/ include `pm-release` = `2026-10-19-donhin-page-design` and `donhin-ab.js?v=20261019pagedesign` |
 
 If production looks old, check live HTML for `<meta name="pm-release" content="2026-10-19-donhin-page-design">`. Never promote a Cloudflare preview from `feature/russian-localization` or a stale checkout over this pin.
+
+## 2026-12-23 landing 4
+
+`/lp/4-every-deal/`: no-pilot page for video 4 (built by `2026 12 Meta Ads/landing/build.py`).
