@@ -347,8 +347,8 @@ html[data-theme=light] .band-dark .quiz{--surface:#0F1D38}
 <section class="has-sketch sec band-dark" id="contact">
   <div class="sketch" aria-hidden="true"><canvas class="sketch-net sketch-net--left" data-seed="51203"></canvas><canvas class="sketch-net sketch-net--right" data-seed="66041"></canvas></div>
   <div class="container"><div class="contact-duo">
-    <div><h2 class="h2-title">מעדיפים <span class="h2-muted">פשוט לדבר?</span></h2><p class="h2-sub">השאירו פרטים ולב אוסינובסקי, המייסד, יחזור אליכם בשעות העבודה. השיחה בחינם ובלי התחייבות.</p>
-      <a class="btn btn-profit wa" href="https://wa.me/972552546445" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-message"></use></svg><span><span class="en">WhatsApp</span> · מענה מיידי 24/7</span></a></div>
+    <div><h2 class="h2-title">בדקו איך <span class="h2-muted">הבוט שלנו עובד</span></h2><p class="h2-sub">כתבו עכשיו ב-<span class="en">WhatsApp</span> והעוזר האוטומטי שלנו יענה מיד, בכל שעה. שאלו כל מה שתרצו ותראו איך הלקוחות שלכם יקבלו תשובה.</p><p class="h2-sub">מעדיפים שיחה עם לב אוסינובסקי, המייסד? השאירו פרטים בטופס ונחזור אליכם בשעות העבודה. השיחה בחינם ובלי התחייבות.</p>
+      <a class="btn btn-profit wa" href="https://wa.me/972552546445" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-message"></use></svg><span>נסו את הבוט ב-<span class="en">WhatsApp</span></span></a></div>
     <div class="card-shell quiz" id="directForm"></div>
   </div></div>
 </section>
@@ -730,7 +730,7 @@ function openModal(source){
   closeModal();lastFocus=document.activeElement;
   modal=document.createElement('div');modal.className='pm-modal';
   modal.innerHTML='<div class="pm-modal-panel card-shell quiz" role="dialog" aria-modal="true" aria-label="תיאום שיחה"><button type="button" class="pm-modal-x" aria-label="סגירה">×</button><div class="pm-modal-body"></div>'
-    +'<a class="pm-modal-wa" href="https://wa.me/972552546445" target="_blank" rel="noopener">מעדיפים לכתוב? <b>WhatsApp</b> · מענה 24/7</a></div>';
+    +'<a class="pm-modal-wa" href="https://wa.me/972552546445" target="_blank" rel="noopener">יש שאלה עכשיו? הבוט ב-<b>WhatsApp</b> עונה 24/7</a></div>';
   document.body.appendChild(modal);document.body.style.overflow='hidden';
   modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.pm-modal-x'))closeModal()});
   const body=$('.pm-modal-body',modal),slot=source==='auto'?'popup':'btn';

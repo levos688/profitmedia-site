@@ -56,3 +56,7 @@ WhatsApp buttons add a short code to the first message and send it to crm.profit
 ## 2026-12-23 landing A/B tests
 
 Popups and A/B tests on the four numbered landings (/api/land-ab, /api/land-ab-stats); results are shown in the CRM on /ab-home.
+
+## 2026-12-23 WhatsApp wording
+
+The contact block and related phrases say the WhatsApp is answered by the automatic assistant.

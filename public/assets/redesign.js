@@ -1588,7 +1588,7 @@
           <div class="diag-cta-row dr-in dr-in--4">
             <button type="button" class="btn btn-primary" id="aiLeadBtn"><span>${QUIZ_COPY[quizVariant]}</span></button>
             <a href="${waReportLink}" target="_blank" rel="noopener" class="btn btn-profit">
-              <span>${T('שלחו את הסיכום ללב ב-WhatsApp', 'Отправить итог Льву в WhatsApp')}</span>
+              <span>${T('שלחו את הסיכום ב-WhatsApp', 'Отправить итог в WhatsApp')}</span>
             </a>
           </div>
         `;
