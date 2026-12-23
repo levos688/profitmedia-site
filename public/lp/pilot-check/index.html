@@ -234,7 +234,7 @@ html[data-theme=light] .band-dark .quiz{--surface:#0F1D38}
       <div class="hero-metrics-strip lp-metrics">
         <div class="hero-metric"><span class="ic-tile ic-tile--sm ic-brand" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-users"></use></svg></span><div><div class="hero-metric-val"><span class="num">220+</span></div><div class="hero-metric-lbl">לקוחות ומותגים בישראל</div></div></div>
         <div class="hero-metric"><span class="ic-tile ic-tile--sm ic-indigo" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-bar-chart"></use></svg></span><div><div class="hero-metric-val"><span class="num">18+</span></div><div class="hero-metric-lbl">שנות ניסיון בפרסום דיגיטלי</div></div></div>
-        <div class="hero-metric"><span class="ic-tile ic-tile--sm ic-profit" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-shield"></use></svg></span><div><div class="hero-metric-val"><span class="num">30</span> יום</div><div class="hero-metric-lbl">פיילוט בלי חוזה שנתי</div></div></div>
+        <div class="hero-metric"><span class="ic-tile ic-tile--sm ic-profit" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-shield"></use></svg></span><div><div class="hero-metric-val"><span class="num">24/7</span></div><div class="hero-metric-lbl">מענה ב-WhatsApp, גם בערב ובשבת</div></div></div>
       </div>
     </div>
   </div>
@@ -347,7 +347,7 @@ html[data-theme=light] .band-dark .quiz{--surface:#0F1D38}
 
 <footer class="site-footer band-dark"><div class="container lp-foot">
   <span class="brand"><img src="/assets/img/logo-white.svg" alt="Profit Media" class="lw"></span>
-  <nav aria-label="קישורים"><a href="/">לאתר</a><a href="/prat">מדיניות הפרטיות</a><a href="/hatzara">הצהרת נגישות</a><a href="tel:0552546445"><span class="num">055-254-6445</span></a></nav>
+  <nav aria-label="קישורים"><a href="/">לאתר</a><a href="/prat">מדיניות הפרטיות</a><a href="/hatzara">הצהרת נגישות</a></nav>
 </div></footer>
 <script>
 (function(){
@@ -494,7 +494,7 @@ document.querySelectorAll('.video-frame').forEach(f=>$('.video-trigger',f).oncli
 });
 
 /* ---------- Lead form: used after the quiz and at the bottom ---------- */
-const BUDGETS=['עדיין לא מפרסמים','עד ₪1,500','₪1,500–3,000','₪3,000–5,000','₪5,000–10,000','מעל ₪10,000'];
+const BUDGETS=['עדיין לא מפרסמים','עד ₪3,000','₪3,000–5,000','₪5,000–10,000','מעל ₪10,000'];
 const KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid'];
 const params=new URL(location.href).searchParams,utm={};
 KEYS.forEach(k=>{const v=params.get(k);if(v)utm[k]=v});
@@ -591,7 +591,7 @@ leads_check:{
 pilot_check:{
   steps:[
     {key:'vertical',q:'באיזה תחום העסק שלכם?',two:1,opts:[['אולם תצוגה, מטבחים ועיצוב'],['מרפאה או אסתטיקה'],['תיירות ונסיעות'],['שירותים לעסקים'],['נדל״ן ופיננסים'],['תחום אחר']]},
-    {key:'budget',q:'כמה אתם משקיעים בפרסום בחודש?',two:1,opts:[[BUDGETS[0],0],[BUDGETS[1],1],[BUDGETS[2],2],[BUDGETS[3],3],[BUDGETS[4],3],[BUDGETS[5],3]]},
+    {key:'budget',q:'כמה אתם משקיעים בפרסום בחודש?',two:1,opts:[[BUDGETS[0],0],[BUDGETS[1],2],[BUDGETS[2],3],[BUDGETS[3],3],[BUDGETS[4],3]]},
     {key:'value',q:'כמה משלם לכם לקוח בעסקה ממוצעת?',hint:'מחיר המכירה, לא תקציב הפרסום',two:1,opts:[['עד ₪1,000',0],['₪1,000–3,000',0],['₪3,000–7,000',1],['₪7,000–15,000',1],['₪15,000–30,000',2],['מעל ₪30,000',2]]},
     {key:'team',q:'מי מטפל היום בפניות?',opts:[['אני בעצמי'],['איש או צוות מכירות'],['מזכירות או קבלה'],['אין מישהו קבוע']]}
   ],

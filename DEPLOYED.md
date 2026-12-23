@@ -44,3 +44,7 @@ If production looks old, check live HTML for `<meta name="pm-release" content="2
 ## 2026-12-23 landing 4
 
 `/lp/4-every-deal/`: no-pilot page for video 4 (built by `2026 12 Meta Ads/landing/build.py`).
+
+## 2026-12-23 phone number, budgets, pilot
+
+Visible phone number removed from all pages (WhatsApp stays); budget ranges are up to 3,000 / 3-5 / 5-10 / above 10,000; no pilot text on landings 1 and 2.
