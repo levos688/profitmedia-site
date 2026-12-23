@@ -268,7 +268,7 @@ html[data-theme=light] .band-dark .quiz{--surface:#0F1D38}
 </div></section>
 
 <section class="sec" id="results"><div class="container">
-  <div class="sec-header reveal"><h2 class="h2-title">אותו תקציב. <span class="h2-muted"><span class="num">2</span> עסקאות מול <span class="num">6</span>.</span></h2><p class="h2-sub">שני קהלים של רשת מטבחים שאנחנו מפרסמים, יולי–אוגוסט <span class="num">2026</span>. הליד היקר הביא עסקה זולה פי <span class="num">3</span>.</p></div>
+  <div class="sec-header reveal"><h2 class="h2-title">אותו תקציב. <span class="h2-muted">פי <span class="num">3</span> עסקאות.</span></h2><p class="h2-sub">שני קהלים של רשת מטבחים שאנחנו מפרסמים, יולי–אוגוסט <span class="num">2026</span>. הליד היקר הביא עסקה זולה פי <span class="num">3</span>.</p></div>
   <div class="card-shell ledger-frame reveal">
     <div class="ledger-col"><div>
       <div class="ledger-col-head"><div class="ledger-col-title-wrap"><span class="ic-tile ic-loss" aria-hidden="true"><svg class="ic"><use href="#i-trending-down"></use></svg></span><div class="ledger-col-title">קהל רחב, ליד זול</div></div></div>
@@ -284,7 +284,7 @@ html[data-theme=light] .band-dark .quiz{--surface:#0F1D38}
     </div></div>
   </div>
   <div class="card-shell growth reveal">
-    <div><h3 class="ski-h3">ולאורך זמן: מ-<span class="num">2</span> עסקאות בחודש ל-<span class="num">9</span> בממוצע</h3><p class="h2-sub">אותה רשת מטבחים. הגדלנו את מספר הפניות ובנינו מערכת שמראה איזה קהל באמת קונה.</p></div>
+    <div><h3 class="ski-h3">ולאורך זמן: פי <span class="num">3–4</span> יותר עסקאות מהפרסום</h3><p class="h2-sub">אותה רשת מטבחים. הגדלנו את מספר הפניות ובנינו מערכת שמראה איזה קהל באמת קונה.</p></div>
     <div class="bars" role="img" aria-label="מ-2 עסקאות בחודש ל-9 בממוצע"><div><b class="num">2</b><i style="height:29px"></i><span>בהתחלה</span></div><div class="up"><b class="num">9</b><i style="height:130px"></i><span>בממוצע</span></div></div>
   </div>
   <p class="lp-note">המספרים מעוגלים. התוצאות משתנות בין עסקים.</p>
@@ -517,7 +517,7 @@ function mountForm(box,o){
     +field('phone','טלפון נייד','<input class="form-input" id="'+p+'phone" type="tel" autocomplete="tel" placeholder="050-000-0000">','נא להזין מספר טלפון תקין')
     +(o.vertical||o.short?'':field('vertical','תחום העסק','<input class="form-input" id="'+p+'vertical" type="text" placeholder="לדוגמה: אולם תצוגה לרהיטים">','נא להזין את תחום העסק'))
     +(o.budget||o.short?'':field('budget','תקציב פרסום בחודש','<select class="form-input" id="'+p+'budget"><option value="">בחרו</option>'+BUDGETS.map(b=>'<option>'+b+'</option>').join('')+'</select>','נא לבחור תקציב'))
-    +'<label class="privacy-row"><input type="checkbox" id="'+p+'privacy"><span>קראתי ואני מאשר/ת את <a href="/prat" target="_blank" rel="noopener">מדיניות הפרטיות</a> ומסכים/ה לשמירת המידע לצורך טיפול בפנייתי (חובה).</span></label><div class="form-err" style="margin-block:-10px 14px">יש לאשר את מדיניות הפרטיות</div>'
+    +'<label class="privacy-row"><input type="checkbox" id="'+p+'privacy"><span>קראתי ואני מאשר/ת את <a href="/prat" target="_blank" rel="noopener">מדיניות הפרטיות</a> ומסכים/ה לשמירת המידע ולקבלת מענה לפנייתי בטלפון וב-WhatsApp (חובה).</span></label><div class="form-err" style="margin-block:-10px 14px">יש לאשר את מדיניות הפרטיות</div>'
     +'<button type="submit" class="btn btn-primary btn-full"><span>'+CTA+'</span></button><div class="form-status" role="alert"></div></form>';
   const form=$('form',box);
   form.addEventListener('submit',async e=>{

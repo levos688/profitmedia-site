@@ -145,7 +145,7 @@ export const ui = {
     genericError: 'שגיאה בשליחה. נסו שוב או כתבו ל-info@profitmedia.co.il',
     privacyPrefix: 'קראתי ואני מאשר/ת את ',
     privacyLink: 'מדיניות הפרטיות',
-    privacySuffix: ', ומסכים/ה לשמירת המידע לצורך טיפול בפנייתי (חובה)',
+    privacySuffix: ' ומסכים/ה לשמירת המידע ולקבלת מענה לפנייתי בטלפון וב-WhatsApp (חובה)',
   },
   modal: {
     close: 'סגור',

@@ -18,6 +18,11 @@
 
 - Home (he, ru), `/ai-crm_4/` and the three `/lp/` pages: tel and wa.me links point to the WhatsApp bot number, with a 24/7 instant-reply label on WhatsApp buttons.
 
+## 2026-12-23: WhatsApp consent in all forms, "3–4x more deals" wording
+
+- The consent checkbox in every Profit Media form now covers a reply by phone and WhatsApp. The pm-crm bot sends the first WhatsApp message after a form on that basis: do not shorten this text.
+- The kitchen chain result is worded as "3–4x more deals from advertising" on home (he, ru) and the `/lp/` pages. The charts keep the exact monthly figures.
+
 ## Earlier notes
 
 **Do not deploy an older local tree or `profitmedia-site-ru` over this.** Always:
