@@ -73,13 +73,6 @@ html{scroll-padding-top:88px}
 .hero-grid{row-gap:40px}
 .lp-note{margin-block-start:18px;color:var(--text-3);font-size:1rem}
 .val-loss{color:var(--loss)}.val-profit{color:var(--profit)}
-.growth{margin-block-start:24px;padding:clamp(24px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:32px}
-.growth .ski-h3{margin-block-start:0}
-.bars{display:flex;align-items:flex-end;gap:22px;flex:none;text-align:center}
-.bars div{width:78px}.bars b{display:block;font-size:1.6rem;color:var(--text-1)}
-.bars i{display:block;border-radius:8px 8px 0 0;background:var(--text-3);opacity:.55;margin-block:4px 8px}
-.bars span{font-size:1rem;color:var(--text-2)}
-.bars .up b{color:var(--profit);font-size:2.1rem}.bars .up i{background:var(--profit);opacity:1}
 .how-duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .how-duo .how-grid{grid-template-columns:1fr;gap:20px;margin:0}
 .how-duo .how-step{display:grid;grid-template-columns:36px 1fr;column-gap:16px}
@@ -158,8 +151,6 @@ html[data-theme=light] .band-dark .quiz{--surface:#0F1D38}
   .q-val{margin-block:4px 12px;font-size:2.8rem}
   .q-actions{padding-block-start:16px}
   .q-opts{gap:10px;margin-block-start:10px}.q-opt{min-height:56px}
-  .bars i{max-height:96px}
-  .growth{flex-direction:column;align-items:stretch}.bars{justify-content:center}
   .brand img{height:38px}
   .lp-foot{padding-block-end:80px}
 }
@@ -264,10 +255,6 @@ html[data-theme=light] .band-dark .quiz{--surface:#0F1D38}
       <div class="ledger-row"><span class="ledger-lbl">עסקאות שנסגרו</span><span class="ledger-val val-profit"><span class="num">6</span></span></div>
       <div class="ledger-row ledger-row--hero"><span class="ledger-lbl">עלות לעסקה</span><span class="ledger-val val-profit">כ-<span class="num">₪1,000</span></span></div>
     </div></div>
-  </div>
-  <div class="card-shell growth reveal">
-    <div><h3 class="ski-h3">ולאורך זמן: פי <span class="num">3–4</span> יותר עסקאות מהפרסום</h3><p class="h2-sub">אותה רשת מטבחים. הגדלנו את מספר הפניות ובנינו מערכת שמראה איזה קהל באמת קונה.</p></div>
-    <div class="bars" role="img" aria-label="מ-2 עסקאות בחודש ל-9 בממוצע"><div><b class="num">2</b><i style="height:29px"></i><span>בהתחלה</span></div><div class="up"><b class="num">9</b><i style="height:130px"></i><span>בממוצע</span></div></div>
   </div>
   <p class="lp-note">המספרים מעוגלים. התוצאות משתנות בין עסקים.</p>
 <div class="mid-cta"><a href="#quiz" class="btn btn-primary to-quiz"><span>בדקו איך זה יעבוד אצלכם</span></a></div>
