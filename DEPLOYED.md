@@ -26,6 +26,7 @@
 ## 2026-12-23: landing page `/lp/5-every-deal/`
 
 - Same content as `/lp/4-every-deal/`, numbered 5 for ad 5 (the 3-4x video): own leads label and A/B numbers (`functions/lib/land-ab.ts` accepts pages 1-5).
+- 2026-12-24: its headline now repeats the ad's promise (3-4x more deals from advertising). Page 4 keeps the old headline.
 
 ## Earlier notes
 
