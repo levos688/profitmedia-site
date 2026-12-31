@@ -90,7 +90,7 @@ faq: [{"question":"Сколько стоит платная реклама дл�
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/kampeinim-inline-cost-split.png" alt="Две статьи расходов: медиабюджет и стоимость ведения кампании" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/kampeinim-inline-cost-split.webp" alt="Две статьи расходов: медиабюджет и стоимость ведения кампании" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>Медиабюджет платит площадке. Ведение платит за стратегию, тесты и ежедневную работу.</figcaption>
 </figure>
 
@@ -119,7 +119,7 @@ faq: [{"question":"Сколько стоит платная реклама дл�
 </div>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/kampeinim-inline-channels.png" alt="Выбор канала: активный поиск против формирования интереса в соцсетях" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/kampeinim-inline-channels.webp" alt="Выбор канала: активный поиск против формирования интереса в соцсетях" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>Поиск — когда потребность уже есть. Meta — когда интерес ещё нужно создать.</figcaption>
 </figure>
 
@@ -127,7 +127,7 @@ faq: [{"question":"Сколько стоит платная реклама дл�
 <p>
 <strong>Кухни на заказ:</strong> кампания приводит целевые обращения, которые проходят путь от первого
 разговора до встречи. У сети кухонь Aran Cucine из воронки закрывалось шесть–восемь сделок в месяц, а
-объём продаж превышал 300 000 ₪ в месяц (<a href="/ru/blog/kejs-aran-cucine">полный кейс</a>). Цифра
+объём продаж превышал 300 000 ₪ в месяц (<a href="/ru/blog/kejs-aran-cucine/">полный кейс</a>). Цифра
 основана на отчёте клиента; точные суммы конфиденциальны.
 </p>
 
@@ -157,7 +157,7 @@ faq: [{"question":"Сколько стоит платная реклама дл�
 <strong>Считать только количество лидов</strong> — дешёвый лид, который не становится клиентом, всё равно
 означает напрасно потраченный бюджет, каким бы привлекательным ни выглядел отчёт. Почему так бывает и как
 считать стоимость клиента вместо одного CPL —
-в <a href="/ru/blog/pochemu-deshevyy-lid-ne-vygoda">разборе дешёвого лида и CAC</a>.
+в <a href="/ru/blog/pochemu-deshevyy-lid-ne-vygoda/">разборе дешёвого лида и CAC</a>.
 </li>
 <li>
 <strong>Отказаться от A/B-тестов</strong> — это не дополнительная опция, а один из основных способов

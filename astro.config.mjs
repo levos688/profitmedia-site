@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://profitmedia.co.il',
   i18n: {
     defaultLocale: 'he',
     locales: ['he', 'ru'],
@@ -13,10 +14,10 @@ export default defineConfig({
     },
   },
   redirects: {
-    '/accessibility': '/hatzara',
-    '/privacy': '/prat',
-    '/ru/accessibility': '/ru/hatzara',
-    '/ru/privacy': '/ru/prat',
+    '/accessibility': '/hatzara/',
+    '/privacy': '/prat/',
+    '/ru/accessibility': '/ru/hatzara/',
+    '/ru/privacy': '/ru/prat/',
   },
   build: {
     inlineStylesheets: 'always',

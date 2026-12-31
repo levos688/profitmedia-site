@@ -53,9 +53,9 @@ faq:
 
 <p>
 אם כבר קראתם את
-<a href="/blog/kamah-oleh-sohnut-pirsum-digitali">המדריך על עלות סוכנות פרסום דיגיטלי</a>
+<a href="/blog/kamah-oleh-sohnut-pirsum-digitali/">המדריך על עלות סוכנות פרסום דיגיטלי</a>
 ואת
-<a href="/blog/ekh-livkhor-sohnut-pirsum-digitali">12 השאלות לבחירת סוכנות</a>,
+<a href="/blog/ekh-livkhor-sohnut-pirsum-digitali/">12 השאלות לבחירת סוכנות</a>,
 הצעד הבא ברור: להפוך את השיחה לתנאים שאפשר לבדוק.
 </p>
 
@@ -108,7 +108,7 @@ faq:
 </div>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/hatzaat-inline-measure.png" alt="CPL ממוצע מול קישור מדויק מודעה → פגישה → עסקה" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/hatzaat-inline-measure.webp" alt="CPL ממוצע מול קישור מדויק מודעה → פגישה → עסקה" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>CPL ממוצע יכול להיות זהה בשני סיפורים. כסף רואים רק כשפגישה ועסקה מקושרות למקור.</figcaption>
 </figure>
 
@@ -147,7 +147,7 @@ CPL ממוצע מפסיק להיות השופט הראשי. ליד יקר יות
 
 <p>
 ב-Profit Media דף הנחיתה הוא חלק מהמערכת, לא נספח לפרסום. כותרת, כפתור, טופס, תמונה, וידאו: כל אלמנט נבדק כל הזמן מול גרסה חלופית. ברגע שהסטטיסטיקה מראה שגרסה אחת מביאה יותר פניות או פגישות באופן יציב, החלשה יוצאת. ההחלטה לא לפי דעה. לפי מספרי המרה. הרחבה במדריך על
-<a href="/blog/shipur-yahas-hamara">שיפור יחס המרה</a>.
+<a href="/blog/shipur-yahas-hamara/">שיפור יחס המרה</a>.
 </p>
 
 <p>
@@ -180,7 +180,7 @@ CPL ממוצע מפסיק להיות השופט הראשי. ליד יקר יות
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/hatzaat-inline-transparency.png" alt="גישה חיה לחשבון ול-CRM במקום דוח PDF חודשי" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/hatzaat-inline-transparency.webp" alt="גישה חיה לחשבון ול-CRM במקום דוח PDF חודשי" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>דוח פעם בחודש לא עונה על החשש «לאן הלך הכסף». צריך חשבון חי ו-CRM.</figcaption>
 </figure>
 
@@ -255,9 +255,9 @@ CPL ממוצע מפסיק להיות השופט הראשי. ליד יקר יות
 
 <p>
 למבנה תקציב -
-<a href="/blog/kamah-oleh-sohnut-pirsum-digitali">המאמר על כמה עולה סוכנות</a>.
+<a href="/blog/kamah-oleh-sohnut-pirsum-digitali/">המאמר על כמה עולה סוכנות</a>.
 לשאלות במשא ומתן -
-<a href="/blog/ekh-livkhor-sohnut-pirsum-digitali">12 שאלות לספק</a>.
+<a href="/blog/ekh-livkhor-sohnut-pirsum-digitali/">12 שאלות לספק</a>.
 אם אחרי ההשוואה צריך עזרה לפרק את החיבור פרסום → דף → CRM, אפשר לבקש
 <a href="/#contact">אבחון חינם</a> בלי התחייבות לחתום באותו יום.
 </p>

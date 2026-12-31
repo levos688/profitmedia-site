@@ -4,7 +4,7 @@ import '../../styles/preview.css';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import LeadCaptureModal from '../preview/LeadCaptureModal.astro';
-import PreviewContactForm from '../preview/PreviewContactForm.astro';
+import SiteContactForm from '../SiteContactForm.astro';
 import StickyMobileCta from '../preview/StickyMobileCta.astro';
 import { getContent } from '../../i18n/content';
 import type { Locale } from '../../i18n/config';
@@ -13,10 +13,12 @@ import { getBlogTranslation, type BlogPostData } from '../../lib/blog';
 import { hasBlogTranslationPair } from '../../lib/blog-pairing';
 import {
   buildBlogPostingSchema,
+  buildPublisherSchema,
   buildBreadcrumbListSchema,
   buildFaqPageSchema,
   buildSchemaGraph,
 } from '../../lib/schema';
+import { webpSrc } from '../../lib/blog-images';
 import BlogFaq from './BlogFaq.astro';
 import BlogProse from './BlogProse.astro';
 
@@ -34,7 +36,7 @@ const { home, ui } = getContent(locale);
 const blogPath = getLocalizedPath('blog', locale);
 const thankYouPath = getLocalizedPath('thankYou', locale);
 const privacyPath = getLocalizedPath('privacy', locale);
-const canonicalUrl = `https://profitmedia.co.il${blogPath}/${post.slug}`;
+const canonicalUrl = `https://profitmedia.co.il${blogPath}${post.slug}/`;
 const publishDate = post.publishDate.toISOString().slice(0, 10);
 const modifiedDate = (post.updatedDate ?? post.publishDate).toISOString().slice(0, 10);
 const formattedDate = post.publishDate.toLocaleDateString(locale === 'he' ? 'he-IL' : 'ru-RU', {
@@ -46,23 +48,20 @@ const articleImage =
   post.translationKey === 'paid-campaigns-guide'
     ? undefined
     : [`https://profitmedia.co.il${post.imageWide}`, `https://profitmedia.co.il${post.image}`];
-const contactCopy = locale === 'ru'
-  ? {
-      quote:
-        '«Когда реклама, страница и CRM связаны, видно, где вложения в рекламу действительно приводят к встречам и сделкам».',
-      quoteFooter: 'Так работает система, которая измеряет ценность, а не только лиды',
-      benefitsLabel: ui.modal.benefitsLabel,
-      benefits: [
-        'Сопоставление расходов со встречами и сделками',
-        'Рекомендации по аналитике и оптимизации',
-        'Личный ответ в течение 24 часов',
-      ],
-      eyebrow: 'Без обязательств',
-      title: 'Оставьте контакты и получите бесплатную диагностику рекламы',
-    }
-  : undefined;
+const updatedDate =
+  post.updatedDate && modifiedDate !== publishDate
+    ? post.updatedDate.toLocaleDateString(locale === 'he' ? 'he-IL' : 'ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+    : undefined;
+const byline = locale === 'he'
+  ? { by: 'מאת', role: 'מייסד Profit Media, מעל 18 שנה בפרסום דיגיטלי', updated: 'עודכן ב-' }
+  : { by: 'Автор:', role: 'основатель Profit Media, более 18 лет в цифровой рекламе', updated: 'Обновлено ' };
 
 const articleSchema = buildSchemaGraph([
+  buildPublisherSchema(locale),
   buildBlogPostingSchema({
     locale,
     canonical: canonicalUrl,
@@ -102,9 +101,10 @@ const articleSchema = buildSchemaGraph([
   ogType="article"
   ogImage={`https://profitmedia.co.il${post.imageWide}`}
   twitterCard="summary_large_image"
-  preloadImage={post.imageWide}
+  preloadImage={webpSrc(post.imageWide)}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleSchema)} />
+  <div data-lead-page data-locale={locale} data-lead-source="blog" data-thank-you={thankYouPath}>
   <Header locale={locale} routeId={routeId} nav={home.nav} cta={home.cta} />
   <main id="main-content">
     <article
@@ -129,11 +129,20 @@ const articleSchema = buildSchemaGraph([
           <span>{formattedDate}</span>
           <span aria-hidden="true">·</span>
           <span>{ui.blog.readingMinutes(post.readingMinutes)}</span>
+          {updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{byline.updated}<time datetime={modifiedDate}>{updatedDate}</time></span>
+            </>
+          )}
         </div>
+        <p class="blog-article__author">
+          {byline.by} <a href={`${getLocalizedPath('about', locale)}#founder`} rel="author">{post.author}</a>, {byline.role}
+        </p>
 
         <figure class="blog-article__figure" data-hero-treatment={post.visual.hero}>
           <img
-            src={post.imageWide}
+            src={webpSrc(post.imageWide)}
             alt={post.imageWideAlt}
             width={post.visual.heroWidth}
             height={post.visual.heroHeight}
@@ -152,14 +161,7 @@ const articleSchema = buildSchemaGraph([
         </div>
       </section>
 
-      <PreviewContactForm
-        locale={locale}
-        strings={ui.form}
-        thankYouUrl={thankYouPath}
-        cta={home.cta}
-        privacyHref={privacyPath}
-        copy={contactCopy}
-      />
+      <SiteContactForm locale={locale} />
 
       <div class="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
         <p>
@@ -178,7 +180,8 @@ const articleSchema = buildSchemaGraph([
     modal={ui.modal}
     privacyHref={privacyPath}
   />
-  <StickyMobileCta label={home.cta} ariaLabel={ui.accessibility.ctaRegion} />
+  <StickyMobileCta label={home.cta} ariaLabel={ui.accessibility.ctaRegion} opensLeadModal />
+  </div>
 </Layout>
 
 <style>
@@ -264,6 +267,15 @@ const articleSchema = buildSchemaGraph([
     overflow: hidden;
     border-radius: 4px;
     background: #faf8fc;
+  }
+
+  .blog-article__author {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+  }
+
+  .blog-article--conversion .blog-article__author {
+    margin: -1rem 0 1.5rem;
   }
 
   .blog-article__figure img {

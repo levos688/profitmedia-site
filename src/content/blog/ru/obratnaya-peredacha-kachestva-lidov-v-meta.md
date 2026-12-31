@@ -91,7 +91,7 @@ faq:
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-feedback.png" alt="CRM обновляет статусы и возвращает сигнал качества в Meta" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-feedback.webp" alt="CRM обновляет статусы и возвращает сигнал качества в Meta" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>Цикл: реклама приводит заявку, CRM фиксирует, что произошло, Meta получает сигнал и ищет похожих.</figcaption>
 </figure>
 
@@ -134,7 +134,7 @@ faq:
 <li><strong>Передавать грязные данные:</strong> дубли, старые статусы, сделки без источника. Обучение ломается.</li>
 <li><strong>Ждать только алгоритм.</strong> Даже с feedback стоит вручную отключать аудитории с формами без встреч.</li>
 <li><strong>Смотреть только CPL.</strong> После подключения всё равно нужны стоимость встречи и стоимость клиента. Об этом писал в статье
-<a href="/ru/blog/pochemu-deshevyy-lid-ne-vygoda">почему дешёвый лид не делает рекламу выгодной</a>.</li>
+<a href="/ru/blog/pochemu-deshevyy-lid-ne-vygoda/">почему дешёвый лид не делает рекламу выгодной</a>.</li>
 </ul>
 
 <h2>Как это устроено в системе сделок из рекламы</h2>

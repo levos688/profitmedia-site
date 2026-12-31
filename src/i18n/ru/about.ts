@@ -5,7 +5,7 @@ export const about = {
     title: 'О нас | Profit Media — сделки из рекламы, а не просто лиды',
     description:
       'Лев Осиновский руководит Profit Media: рекламные кампании, лендинги и система оптимизации для бизнеса с высокой стоимостью сделки. Прямая работа без лишних посредников. Бесплатная диагностика рекламы.',
-    canonical: 'https://profitmedia.co.il/ru/about',
+    canonical: 'https://profitmedia.co.il/ru/about/',
   },
   hero: {
     eyebrow: 'Обо мне',
@@ -26,23 +26,23 @@ export const about = {
     intro: 'Перед договором полезно зафиксировать, как вы измеряете успех и какие вопросы задать на первой встрече.',
     items: [
       {
-        href: '/ru/blog/kak-vybrat-digital-agentstvo',
+        href: '/ru/blog/kak-vybrat-digital-agentstvo/',
         label: 'Как выбрать digital-агентство по сделкам, а не только по CPL',
       },
       {
-        href: '/ru/blog/skolko-stoit-digital-agentstvo',
+        href: '/ru/blog/skolko-stoit-digital-agentstvo/',
         label: 'Сколько стоит digital-агентство — и за что вы реально платите',
       },
       {
-        href: '/ru/blog/kommercheskoe-predlozhenie-i-dogovor',
+        href: '/ru/blog/kommercheskoe-predlozhenie-i-dogovor/',
         label: 'Как проверить коммерческое предложение: встречи, сделки и возврат денег',
       },
       {
-        href: '/ru/blog/povyshenie-konversii',
+        href: '/ru/blog/povyshenie-konversii/',
         label: 'Как повысить конверсию: почему тестов объявлений уже недостаточно',
       },
       {
-        href: '/ru/blog/kontekstnaya-reklama',
+        href: '/ru/blog/kontekstnaya-reklama/',
         label: 'Платная реклама: сколько стоит и как выбрать канал',
       },
     ],

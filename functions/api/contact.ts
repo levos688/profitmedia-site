@@ -189,6 +189,7 @@ function pmCrmPageBucket(lead: LeadData): string {
     return 'ads';
   }
   if (blob.includes('/about')) return 'about';
+  if (blob.includes('/blog') || /profitmedia\.co\.il\/(ru\/)?blog/i.test(lead.referrer || '')) return 'blog';
   return 'home';
 }
 

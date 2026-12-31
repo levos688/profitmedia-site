@@ -80,7 +80,7 @@ CAC = сколько стоил <strong>платящий клиент</strong> �
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-funnel.png" alt="Воронка измерения: заявка, встреча, КП и закрытая сделка" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-funnel.webp" alt="Воронка измерения: заявка, встреча, КП и закрытая сделка" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>При длинном цикле продаж CPL это только первый шаг. Встреча и сделка решают, зарабатывает ли реклама.</figcaption>
 </figure>
 
@@ -258,7 +258,7 @@ Meta и Google могут учиться на том, что случилось 
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-feedback.png" alt="CRM обновляет статусы и возвращает сигнал качества в Meta и Google" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-feedback.webp" alt="CRM обновляет статусы и возвращает сигнал качества в Meta и Google" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>Когда CRM фиксирует, что произошло с заявкой, алгоритм ищет похожих клиентов, не самые дешёвые формы.</figcaption>
 </figure>
 
@@ -269,7 +269,7 @@ Meta и Google могут учиться на том, что случилось 
 <p>
 Именно это мы собираем в системе сделок из рекламы: кампания, тестируемая страница, CRM и обратная связь по качеству на площадку.
 Как это работает на практике:
-<a href="/ru/blog/obratnaya-peredacha-kachestva-lidov-v-meta">обратная передача качества лидов в Meta из CRM</a>.
+<a href="/ru/blog/obratnaya-peredacha-kachestva-lidov-v-meta/">обратная передача качества лидов в Meta из CRM</a>.
 </p>
 
 <h2>Вопросы агентству (или себе)</h2>

@@ -80,7 +80,7 @@ faq: [{"question":"כמה עולה קידום ממומן לעסק קטן?","answ
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/kampeinim-inline-cost-split.png" alt="שני מרכיבי עלות: תקציב מדיה ועלות ניהול הקמפיין" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/kampeinim-inline-cost-split.webp" alt="שני מרכיבי עלות: תקציב מדיה ועלות ניהול הקמפיין" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>תקציב המדיה משולם לרשת. עלות הניהול משולמת על אסטרטגיה, בדיקות ועבודה שוטפת.</figcaption>
 </figure>
 
@@ -109,14 +109,14 @@ faq: [{"question":"כמה עולה קידום ממומן לעסק קטן?","answ
 </div>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/kampeinim-inline-channels.png" alt="בחירת ערוץ: חיפוש פעיל מול יצירת עניין ברשתות" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/kampeinim-inline-channels.webp" alt="בחירת ערוץ: חיפוש פעיל מול יצירת עניין ברשתות" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>חיפוש — כשיש צורך ברור. Meta — כשצריך לעורר עניין.</figcaption>
 </figure>
 
 <h2>קייס אמיתי: מה קרה כשהחלפנו גישה</h2>
 <p>
 <strong>מטבחים בהתאמה אישית:</strong> הקמפיין יוצר פניות ממוקדות ללקוחות שמתקדמים בתהליך מכירה של
-פגישה ושיחה. ברשת Aran Cucine נסגרו שישה עד שמונה עסקאות בחודש ממשפך הפרסום, עם נפח מכירות מעל שלוש מאות אלף שקלים (<a href="/blog/aran-cucine-case-study">לקריאת המקרה המלא</a>).
+פגישה ושיחה. ברשת Aran Cucine נסגרו שישה עד שמונה עסקאות בחודש ממשפך הפרסום, עם נפח מכירות מעל שלוש מאות אלף שקלים (<a href="/blog/aran-cucine-case-study/">לקריאת המקרה המלא</a>).
 </p>
 
 <p><strong>SKI VIP Travel:</strong> טירגוט מדויק ואופטימיזציה שוטפת הובילו לירידה של 46% בעלות לליד.</p>
@@ -144,7 +144,7 @@ faq: [{"question":"כמה עולה קידום ממומן לעסק קטן?","answ
 <li>
 <strong>מדידת כמות לידים בלבד</strong> — ליד זול שלא הופך ללקוח הוא בזבוז כסף, גם אם המספרים בדשבורד
 נראים טוב. למה זה קורה ואיך בודקים עלות לקוח במקום CPL בלבד —
-<a href="/blog/lama-cpl-namukh-lo-maspik">במדריך CPL מול עלות לקוח</a>.
+<a href="/blog/lama-cpl-namukh-lo-maspik/">במדריך CPL מול עלות לקוח</a>.
 </li>
 <li>
 <strong>ויתור על בדיקות A/B</strong> — זו לא המלצה נחמדה, אלא אחת הדרכים המרכזיות בפועל להוריד את

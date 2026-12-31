@@ -3,6 +3,7 @@ import { getUi } from '../../i18n/content';
 import type { Locale } from '../../i18n/config';
 import { getLocalizedPath } from '../../i18n/routes';
 import type { BlogPostData } from '../../lib/blog';
+import { webpSrc } from '../../lib/blog-images';
 
 interface Props {
   post: BlogPostData;
@@ -12,7 +13,7 @@ interface Props {
 
 const { post, locale = post.locale, eager = false } = Astro.props;
 const labels = getUi(locale).blog;
-const href = `${getLocalizedPath('blog', locale)}/${post.slug}`;
+const href = `${getLocalizedPath('blog', locale)}${post.slug}/`;
 
 const formattedDate = post.publishDate.toLocaleDateString(locale === 'he' ? 'he-IL' : 'ru-RU', {
   day: 'numeric',
@@ -24,7 +25,7 @@ const formattedDate = post.publishDate.toLocaleDateString(locale === 'he' ? 'he-
 <a href={href} class="blog-card">
   <span class="blog-card__image-frame">
     <img
-      src={post.image}
+      src={webpSrc(post.image)}
       alt={post.imageAlt}
       class="blog-card__image"
       loading={eager ? 'eager' : 'lazy'}

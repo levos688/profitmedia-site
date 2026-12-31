@@ -3,6 +3,7 @@ import type { Locale } from '../i18n/config';
 const SITE_URL = 'https://profitmedia.co.il';
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+const ORGANIZATION_PROFILES = ['https://www.facebook.com/profitmediaisrael'];
 const LOGO_URL = `${SITE_URL}/icons/site-icon.png`;
 
 export type SchemaNode = Record<string, unknown>;
@@ -58,6 +59,22 @@ export function buildOrganizationSchema(input: {
       audienceType: input.audience,
     },
     availableLanguage: ['he', 'ru'],
+  };
+}
+
+/** Organization node for pages that only reference the publisher by @id. */
+export function buildPublisherSchema(locale: Locale): SchemaNode {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: 'Profit Media',
+    ...(locale === 'he' ? { alternateName: 'פרופיט מדיה' } : {}),
+    url: `${SITE_URL}/`,
+    logo: { '@type': 'ImageObject', url: LOGO_URL },
+    email: 'info@profitmedia.co.il',
+    areaServed: { '@type': 'Country', name: 'Israel' },
+    inLanguage: schemaLanguage(locale),
+    sameAs: ORGANIZATION_PROFILES,
   };
 }
 
@@ -236,13 +253,7 @@ export function buildBlogPostingSchema(input: {
       name: input.author,
       url: input.authorUrl,
     },
-    publisher: {
-      '@id': ORGANIZATION_ID,
-      logo: {
-        '@type': 'ImageObject',
-        url: LOGO_URL,
-      },
-    },
+    publisher: { '@id': ORGANIZATION_ID },
   };
 }
 

@@ -53,9 +53,9 @@ faq:
 
 <p>
 Если вы уже читали
-<a href="/ru/blog/skolko-stoit-digital-agentstvo">из чего складывается стоимость агентства</a>
+<a href="/ru/blog/skolko-stoit-digital-agentstvo/">из чего складывается стоимость агентства</a>
 и
-<a href="/ru/blog/kak-vybrat-digital-agentstvo">какие вопросы задать до выбора</a>,
+<a href="/ru/blog/kak-vybrat-digital-agentstvo/">какие вопросы задать до выбора</a>,
 дальше логичный шаг: превратить разговор в условия, которые можно проверить.
 </p>
 
@@ -108,7 +108,7 @@ faq:
 </div>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/hatzaat-inline-measure.png" alt="Средний CPL против точной связки объявление → встреча → сделка" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/hatzaat-inline-measure.webp" alt="Средний CPL против точной связки объявление → встреча → сделка" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>Средний CPL одинаков у двух историй. Деньги видны только когда встреча и сделка привязаны к источнику.</figcaption>
 </figure>
 
@@ -147,7 +147,7 @@ faq:
 
 <p>
 У Profit Media посадочная страница - часть этой системы, а не приложение к рекламе. Заголовок, кнопка, форма, изображение, видео: каждый элемент постоянно проверяется в паре с альтернативой. Как только статистика показывает, что один вариант стабильно приводит больше заявок или встреч, слабый уходит. Решение принимает не мнение. Принимают цифры конверсии. Подробнее - в материале о
-<a href="/ru/blog/povyshenie-konversii">повышении конверсии</a>.
+<a href="/ru/blog/povyshenie-konversii/">повышении конверсии</a>.
 </p>
 
 <p>
@@ -180,7 +180,7 @@ faq:
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/hatzaat-inline-transparency.png" alt="Живой доступ к кабинету и CRM вместо ежемесячного PDF-отчёта" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/hatzaat-inline-transparency.webp" alt="Живой доступ к кабинету и CRM вместо ежемесячного PDF-отчёта" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>Отчёт раз в месяц не отвечает на страх «куда ушли деньги». Нужен живой кабинет и CRM.</figcaption>
 </figure>
 
@@ -255,9 +255,9 @@ faq:
 
 <p>
 Для структуры бюджета -
-<a href="/ru/blog/skolko-stoit-digital-agentstvo">статья о стоимости агентства</a>.
+<a href="/ru/blog/skolko-stoit-digital-agentstvo/">статья о стоимости агентства</a>.
 Для вопросов на переговорах -
-<a href="/ru/blog/kak-vybrat-digital-agentstvo">12 вопросов подрядчику</a>.
+<a href="/ru/blog/kak-vybrat-digital-agentstvo/">12 вопросов подрядчику</a>.
 Если после сравнения нужна помощь разобрать связку реклама → страница → CRM, можно запросить
 <a href="/ru/#contact">бесплатный разбор</a> без обязательства подписывать договор в тот же день.
 </p>

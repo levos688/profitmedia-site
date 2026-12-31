@@ -1,5 +1,12 @@
 # Profit Media site – last production deploy
 
+## 2026-12-31: blog back on the home page, inner pages in the home design, `pm-release` = `2026-12-31-blog`
+
+- Home (he, ru): blog link in the menu and a 3-article section `#blog` before the FAQ. Static HTML: update the cards by hand.
+- Blog, about and legal pages take the home look from the style block in `src/components/Header.astro`. Their contact block is `src/components/SiteContactForm.astro`; leads from articles are recorded with source `blog`.
+- Every internal URL, canonical and sitemap entry ends with `/` (Cloudflare answers 308 without it). Paths live in `src/i18n/routes.ts`.
+- Article images are served as WebP (`node scripts/convert-webp.mjs` after adding a PNG); the PNG stays for social previews.
+
 ## 2026-12-19: new home page (v2), `pm-release` = `2026-12-19-home-v2`
 
 - The home pages are now static files: `public/index.html` and `public/ru/index.html`, with `public/assets/`. `src/pages/index.astro` and `src/pages/ru/index.astro` were removed on purpose; do not restore them, they would collide with the static files.

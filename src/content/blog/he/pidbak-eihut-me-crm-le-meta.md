@@ -91,7 +91,7 @@ faq:
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-feedback.png" alt="CRM מעדכן סטטוסים ומחזיר אות איכות ל-Meta" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-feedback.webp" alt="CRM מעדכן סטטוסים ומחזיר אות איכות ל-Meta" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>הלולאה: פרסום מביא פנייה, CRM מעדכן מה קרה, Meta מקבלת אות ולומדת לחפש דומים.</figcaption>
 </figure>
 
@@ -134,7 +134,7 @@ faq:
 <li><strong>להחזיר בלי ניקיון נתונים:</strong> לידים כפולים, סטטוסים ישנים, עסקאות בלי מקור. הלמידה מתקלקלת.</li>
 <li><strong>לחכות רק לאלגוריתם.</strong> גם עם פידבק כדאי לייעל ידנית: לכבות קהלים שמביאים טפסים בלי פגישות.</li>
 <li><strong>למדוד רק CPL.</strong> גם אחרי חיבור צריך לראות עלות לפגישה ועלות לקוח. על זה כתבתי ב
-<a href="/blog/lama-cpl-namukh-lo-maspik">למה CPL נמוך לא מספיק</a>.</li>
+<a href="/blog/lama-cpl-namukh-lo-maspik/">למה CPL נמוך לא מספיק</a>.</li>
 </ul>
 
 <h2>איך זה נראה במערכת עסקאות מהפרסום</h2>

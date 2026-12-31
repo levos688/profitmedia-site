@@ -80,7 +80,7 @@ CAC = כמה עלה לכם <strong>לקוח משלם</strong> מהפרסום. נ
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-funnel.png" alt="משפך מדידה: ליד, פגישה, הצעת מחיר ועסקה שנסגרה" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-funnel.webp" alt="משפך מדידה: ליד, פגישה, הצעת מחיר ועסקה שנסגרה" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>בעסק עם מכירה ארוכה, CPL הוא רק השלב הראשון. הפגישה והעסקה הם מה שקובע אם הפרסום מרוויח.</figcaption>
 </figure>
 
@@ -126,7 +126,7 @@ CAC = כמה עלה לכם <strong>לקוח משלם</strong> מהפרסום. נ
 </ol>
 
 <p>
-בקמפיין עבור רשת המטבחים Aran Cucine, לפני שחיברנו שאלון ו-CRM, היו עד שלוש עסקאות בחודש רגיל. אחרי שינוי המסר, הסינון והמעקב, הגענו לשישה–שמונה עסקאות באותו תקציב מדיה (<a href="/blog/aran-cucine-case-study">לקייס המלא על המעבר למערכת עסקאות</a>). ה-CPL עלה במקומות. ה-CAC ירד.
+בקמפיין עבור רשת המטבחים Aran Cucine, לפני שחיברנו שאלון ו-CRM, היו עד שלוש עסקאות בחודש רגיל. אחרי שינוי המסר, הסינון והמעקב, הגענו לשישה–שמונה עסקאות באותו תקציב מדיה (<a href="/blog/aran-cucine-case-study/">לקייס המלא על המעבר למערכת עסקאות</a>). ה-CPL עלה במקומות. ה-CAC ירד.
 </p>
 
 <h2>מדדים ביניים: כשעדיין אין מספיק עסקאות</h2>
@@ -258,7 +258,7 @@ Meta ו-Google יכולים ללמוד ממה שקרה אחרי הליד. פגי
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-feedback.png" alt="CRM מעדכן סטטוסים ומחזיר אות איכות ל-Meta ו-Google" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/lama-cpl-namukh-lo-maspik-inline-feedback.webp" alt="CRM מעדכן סטטוסים ומחזיר אות איכות ל-Meta ו-Google" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>כש-CRM מעדכן מה קרה לפנייה, האלגוריתם לומד לחפש לקוחות דומים, לא רק טפסים זולים.</figcaption>
 </figure>
 
@@ -269,7 +269,7 @@ Meta ו-Google יכולים ללמוד ממה שקרה אחרי הליד. פגי
 <p>
 זה בדיוק מה שבנינו במערכת עסקאות מהפרסום: קמפיין, דף עם בדיקות, CRM, ופידבק איכות חזרה לפלטפורמה.
 איך זה עובד בפועל:
-<a href="/blog/pidbak-eihut-me-crm-le-meta">פידבק איכות מ-CRM ל-Meta</a>.
+<a href="/blog/pidbak-eihut-me-crm-le-meta/">פידבק איכות מ-CRM ל-Meta</a>.
 </p>
 
 <h2>שאלות לשאול את הסוכנות (או את עצמכם)</h2>

@@ -67,7 +67,7 @@ faq:
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/aran-cucine-inline-v2.png" alt="אנליטיקה מקצה לקצה: מקליק ועד עסקאות בשווי גבוה ב־₪" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/aran-cucine-inline-v2.webp" alt="אנליטיקה מקצה לקצה: מקליק ועד עסקאות בשווי גבוה ב־₪" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>חיבור הפרסום ל-CRM: התקציב מנותב רק לקהלים ולמודעות שמביאים עסקאות בפועל.</figcaption>
 </figure>
 

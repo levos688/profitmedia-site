@@ -9,14 +9,14 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 const urlList = [
   `https://${HOST}/`,
-  `https://${HOST}/about`,
-  `https://${HOST}/blog`,
+  `https://${HOST}/about/`,
+  `https://${HOST}/blog/`,
   `https://${HOST}/ru/`,
-  `https://${HOST}/ru/about`,
-  `https://${HOST}/ru/blog`,
-  `https://${HOST}/blog/aran-cucine-case-study`,
-  `https://${HOST}/blog/pidbak-eihut-me-crm-le-meta`,
-  `https://${HOST}/blog/lama-cpl-namukh-lo-maspik`,
+  `https://${HOST}/ru/about/`,
+  `https://${HOST}/ru/blog/`,
+  `https://${HOST}/blog/aran-cucine-case-study/`,
+  `https://${HOST}/blog/pidbak-eihut-me-crm-le-meta/`,
+  `https://${HOST}/blog/lama-cpl-namukh-lo-maspik/`,
 ];
 
 const res = await fetch('https://api.indexnow.org/indexnow', {

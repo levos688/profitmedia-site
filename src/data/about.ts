@@ -2,7 +2,7 @@ export const aboutSeo = {
   title: 'מי אנחנו | Profit Media — עסקאות מהפרסום, לא רק לידים',
   description:
     'לב אוסינובסקי מנהל את Profit Media: קמפיינים, דפי נחיתה ומערכת אופטימיזציה לעסקים עם עסקאות גבוהות. עבודה ישירה, בלי שכבות. אבחון קמפיין חינם.',
-  canonical: 'https://profitmedia.co.il/about',
+  canonical: 'https://profitmedia.co.il/about/',
 };
 
 export const aboutHero = {
@@ -26,23 +26,23 @@ export const aboutGuides = {
   intro: 'לפני שסוגרים עם סוכנות, כדאי להגדיר איך מודדים הצלחה ומה שואלים בפגישה הראשונה.',
   items: [
     {
-      href: '/blog/ekh-livkhor-sohnut-pirsum-digitali',
+      href: '/blog/ekh-livkhor-sohnut-pirsum-digitali/',
       label: 'איך לבחור סוכנות פרסום דיגיטלי לפי עסקאות — לא רק לפי לידים',
     },
     {
-      href: '/blog/kamah-oleh-sohnut-pirsum-digitali',
+      href: '/blog/kamah-oleh-sohnut-pirsum-digitali/',
       label: 'כמה עולה סוכנות פרסום דיגיטלי — ועל מה באמת משלמים',
     },
     {
-      href: '/blog/hatzaat-mehir-ve-hozeh-sohnut',
+      href: '/blog/hatzaat-mehir-ve-hozeh-sohnut/',
       label: 'מה לבדוק בהצעת מחיר: פגישות, עסקאות והחזר כסף מהפרסום',
     },
     {
-      href: '/blog/shipur-yahas-hamara',
+      href: '/blog/shipur-yahas-hamara/',
       label: 'שיפור יחס המרה: למה בדיקת מודעות בלבד כבר לא מספיקה',
     },
     {
-      href: '/blog/kampeinim-memumanim-madrich',
+      href: '/blog/kampeinim-memumanim-madrich/',
       label: 'קמפיינים ממומנים: כמה זה באמת עולה ולמי זה מתאים',
     },
   ],

@@ -212,7 +212,7 @@ export const home = {
         'Profit Media строит систему сделок из рекламы: кампании в Facebook, Instagram и Google, страницу или квиз с интеллектуальными тестами, CRM с учётом сумм сделок и передачу данных о качестве платформам. Она предназначена для бизнеса, где продажи происходят в разговоре, переписке или на встрече.',
       keywords: ['управление рекламой', 'дорогие сделки', 'удалённая работа'],
       relatedLink: {
-        href: '/ru/blog/kak-vybrat-digital-agentstvo',
+        href: '/ru/blog/kak-vybrat-digital-agentstvo/',
         label: 'Гид: как выбрать digital-агентство по сделкам, а не только по CPL',
       },
     },
@@ -228,7 +228,7 @@ export const home = {
         'Часто кампания оптимизирована на количество обращений без учёта сделок и передачи данных обратно в Meta. Слабая квалификация или универсальная страница привлекают людей из любопытства. В нашей системе страница тестируется и улучшается, CRM отслеживает движение к сделке, а алгоритм получает данные о качестве, а не только о клике.',
       keywords: ['некачественные лиды', 'квалификация лидов', 'конверсия в сделку'],
       relatedLink: {
-        href: '/ru/blog/kak-vybrat-digital-agentstvo',
+        href: '/ru/blog/kak-vybrat-digital-agentstvo/',
         label: 'Почему низкий CPL недостаточен — и как сравнивать агентства по стоимости клиента',
       },
     },
@@ -483,7 +483,7 @@ export const home = {
     barsCaption: 'Закрытые сделки по кухням за месяц по данным CRM Aran Cucine.',
     honesty: '',
     disclaimer: 'По данным, предоставленным Aran Cucine и внесённым в CRM. Точные суммы конфиденциальны.',
-    caseStudyHref: '/ru/blog/kejs-aran-cucine',
+    caseStudyHref: '/ru/blog/kejs-aran-cucine/',
     caseStudyCta: 'Читать полный кейс',
   },
 } satisfies HomeContent;

@@ -1,0 +1,166 @@
+---
+/** Contact block of the inner pages: same structure, wording and look as the form on the home page. */
+import type { Locale } from '../i18n/config';
+import { getLocalizedPath } from '../i18n/routes';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'he' } = Astro.props;
+const thankYouUrl = getLocalizedPath('thankYou', locale);
+const privacyHref = getLocalizedPath('privacy', locale);
+
+const t = locale === 'he'
+  ? {
+      title: 'בואו נבדוק כמה עולה לכם כל עסקה',
+      titleMuted: 'ומה אפשר לשפר.',
+      sub: 'השאירו פרטים לשיחה או כתבו ב-WhatsApp והעוזר האוטומטי שלנו יענה מיד.',
+      callTitle: 'מה קורה בשיחה',
+      callItems: ['בודקים כמה עולה לכם היום כל עסקה', 'רואים את המערכת עובדת', 'מקבלים מחיר ותוכנית עבודה'],
+      whatsapp: 'נסו את הבוט ב-WhatsApp · עונה 24/7',
+      whatsappText: 'היי לב, קראתי את הבלוג של ProfitMedia ואשמח לדבר על הדגמה חיה למערכת AI-CRM',
+      eyebrow: 'חוזרים תוך 1–2 שעות',
+      formTitle: 'קבלו הדגמה חיה חינם',
+      formSub: 'לב חוזר אליכם אישית בשעות העבודה, בלי התחייבות',
+      name: 'שם מלא',
+      namePlaceholder: 'השם שלך',
+      nameError: 'נא להזין שם מלא',
+      phone: 'טלפון נייד',
+      phoneError: 'נא להזין מספר טלפון תקין',
+      vertical: 'תחום העסק',
+      verticalPlaceholder: 'לדוגמה: מרפאת שיניים',
+      verticalError: 'נא להזין את תחום העסק',
+      privacy: ['קראתי ואני מאשר/ת את ', 'מדיניות הפרטיות', ' ומסכים/ה לשמירת המידע ולקבלת מענה לפנייתי בטלפון וב-WhatsApp (חובה).'],
+      privacyError: 'יש לאשר את מדיניות הפרטיות',
+      sending: 'שולח…',
+      genericError: 'שגיאה בשליחה. נסו שוב או כתבו ל-info@profitmedia.co.il',
+    }
+  : {
+      title: 'Давайте посчитаем, сколько вам стоит сделка,',
+      titleMuted: 'и что можно улучшить.',
+      sub: 'Оставьте контакты для звонка или напишите в WhatsApp: наш автоматический помощник ответит сразу.',
+      callTitle: 'Что будет в разговоре',
+      callItems: ['Посчитаем, сколько вам сегодня стоит сделка', 'Покажем систему в работе', 'Назовём цену и план работы'],
+      whatsapp: 'Проверьте нашего бота в WhatsApp · отвечает 24/7',
+      whatsappText: 'Здравствуйте, Лев! Пишу из блога ProfitMedia, хочу посмотреть демо AI-CRM.',
+      eyebrow: 'Ответим за 1–2 часа',
+      formTitle: 'Получить живое демо бесплатно',
+      formSub: 'Лев перезвонит вам лично в рабочее время, без обязательств',
+      name: 'Имя и фамилия',
+      namePlaceholder: 'Как вас зовут',
+      nameError: 'Укажите имя',
+      phone: 'Мобильный телефон',
+      phoneError: 'Проверьте номер телефона',
+      vertical: 'Сфера бизнеса',
+      verticalPlaceholder: 'Например: стоматология',
+      verticalError: 'Укажите сферу бизнеса',
+      privacy: ['Я принимаю ', 'политику конфиденциальности', ' и согласен(на) на хранение данных и ответ на заявку по телефону и в WhatsApp (обязательно).'],
+      privacyError: 'Нужно принять политику конфиденциальности',
+      sending: 'Отправляем…',
+      genericError: 'Не удалось отправить. Попробуйте ещё раз или напишите на info@profitmedia.co.il',
+    };
+
+const whatsappHref = `https://wa.me/972552546445?text=${encodeURIComponent(t.whatsappText)}`;
+---
+
+<section id="contact" class="site-contact">
+  <div class="site-contact__inner">
+    <div class="site-contact__top">
+      <h2 class="site-contact__title">{t.title} <span>{t.titleMuted}</span></h2>
+      <p class="site-contact__sub">{t.sub}</p>
+    </div>
+
+    <div class="site-contact__card">
+      <div class="site-contact__call">
+        <div>
+          <h3>{t.callTitle}</h3>
+          <ul>
+            {t.callItems.map((item) => (
+              <li>
+                <span class="site-contact__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="site-contact__channels">
+          <a class="site-contact__channel site-contact__channel--wa" href={whatsappHref} target="_blank" rel="noopener">{t.whatsapp}</a>
+          <a class="site-contact__channel" href="mailto:info@profitmedia.co.il"><bdi>info@profitmedia.co.il</bdi></a>
+        </div>
+      </div>
+
+      <div class="site-contact__form">
+        <p class="site-contact__eyebrow">{t.eyebrow}</p>
+        <h3>{t.formTitle}</h3>
+        <p class="site-contact__form-sub">{t.formSub}</p>
+
+        <form
+          id="preview-contact-form"
+          method="POST"
+          action="#"
+          novalidate
+          data-locale={locale}
+          data-thank-you={thankYouUrl}
+          data-sending={t.sending}
+          data-name-error={t.nameError}
+          data-phone-error={t.phoneError}
+          data-vertical-error={t.verticalError}
+          data-privacy-error={t.privacyError}
+          data-generic-error={t.genericError}
+          data-submit-label={t.formTitle}
+        >
+          <div class="site-field">
+            <label for="preview-name">{t.name}</label>
+            <input type="text" id="preview-name" name="name" required autocomplete="name" placeholder={t.namePlaceholder} aria-describedby="preview-name-error" />
+            <p id="preview-name-error" class="site-field__error hidden" role="alert"></p>
+          </div>
+          <div class="site-field">
+            <label for="preview-phone">{t.phone}</label>
+            <input type="tel" id="preview-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="050-000-0000" aria-describedby="preview-phone-error" />
+            <p id="preview-phone-error" class="site-field__error hidden" role="alert"></p>
+          </div>
+          <div class="site-field">
+            <label for="preview-vertical">{t.vertical}</label>
+            <input type="text" id="preview-vertical" name="vertical" required placeholder={t.verticalPlaceholder} aria-describedby="preview-vertical-error" />
+            <p id="preview-vertical-error" class="site-field__error hidden" role="alert"></p>
+          </div>
+
+          <label class="site-privacy">
+            <input type="checkbox" id="preview-privacy" name="privacy" required aria-describedby="preview-privacy-error" />
+            <span>{t.privacy[0]}<a href={privacyHref} target="_blank" rel="noopener">{t.privacy[1]}</a>{t.privacy[2]}</span>
+          </label>
+          <p id="preview-privacy-error" class="site-field__error site-field__error--privacy hidden" role="alert"></p>
+
+          <button type="submit" id="preview-contact-submit" class="btn-yellow site-contact__submit">
+            <span id="preview-contact-submit-label">{t.formTitle}</span>
+          </button>
+          <p id="preview-form-status" class="site-field__error hidden" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/preview-contact';
+
+  // Short code in the first WhatsApp message ties the chat to this page (same as on the home page).
+  let code = '';
+  let sent = false;
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href*="wa.me/972552546445"]');
+    if (!link) return;
+    if (!code) code = `0-${`${Math.random().toString(36).slice(2, 6)}0000`.slice(0, 4).toUpperCase()}`;
+    const text = (new URL(link.href).searchParams.get('text') || '').replace(/ \(קוד: [^)]*\)$/, '');
+    link.href = `https://wa.me/972552546445?text=${encodeURIComponent(`${text} (קוד: ${code})`)}`;
+    if (!sent) {
+      sent = navigator.sendBeacon(
+        'https://crm.profitmedia.co.il/api/public/wa-click',
+        JSON.stringify({ code, url: location.href }),
+      );
+    }
+  }, true);
+</script>

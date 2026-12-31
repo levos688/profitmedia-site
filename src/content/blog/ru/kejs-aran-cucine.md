@@ -6,7 +6,7 @@ title: "Как мы перестали гнаться за дешёвыми ли
 seoTitle: "Кейс Aran Cucine: от 0–4 сделок к пикам 10+ сделок и ₪450K+ в месяц | Profit Media"
 description: "Как израильская сеть итальянских кухонь Aran Cucine выросла от 0–4 сделок в месяц до двузначных пиков 10+ сделок и более ₪450,000 в месяц на том же бюджете с помощью AI-CRM и Meta CAPI."
 excerpt: "От месяцев с 0–4 сделками к пикам свыше 10 сделок и более ₪450,000 в месяц — на том же рекламном бюджете. Как мы поэтапно внедрили AI-CRM, WhatsApp AI и оптимизацию на сделки."
-category: "Контекстная реклама"
+category: "Метрики и оптимизация"
 publishDate: 2026-09-10
 updatedDate: 2026-12-08
 readingMinutes: 8
@@ -67,7 +67,7 @@ faq:
 </p>
 
 <figure class="blog-inline-figure">
-<img src="/images/blog/aran-cucine-inline-v2.png" alt="Сквозная аналитика: от клика до выручки в ₪" width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/images/blog/aran-cucine-inline-v2.webp" alt="Сквозная аналитика: от клика до выручки в ₪" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>Связка рекламы и CRM: бюджет распределяется только туда, откуда приходят реальные сделки.</figcaption>
 </figure>
 

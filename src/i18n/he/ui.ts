@@ -150,7 +150,7 @@ export const ui = {
   modal: {
     close: 'סגור',
     title: 'קבלו אבחון חינם',
-    subtitle: 'מענה אישי תוך 24 שעות',
+    subtitle: 'לב חוזר אליכם אישית תוך 1–2 שעות, בשעות העבודה',
     benefitsLabel: 'מה מקבלים',
   },
   blog: {

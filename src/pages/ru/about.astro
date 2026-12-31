@@ -5,7 +5,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import AboutContent from '../../components/AboutContent.astro';
 import LeadCaptureModal from '../../components/preview/LeadCaptureModal.astro';
-import PreviewContactForm from '../../components/preview/PreviewContactForm.astro';
+import SiteContactForm from '../../components/SiteContactForm.astro';
 import { getContent } from '../../i18n/content';
 import {
   buildAboutPageSchema,
@@ -66,26 +66,19 @@ const contactCopy = {
     data-locale={locale}
     data-lead-source="about"
     data-lead-source-prefix="about"
-    data-thank-you="/ru/thank-you"
+    data-thank-you="/ru/thank-you/"
   >
     <Header locale={locale} routeId="about" nav={home.nav} cta={home.cta} />
     <AboutContent content={about}>
-      <PreviewContactForm
-        locale={locale}
-        cta={home.cta}
-        strings={ui.form}
-        thankYouUrl="/ru/thank-you"
-        privacyHref="/ru/prat"
-        copy={contactCopy}
-      />
+      <SiteContactForm locale="ru" />
     </AboutContent>
     <Footer locale={locale} routeId="about" />
     <LeadCaptureModal
       locale={locale}
       strings={ui.form}
-      thankYouUrl="/ru/thank-you"
+      thankYouUrl="/ru/thank-you/"
       modal={ui.modal}
-      privacyHref="/ru/prat"
+      privacyHref="/ru/prat/"
     />
   </div>
 </Layout>

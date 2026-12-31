@@ -33,7 +33,7 @@ async function getIndexablePairs(): Promise<LocalizedPaths[]> {
 
   for (const post of posts.flat()) {
     const pair = articles.get(post.data.translationKey) ?? {};
-    pair[post.data.locale] = `${routePairs.blog[post.data.locale]}/${post.data.slug}`;
+    pair[post.data.locale] = `${routePairs.blog[post.data.locale]}${post.data.slug}/`;
     const stamp = (post.data.updatedDate ?? post.data.publishDate).getTime();
     pair.lastmodMs = Math.max(pair.lastmodMs ?? 0, stamp);
     articles.set(post.data.translationKey, pair);

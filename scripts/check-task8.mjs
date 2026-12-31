@@ -41,19 +41,19 @@ const assertVisible = (visible, value, label) => {
 
 const routePairs = [
   ['/', '/ru/'],
-  ['/about', '/ru/about'],
-  ['/blog', '/ru/blog'],
-  ['/blog/aran-cucine-case-study', '/ru/blog/kejs-aran-cucine'],
-  ['/blog/shipur-yahas-hamara', '/ru/blog/povyshenie-konversii'],
-  ['/blog/ekh-livkhor-sohnut-pirsum-digitali', '/ru/blog/kak-vybrat-digital-agentstvo'],
-  ['/blog/kamah-oleh-sohnut-pirsum-digitali', '/ru/blog/skolko-stoit-digital-agentstvo'],
-  ['/blog/hatzaat-mehir-ve-hozeh-sohnut', '/ru/blog/kommercheskoe-predlozhenie-i-dogovor'],
-  ['/blog/daf-nechita-mul-daf-habayit', '/ru/blog/lending-ili-glavnaya'],
-  ['/blog/kampeinim-memumanim-madrich', '/ru/blog/kontekstnaya-reklama'],
-  ['/blog/lama-cpl-namukh-lo-maspik', '/ru/blog/pochemu-deshevyy-lid-ne-vygoda'],
-  ['/blog/pidbak-eihut-me-crm-le-meta', '/ru/blog/obratnaya-peredacha-kachestva-lidov-v-meta'],
+  ['/about/', '/ru/about/'],
+  ['/blog/', '/ru/blog/'],
+  ['/blog/aran-cucine-case-study/', '/ru/blog/kejs-aran-cucine/'],
+  ['/blog/shipur-yahas-hamara/', '/ru/blog/povyshenie-konversii/'],
+  ['/blog/ekh-livkhor-sohnut-pirsum-digitali/', '/ru/blog/kak-vybrat-digital-agentstvo/'],
+  ['/blog/kamah-oleh-sohnut-pirsum-digitali/', '/ru/blog/skolko-stoit-digital-agentstvo/'],
+  ['/blog/hatzaat-mehir-ve-hozeh-sohnut/', '/ru/blog/kommercheskoe-predlozhenie-i-dogovor/'],
+  ['/blog/daf-nechita-mul-daf-habayit/', '/ru/blog/lending-ili-glavnaya/'],
+  ['/blog/kampeinim-memumanim-madrich/', '/ru/blog/kontekstnaya-reklama/'],
+  ['/blog/lama-cpl-namukh-lo-maspik/', '/ru/blog/pochemu-deshevyy-lid-ne-vygoda/'],
+  ['/blog/pidbak-eihut-me-crm-le-meta/', '/ru/blog/obratnaya-peredacha-kachestva-lidov-v-meta/'],
 ];
-const outputPath = (path) => path === '/' ? 'dist/index.html' : `dist${path}/index.html`;
+const outputPath = (path) => path === '/' ? 'dist/index.html' : `dist${path}index.html`;
 const pageDescriptors = routePairs.flatMap(([he, ru]) => [
   { locale: 'he-IL', path: he, file: outputPath(he) },
   { locale: 'ru', path: ru, file: outputPath(ru) },

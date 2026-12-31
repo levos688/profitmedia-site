@@ -95,6 +95,11 @@
           '@media (max-width:480px){.pm-fab{width:34px!important;height:34px!important;}' +
           '.pm-fab-icon svg{width:18px!important;height:18px!important;}' +
           '.pm-panel{width:100vw!important;max-width:100vw!important;}}';
+        // Profit Media's own pages (they have the shared header): same button color as the home page.
+        if (document.getElementById('site-header')) {
+          style.textContent += '.pm-fab,.pm-fab:focus{background:#1E293B!important;border-radius:0 10px 10px 0!important;}' +
+            '.pm-fab:hover{background:#2563EB!important;}';
+        }
         shadow.appendChild(style);
       }
 

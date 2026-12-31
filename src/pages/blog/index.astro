@@ -17,7 +17,7 @@ const blogSeo = {
   title: 'בלוג Profit Media — מדריכים על פרסום ממומן וקמפיינים',
   description:
     'מדריכים מעשיים על קמפיינים ממומנים בפייסבוק, אינסטגרם וגוגל — עלויות, קייסים אמיתיים וטעויות נפוצות לעסקים בישראל.',
-  canonical: 'https://profitmedia.co.il/blog',
+  canonical: 'https://profitmedia.co.il/blog/',
 };
 const blogHeading = 'מדריכים ותובנות על פרסום ממומן';
 const blogIntro = 'תוכן מעשי על קמפיינים בפייסבוק, אינסטגרם וגוגל — בלי הבטחות גורפות, עם קייסים ומספרים אמיתיים.';
@@ -29,7 +29,7 @@ const blogSchema = buildSchemaGraph([
     description: blogIntro,
     posts: blogPosts.map((post) => ({
       title: post.data.title,
-      url: `https://profitmedia.co.il/blog/${post.data.slug}`,
+      url: `https://profitmedia.co.il/blog/${post.data.slug}/`,
       publishDate: post.data.publishDate.toISOString().slice(0, 10),
     })),
   }),
@@ -44,6 +44,7 @@ const blogSchema = buildSchemaGraph([
   routeId="blog"
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(blogSchema)} />
+  <div data-lead-page data-locale="he" data-lead-source="blog" data-thank-you="/thank-you/">
   <Header locale={locale} routeId="blog" nav={home.nav} cta={home.cta} />
   <main id="main-content">
     <section class="blog-hero section-padding">
@@ -75,11 +76,12 @@ const blogSchema = buildSchemaGraph([
   <LeadCaptureModal
     locale={locale}
     strings={ui.form}
-    thankYouUrl="/thank-you"
+    thankYouUrl="/thank-you/"
     modal={ui.modal}
-    privacyHref="/prat"
+    privacyHref="/prat/"
   />
-  <StickyMobileCta label={home.cta} ariaLabel={ui.accessibility.ctaRegion} />
+  <StickyMobileCta label={home.cta} ariaLabel={ui.accessibility.ctaRegion} opensLeadModal />
+  </div>
 </Layout>
 
 <style>
