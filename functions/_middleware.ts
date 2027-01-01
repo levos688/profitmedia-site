@@ -33,6 +33,13 @@ export async function onRequest(context: { request: Request; env: Env; next: () 
     });
   }
 
+  // One address for search engines: Bing indexed part of the pages under www and dropped the main URLs.
+  // GET and HEAD only, so a form sent from an open www page still works.
+  if (url.hostname === 'www.profitmedia.co.il' && (request.method === 'GET' || request.method === 'HEAD')) {
+    url.hostname = 'profitmedia.co.il';
+    return Response.redirect(url.toString(), 301);
+  }
+
   if (
     path !== '/donhin/ab-stats' &&
     path !== '/home/ab-stats' &&

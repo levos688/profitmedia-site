@@ -1,5 +1,9 @@
 # Profit Media site – last production deploy
 
+## 2027-01-01: www redirects to the main address
+
+- `functions/_middleware.ts`: GET and HEAD on `www.profitmedia.co.il` return 301 to `profitmedia.co.il` with path and query kept. Bing had dropped Russian articles in favour of the www copy.
+
 ## 2027-01-01: article about paid advertising rewritten
 
 - `/blog/kampeinim-memumanim-madrich/` and `/ru/blog/kontekstnaya-reklama/`. Click and inquiry prices are from our own ad accounts (2026); market ranges checked 2027-01-01, rounded, with no competitor names or links.
