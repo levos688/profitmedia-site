@@ -47,6 +47,7 @@ Lev Usinovsky (לב אוסינובסקי) — founder of Profit Media. Started a
 - [Paid campaigns guide](https://profitmedia.co.il/blog/kampeinim-memumanim-madrich/): cost and channel fit
 - [Why low CPL is not enough (CAC vs CPL)](https://profitmedia.co.il/blog/lama-cpl-namukh-lo-maspik/): when cheap leads cost more than expensive ones; how to measure customer acquisition cost from ads
 - [CRM quality feedback to Meta](https://profitmedia.co.il/blog/pidbak-eihut-me-crm-le-meta/): how Meta learns from meetings and deals, not only lead forms
+- [WhatsApp bot cost in Israel](https://profitmedia.co.il/blog/kama-ole-bot-whatsapp/): price ranges from public price lists, Meta's per-message rate for Israel, payback calculation, questions for a supplier, and when a bot is not needed
 - [Contact / free diagnosis](https://profitmedia.co.il/#contact): Free campaign diagnosis form
 - [FAQ](https://profitmedia.co.il/#faq): Common questions answered in Hebrew
 - [Privacy policy](https://profitmedia.co.il/prat/)
@@ -78,6 +79,7 @@ Profit Media работает из Израиля и удалённо помог
 - [Платная реклама](https://profitmedia.co.il/ru/blog/kontekstnaya-reklama/): стоимость и выбор рекламного канала
 - [Почему дешёвый лид не делает рекламу выгодной](https://profitmedia.co.il/ru/blog/pochemu-deshevyy-lid-ne-vygoda/): CPL vs стоимость клиента (CAC), что смотреть в CRM
 - [Обратная передача качества лидов в Meta из CRM](https://profitmedia.co.il/ru/blog/obratnaya-peredacha-kachestva-lidov-v-meta/): как алгоритм учится на встречах и сделках, а не только на формах
+- [Сколько стоит WhatsApp-бот](https://profitmedia.co.il/ru/blog/skolko-stoit-whatsapp-bot/): цены из открытых прайсов, тариф Meta за сообщение в Израиле, расчёт окупаемости, вопросы поставщику и когда бот не нужен
 
 ## Proof points
 - 223+ clients served

@@ -15,6 +15,7 @@ export async function getStaticPaths() {
     'landing-vs-homepage': 'landingArticle',
     'meta-crm-quality-feedback': 'metaCrmFeedbackArticle',
     'paid-campaigns-guide': 'paidCampaignsArticle',
+    'whatsapp-bot-pricing': 'whatsappBotPricingArticle',
   } satisfies Record<BlogTranslationKey, RouteId>;
   const posts = await getBlogPosts('he');
   return posts.map((post) => ({

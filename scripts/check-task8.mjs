@@ -53,6 +53,7 @@ const routePairs = [
   ['/blog/kampeinim-memumanim-madrich/', '/ru/blog/kontekstnaya-reklama/'],
   ['/blog/lama-cpl-namukh-lo-maspik/', '/ru/blog/pochemu-deshevyy-lid-ne-vygoda/'],
   ['/blog/pidbak-eihut-me-crm-le-meta/', '/ru/blog/obratnaya-peredacha-kachestva-lidov-v-meta/'],
+  ['/blog/kama-ole-bot-whatsapp/', '/ru/blog/skolko-stoit-whatsapp-bot/'],
 ];
 const outputPath = (path) => path === '/' ? 'dist/index.html' : `dist${path}index.html`;
 const pageDescriptors = routePairs.flatMap(([he, ru]) => [
@@ -136,11 +137,11 @@ assert.ok(existsSync(sitemapPath), 'Generated sitemap is missing');
 execFileSync('/usr/bin/xmllint', ['--noout', sitemapPath], { stdio: 'pipe' });
 const sitemap = read('dist/sitemap.xml');
 const urlBlocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
-assert.equal(urlBlocks.length, 26, 'Sitemap must contain exactly 26 URL entries');
+assert.equal(urlBlocks.length, 28, 'Sitemap must contain exactly 28 URL entries');
 const actualUrls = urlBlocks.map((block) => decodeHtml(block.match(/<loc>(.*?)<\/loc>/)?.[1] ?? ''));
 const expectedUrls = routePairs.flatMap(([he, ru]) => [`${site}${he}`, `${site}${ru}`]);
 assert.deepEqual([...actualUrls].sort(), [...expectedUrls].sort(), 'Sitemap URL set is not exact');
-assert.equal(new Set(actualUrls).size, 26, 'Sitemap contains duplicate URLs');
+assert.equal(new Set(actualUrls).size, 28, 'Sitemap contains duplicate URLs');
 
 for (const [he, ru] of routePairs) {
   for (const path of [he, ru]) {

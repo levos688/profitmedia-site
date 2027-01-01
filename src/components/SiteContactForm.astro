@@ -5,13 +5,15 @@ import { getLocalizedPath } from '../i18n/routes';
 
 interface Props {
   locale?: Locale;
+  /** 'bot' speaks about the WhatsApp bot instead of the ads (article about the bot). */
+  topic?: 'ads' | 'bot';
 }
 
-const { locale = 'he' } = Astro.props;
+const { locale = 'he', topic = 'ads' } = Astro.props;
 const thankYouUrl = getLocalizedPath('thankYou', locale);
 const privacyHref = getLocalizedPath('privacy', locale);
 
-const t = locale === 'he'
+const base = locale === 'he'
   ? {
       title: 'בואו נבדוק כמה עולה לכם כל עסקה',
       titleMuted: 'ומה אפשר לשפר.',
@@ -61,7 +63,27 @@ const t = locale === 'he'
       genericError: 'Не удалось отправить. Попробуйте ещё раз или напишите на info@profitmedia.co.il',
     };
 
-const whatsappHref = `https://wa.me/972552546445?text=${encodeURIComponent(t.whatsappText)}`;
+const botTexts = locale === 'he'
+  ? {
+      title: 'בואו נבדוק אם בוט ישתלם לכם',
+      titleMuted: 'לפי המספרים שלכם.',
+      sub: 'השאירו פרטים לשיחה או נסו את הבוט עכשיו ב-WhatsApp.',
+      callItems: ['בודקים כמה פניות נשארות היום בלי תשובה', 'רואים איך הבוט עונה וקובע תור', 'מקבלים מחיר סופי ומועד התחלה'],
+      formTitle: 'לקבוע שיחה על הבוט',
+    }
+  : {
+      title: 'Давайте проверим, выгоден ли вам бот,',
+      titleMuted: 'по вашим числам.',
+      sub: 'Оставьте контакты для звонка или попробуйте бота в WhatsApp прямо сейчас.',
+      callItems: ['Посчитаем, сколько обращений остаётся без ответа', 'Покажем, как бот отвечает и записывает', 'Назовём точную цену и дату запуска'],
+      formTitle: 'Обсудить бота со Львом',
+    };
+const t = topic === 'bot' ? { ...base, ...botTexts } : base;
+
+// The bot page adds the source label to the demo message.
+const whatsappHref = topic === 'bot'
+  ? getLocalizedPath('whatsappBot', locale)
+  : `https://wa.me/972552546445?text=${encodeURIComponent(t.whatsappText)}`;
 ---
 
 <section id="contact" class="site-contact">

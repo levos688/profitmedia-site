@@ -16,6 +16,7 @@ const blog = defineCollection({
       'landing-vs-homepage',
       'meta-crm-quality-feedback',
       'paid-campaigns-guide',
+      'whatsapp-bot-pricing',
     ]),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     title: z.string(),

@@ -1,5 +1,11 @@
 # Profit Media site – last production deploy
 
+## 2027-01-01: article about the price of a WhatsApp bot
+
+- `/blog/kama-ole-bot-whatsapp/` and `/ru/blog/skolko-stoit-whatsapp-bot/`. Market prices and Meta rates were checked on 2027-01-01; recheck them when updating.
+- This article shows its own button and form texts about the bot (`isBotArticle` in `BlogArticleLayout.astro`).
+- `scripts/ping-indexnow.mjs` now submits every URL of the live sitemap.
+
 ## 2027-01-01: page about the WhatsApp bot, `/whatsapp-bot/` and `/ru/whatsapp-bot/`
 
 - Generated: edit the texts in `scripts/whatsapp-bot/build.py`, run it, commit the result. Prices must match `demo.ts` and `texts.ts` in pm-crm.

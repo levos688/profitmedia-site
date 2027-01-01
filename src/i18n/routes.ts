@@ -41,6 +41,10 @@ export const routePairs = {
     he: '/blog/pidbak-eihut-me-crm-le-meta/',
     ru: '/ru/blog/obratnaya-peredacha-kachestva-lidov-v-meta/',
   },
+  whatsappBotPricingArticle: {
+    he: '/blog/kama-ole-bot-whatsapp/',
+    ru: '/ru/blog/skolko-stoit-whatsapp-bot/',
+  },
   whatsappBot: { he: '/whatsapp-bot/', ru: '/ru/whatsapp-bot/' },
   thankYou: { he: '/thank-you/', ru: '/ru/thank-you/' },
   privacy: { he: '/prat/', ru: '/ru/prat/' },

@@ -53,7 +53,7 @@ async function getIndexablePairs(): Promise<LocalizedPaths[]> {
       };
     });
 
-  const expectedPairs = 4 + 9; // home, about, blog index, WhatsApp bot + nine article pairs
+  const expectedPairs = 4 + 10; // home, about, blog index, WhatsApp bot + ten article pairs
   if (fixedPairs.length + articlePairs.length !== expectedPairs) {
     throw new Error(
       `Sitemap must contain exactly ${expectedPairs} indexable route pairs, got ${fixedPairs.length + articlePairs.length}`,

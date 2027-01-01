@@ -1,25 +1,17 @@
 #!/usr/bin/env node
 /**
- * Submits core ProfitMedia URLs to IndexNow (Bing, Yandex, ChatGPT Search via Bing index).
+ * Submits every ProfitMedia sitemap URL to IndexNow (Bing, Yandex, ChatGPT Search via Bing index).
  * Run after production deploy: node scripts/ping-indexnow.mjs
  */
 const HOST = 'profitmedia.co.il';
 const KEY = 'pm-indexnow-8f3c2a91b4e7d605a1f2c8e4b9073d52';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
-const urlList = [
-  `https://${HOST}/`,
-  `https://${HOST}/about/`,
-  `https://${HOST}/blog/`,
-  `https://${HOST}/whatsapp-bot/`,
-  `https://${HOST}/ru/whatsapp-bot/`,
-  `https://${HOST}/ru/`,
-  `https://${HOST}/ru/about/`,
-  `https://${HOST}/ru/blog/`,
-  `https://${HOST}/blog/aran-cucine-case-study/`,
-  `https://${HOST}/blog/pidbak-eihut-me-crm-le-meta/`,
-  `https://${HOST}/blog/lama-cpl-namukh-lo-maspik/`,
-];
+// Every indexable page comes from the live sitemap, so a new article is never forgotten.
+const sitemap = await (await fetch(`https://${HOST}/sitemap.xml`)).text();
+const urlList = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+if (urlList.length < 20) throw new Error(`Sitemap looks wrong: ${urlList.length} URLs`);
+console.log(`Submitting ${urlList.length} URLs`);
 
 const res = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',

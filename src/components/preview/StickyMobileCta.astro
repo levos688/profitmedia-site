@@ -3,17 +3,20 @@ interface Props {
   label?: string;
   ariaLabel?: string;
   opensLeadModal?: boolean;
+  /** A link instead of the lead form. */
+  href?: string;
 }
 
 const {
   label = 'קבלו אבחון קמפיין חינם',
   ariaLabel = 'קריאה לפעולה',
   opensLeadModal = false,
+  href,
 } = Astro.props;
 ---
 
 <div class="sticky-cta" aria-label={ariaLabel}>
-  <button
+  {href ? <a class="btn-yellow sticky-cta__btn" data-cta="sticky" href={href}>{label}</a> : <button
     type="button"
     class="btn-yellow sticky-cta__btn"
     data-ab-sticky-label
@@ -21,5 +24,5 @@ const {
     data-lead-modal-open={opensLeadModal || undefined}
   >
     {label}
-  </button>
+  </button>}
 </div>

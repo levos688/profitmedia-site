@@ -122,6 +122,18 @@ const { class: className = '' } = Astro.props;
     vertical-align: top;
   }
 
+  @media (max-width: 480px) {
+    .blog-prose :global(table) {
+      font-size: 1rem;
+    }
+
+    .blog-prose :global(th),
+    .blog-prose :global(td) {
+      padding: 0.6rem 0.5rem;
+      hyphens: auto;
+    }
+  }
+
   .blog-prose :global(th) {
     background: rgba(101, 21, 97, 0.06);
     color: #29102c;
