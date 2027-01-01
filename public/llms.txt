@@ -44,7 +44,7 @@ Lev Usinovsky (לב אוסינובסקי) — founder of Profit Media. Started a
 - [Aran Cucine case study](https://profitmedia.co.il/blog/aran-cucine-case-study/): kitchen chain that went from months with 0–4 ad-driven deals to peak months of 10+ deals and over ILS 450,000, on the same media budget (~ILS 15,000), via end-to-end analytics, self-booked meetings, and CRM feedback to Meta/Google
 - [Conversion improvement](https://profitmedia.co.il/blog/shipur-yahas-hamara/): why testing ads alone is not enough
 - [Landing page vs homepage](https://profitmedia.co.il/blog/daf-nechita-mul-daf-habayit/): where to send paid traffic
-- [Paid campaigns guide](https://profitmedia.co.il/blog/kampeinim-memumanim-madrich/): cost and channel fit
+- [Paid campaigns guide](https://profitmedia.co.il/blog/kampeinim-memumanim-madrich/): management fees and media budgets in Israel, click and lead cost from our own 2026 campaigns, price ranges by industry, cost-per-customer calculation, a dated kitchen-chain comparison, and channel choice
 - [Why low CPL is not enough (CAC vs CPL)](https://profitmedia.co.il/blog/lama-cpl-namukh-lo-maspik/): when cheap leads cost more than expensive ones; how to measure customer acquisition cost from ads
 - [CRM quality feedback to Meta](https://profitmedia.co.il/blog/pidbak-eihut-me-crm-le-meta/): how Meta learns from meetings and deals, not only lead forms
 - [WhatsApp bot cost in Israel](https://profitmedia.co.il/blog/kama-ole-bot-whatsapp/): price ranges from public price lists, Meta's per-message rate for Israel, payback calculation, questions for a supplier, and when a bot is not needed
@@ -76,7 +76,7 @@ Profit Media работает из Израиля и удалённо помог
 - [Коммерческое предложение агентства: сделки, не только лиды](https://profitmedia.co.il/ru/blog/kommercheskoe-predlozhenie-i-dogovor/): как проверить условия по стоимости встречи, сделкам в CRM, доступу к кабинету и тестам страницы
 - [Кейс Aran Cucine](https://profitmedia.co.il/ru/blog/kejs-aran-cucine/): от месяцев с 0–4 сделками из рекламы к пикам 10+ сделок и более 450 000 ₪ в месяц на том же бюджете (~15 000 ₪): сквозная аналитика, самозапись на встречи и возврат данных о сделках в Meta и Google
 - [Лендинг или главная страница](https://profitmedia.co.il/ru/blog/lending-ili-glavnaya/): выбор страницы для рекламного трафика
-- [Платная реклама](https://profitmedia.co.il/ru/blog/kontekstnaya-reklama/): стоимость и выбор рекламного канала
+- [Платная реклама](https://profitmedia.co.il/ru/blog/kontekstnaya-reklama/): цены ведения и бюджеты в Израиле, клик и обращение из наших кампаний 2026 года, диапазоны по отраслям, расчёт стоимости клиента, кейс с датами и выбор канала
 - [Почему дешёвый лид не делает рекламу выгодной](https://profitmedia.co.il/ru/blog/pochemu-deshevyy-lid-ne-vygoda/): CPL vs стоимость клиента (CAC), что смотреть в CRM
 - [Обратная передача качества лидов в Meta из CRM](https://profitmedia.co.il/ru/blog/obratnaya-peredacha-kachestva-lidov-v-meta/): как алгоритм учится на встречах и сделках, а не только на формах
 - [Сколько стоит WhatsApp-бот](https://profitmedia.co.il/ru/blog/skolko-stoit-whatsapp-bot/): цены из открытых прайсов, тариф Meta за сообщение в Израиле, расчёт окупаемости, вопросы поставщику и когда бот не нужен

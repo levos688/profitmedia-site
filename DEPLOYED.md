@@ -1,5 +1,9 @@
 # Profit Media site – last production deploy
 
+## 2027-01-01: article about paid advertising rewritten
+
+- `/blog/kampeinim-memumanim-madrich/` and `/ru/blog/kontekstnaya-reklama/`. Click and inquiry prices are from our own ad accounts (2026); market ranges checked 2027-01-01, rounded, with no competitor names or links.
+
 ## 2027-01-01: article about the price of a WhatsApp bot
 
 - `/blog/kama-ole-bot-whatsapp/` and `/ru/blog/skolko-stoit-whatsapp-bot/`. Market prices and Meta rates were checked on 2027-01-01; recheck them when updating.
