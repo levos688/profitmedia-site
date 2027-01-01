@@ -36,6 +36,7 @@ Lev Usinovsky (לב אוסינובסקי) — founder of Profit Media. Started a
 ## Key pages
 - [Home](https://profitmedia.co.il/): Main agency website in Hebrew
 - [About](https://profitmedia.co.il/about/): Founder story, positioning, proprietary optimization system overview
+- [WhatsApp bot for business](https://profitmedia.co.il/whatsapp-bot/): WhatsApp bot that answers customers in Hebrew and Russian 24/7, books, moves and cancels appointments and sends reminders. Launch terms for the first 10 clients: ILS 490 setup, then ILS 350 a month before VAT, up to 300 conversations a month, no minimum period, setup in 3–7 business days. A live demo opens in WhatsApp
 - [Blog](https://profitmedia.co.il/blog/): Hebrew practical guides
 - [How to choose a digital advertising agency](https://profitmedia.co.il/blog/ekh-livkhor-sohnut-pirsum-digitali/): Hebrew buyer's guide covering agency questions, lead quality, customer-acquisition cost, CRM, deals, and revenue
 - [How much a digital advertising agency costs](https://profitmedia.co.il/blog/kamah-oleh-sohnut-pirsum-digitali/): media vs management, pricing models, budget scenarios, and what you actually pay for
@@ -66,6 +67,7 @@ Profit Media работает из Израиля и удалённо помог
 
 - [Главная](https://profitmedia.co.il/ru/): система, которая связывает рекламу, лендинг и CRM со встречами и сделками
 - [О Profit Media](https://profitmedia.co.il/ru/about/): подход, опыт Льва Осиновского и условия работы
+- [WhatsApp-бот для бизнеса](https://profitmedia.co.il/ru/whatsapp-bot/): отвечает клиентам на иврите и русском 24/7, записывает, переносит и напоминает. Условия запуска для первых 10 клиентов: установка 490 ₪, затем 350 ₪ в месяц без НДС
 - [Блог](https://profitmedia.co.il/ru/blog/): все русскоязычные практические материалы
 - [Как повысить конверсию](https://profitmedia.co.il/ru/blog/povyshenie-konversii/): тестирование объявлений и блоков страницы
 - [Как выбрать digital-агентство в Израиле](https://profitmedia.co.il/ru/blog/kak-vybrat-digital-agentstvo/): вопросы подрядчику, стоимость клиента, CRM, сделки и прозрачность данных

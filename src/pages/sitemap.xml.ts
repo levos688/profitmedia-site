@@ -24,6 +24,7 @@ async function getIndexablePairs(): Promise<LocalizedPaths[]> {
     routePairs.home,
     routePairs.about,
     routePairs.blog,
+    routePairs.whatsappBot,
   ];
   const posts = await Promise.all([getBlogPosts('he'), getBlogPosts('ru')]);
   const articles = new Map<
@@ -52,7 +53,7 @@ async function getIndexablePairs(): Promise<LocalizedPaths[]> {
       };
     });
 
-  const expectedPairs = 3 + 9; // home, about, blog index + nine article pairs
+  const expectedPairs = 4 + 9; // home, about, blog index, WhatsApp bot + nine article pairs
   if (fixedPairs.length + articlePairs.length !== expectedPairs) {
     throw new Error(
       `Sitemap must contain exactly ${expectedPairs} indexable route pairs, got ${fixedPairs.length + articlePairs.length}`,

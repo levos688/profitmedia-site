@@ -11,6 +11,8 @@ const urlList = [
   `https://${HOST}/`,
   `https://${HOST}/about/`,
   `https://${HOST}/blog/`,
+  `https://${HOST}/whatsapp-bot/`,
+  `https://${HOST}/ru/whatsapp-bot/`,
   `https://${HOST}/ru/`,
   `https://${HOST}/ru/about/`,
   `https://${HOST}/ru/blog/`,

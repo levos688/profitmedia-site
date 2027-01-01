@@ -1,5 +1,11 @@
 # Profit Media site – last production deploy
 
+## 2027-01-01: page about the WhatsApp bot, `/whatsapp-bot/` and `/ru/whatsapp-bot/`
+
+- Generated: edit the texts in `scripts/whatsapp-bot/build.py`, run it, commit the result. Prices must match `demo.ts` and `texts.ts` in pm-crm.
+- Demo buttons send a code `9-XXXX`; pm-crm `attribution.ts` labels the lead with the source (`utm_source` or the referrer). They send no Meta Lead and no Ads conversion, only the GA4 event `bot_demo_click`.
+- `node scripts/ping-indexnow.mjs` also submits these pages.
+
 ## 2027-01-01: short link `/bot`
 
 - `functions/bot.ts` redirects to WhatsApp (055-254-6445) with a ready phrase that starts the bot demo. For TikTok and other places where a link is typed by hand.
