@@ -1,5 +1,9 @@
 # Profit Media site – last production deploy
 
+## 2027-01-01: short link `/bot`
+
+- `functions/bot.ts` redirects to WhatsApp (055-254-6445) with a ready phrase that starts the bot demo. For TikTok and other places where a link is typed by hand.
+
 ## 2027-01-01: booking page `/book/`
 
 - `functions/book.ts` and `functions/api/public/booking.ts` pass the booking page and its requests through to the CRM (address from `PM_CRM_INTAKE_URL`). Edit the page itself in the CRM repo. The Google Business Profile links to `/book/?src=gbp`.
