@@ -1,5 +1,9 @@
 # Profit Media site – last production deploy
 
+## 2027-01-01: booking page `/book/`
+
+- `functions/book.ts` and `functions/api/public/booking.ts` pass the booking page and its requests through to the CRM (address from `PM_CRM_INTAKE_URL`). Edit the page itself in the CRM repo. The Google Business Profile links to `/book/?src=gbp`.
+
 ## 2026-12-31: blog back on the home page, inner pages in the home design, `pm-release` = `2026-12-31-blog`
 
 - Home (he, ru): blog link in the menu and a 3-article section `#blog` before the FAQ. Static HTML: update the cards by hand.
